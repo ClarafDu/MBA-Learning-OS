@@ -74,11 +74,18 @@ const lecture8Terms = [
  const lesson = lectures8[0].nodes.find(node => node.id === 'l8-'+slug);
  return {group:'Lecture 8 · PP&E',en,zh,nodeId:lesson.id,meaning:lesson.summary,meaningEn:lesson.english.summary};
 });
-const termKeys = new Set(lecture8Terms.map(term => term.en.toLowerCase()));
+const lecture9Terms = [
+ ['Purchased goodwill','外购商誉','goodwill','整体收购中的剩余金额，简单全资收购时用对价减可辨认净资产公允价值。','Residual purchase consideration after identifiable net assets in a simple whole-business acquisition.'],
+ ['Indefinite useful life','使用寿命不确定','amortisation','无法预见经济利益流入期限的终点；课件模型要求每年测试减值。','No foreseeable limit to the period of economic benefit; the lecture model requires annual impairment testing.'],
+ ['Indirect method','间接法','working-capital','从净利润出发，调节非现金项目、非经营损益和经营性营运资金。','Reconcile profit to operating cash flow using noncash items, nonoperating gains or losses and operating working capital.'],
+ ['Direct method','直接法','direct','按主要类别列出经营活动实际收现和付现。','Report major classes of operating cash receipts and payments.'],
+].map(([en,zh,slug,meaning,meaningEn])=>({en,zh,nodeId:'l9-'+slug,meaning,meaningEn,group:'Lecture 9 · Cash flows'}));
+const termKeys = new Set([...lecture8Terms,...lecture9Terms].map(term => term.en.toLowerCase()));
 
 export const glossary = [
  ...coreTerms,
  ...lecture8Terms,
+ ...lecture9Terms.filter(t=>!coreTerms.some(c=>c.en.toLowerCase()===t.en.toLowerCase())),
  ...expandedTerms.filter(([en]) => !termKeys.has(en.toLowerCase())).map(([en, zh, traditional, lectures, fromDictionary]) => ({
   en, zh, traditional, lectures, fromDictionary,
   group: lectures.length || !fromDictionary ? '课件补充' : '开放词典',

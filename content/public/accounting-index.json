@@ -629,5 +629,69 @@
         "summaryEn": "Changes in useful life or residual value are applied prospectively. The slides approximate average age with accumulated depreciation / current depreciation and relative age with accumulated depreciation / gross cost."
       }
     ]
+  },
+  {
+    "id": "l9",
+    "number": 9,
+    "title": "无形资产与现金流量表",
+    "en": "Intangible Assets and Cash Flows",
+    "nodes": [
+      {
+        "id": "l9-goodwill",
+        "title": "购买商誉与可辨认资产",
+        "en": "Purchased goodwill",
+        "summary": "购买可辨认的专利或许可权时，直接归属的注册费等计入取得成本。",
+        "summaryEn": "Direct acquisition costs such as registration fees form part of the cost of a purchased identifiable right."
+      },
+      {
+        "id": "l9-amortisation",
+        "title": "有限寿命、摊销与减值",
+        "en": "Useful life, amortisation and impairment",
+        "summary": "有限寿命无形资产从可供使用时开始摊销，方法应反映经济利益消耗方式。",
+        "summaryEn": "Amortise a finite-life intangible when available for use, following its expected consumption pattern."
+      },
+      {
+        "id": "l9-digital",
+        "title": "加密资产与数据资源",
+        "en": "Crypto assets and data resources",
+        "summary": "读数字资产案例时，先辨认资产用途、适用准则和报告期间。",
+        "summaryEn": "Read a digital asset case by identifying the asset’s use, reporting framework and period."
+      },
+      {
+        "id": "l9-working-capital",
+        "title": "从净利润到经营现金流：营运资金",
+        "en": "Operating working capital and CFO",
+        "summary": "间接法以净利润为起点，把已计入利润但尚未收付的经营项目调回到现金口径。",
+        "summaryEn": "The indirect method starts with net income and adjusts operating accruals to a cash basis."
+      },
+      {
+        "id": "l9-noncash",
+        "title": "非现金费用与处置收益",
+        "en": "Noncash items and disposal gains",
+        "summary": "折旧、摊销、减值和以权益结算的股份支付可能减少净利润，却没有相同金额的当期现金支出。",
+        "summaryEn": "Depreciation, amortisation, impairment and equity-settled compensation can reduce income without a matching current cash payment."
+      },
+      {
+        "id": "l9-direct",
+        "title": "直接法与间接法的勾稽",
+        "en": "Reconciling direct and indirect CFO",
+        "summary": "直接法列示向客户收现、向供应商和员工付现等主要现金流。",
+        "summaryEn": "The direct method shows major operating cash receipts and payments."
+      },
+      {
+        "id": "l9-invest-finance",
+        "title": "投资、筹资与生命周期",
+        "en": "Investing, financing and lifecycle signals",
+        "summary": "现金购建或出售长期资产通常属于投资活动。借款、还本金、发行或回购股份通常属于筹资活动。",
+        "summaryEn": "Cash purchases and sales of long-lived assets generally belong in investing. Borrowings, principal repayments and share issues or repurchases generally belong in financing."
+      },
+      {
+        "id": "l9-reconciliation",
+        "title": "综合练习：编制现金流量表",
+        "en": "Practice: build a cash flow statement",
+        "summary": "编表前把资料分为利润调整、长期资产现金交易、债权人和股东现金交易。",
+        "summaryEn": "Sort the data into profit adjustments, cash transactions in long-lived assets, and cash transactions with lenders and owners."
+      }
+    ]
   }
 ]
