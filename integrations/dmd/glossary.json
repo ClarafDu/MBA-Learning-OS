@@ -1400,6 +1400,86 @@
         "zh": "要找估计误差方差，看 Residual 行的 MS。",
         "en": "Find estimated error variance at MS on the Residual row."
       }
+    },
+    {
+      "id": "regression-fit-term",
+      "node": "regression-fit",
+      "group": "regression-output",
+      "zh": "决定系数",
+      "en": "Coefficient of determination",
+      "symbol": "R²",
+      "reading": {
+        "zh": "R 平方",
+        "en": "R squared"
+      },
+      "meaning": {
+        "zh": "含截距模型解释的样本内变异比例。",
+        "en": "Fraction of in-sample variation explained with an intercept."
+      },
+      "memory": {
+        "zh": "R²=1−SSE/SST，调整后 R²考虑自由度。",
+        "en": "R²=1−SSE/SST. Adjusted R² accounts for degrees of freedom."
+      }
+    },
+    {
+      "id": "regression-coefficient-ci-term",
+      "node": "regression-coefficient-ci",
+      "group": "regression-output",
+      "zh": "系数标准误",
+      "en": "Coefficient standard error",
+      "symbol": "SE(bⱼ)",
+      "reading": {
+        "zh": "S-E 括号 b 下标 j",
+        "en": "S-E of b sub j"
+      },
+      "meaning": {
+        "zh": "衡量单个斜率或截距估计的不确定性。",
+        "en": "Measures uncertainty in an individual fitted coefficient."
+      },
+      "memory": {
+        "zh": "用于 t 统计量和系数置信区间。",
+        "en": "Used in the t statistic and coefficient confidence interval."
+      }
+    },
+    {
+      "id": "regression-overall-f-term",
+      "node": "regression-overall-f",
+      "group": "regression-output",
+      "zh": "整体显著性概率",
+      "en": "Overall regression p-value",
+      "symbol": "Significance F",
+      "reading": {
+        "zh": "significance F（显著性 F）",
+        "en": "significance eff"
+      },
+      "meaning": {
+        "zh": "Excel 中整体 F 检验的右尾概率。",
+        "en": "Excel’s upper-tail p-value for the overall F test."
+      },
+      "memory": {
+        "zh": "整体原假设是所有斜率同时为零。",
+        "en": "The overall null sets every slope to zero."
+      }
+    },
+    {
+      "id": "regression-nonlinear-term",
+      "node": "regression-nonlinear",
+      "group": "regression-output",
+      "zh": "自然对数",
+      "en": "Natural logarithm",
+      "symbol": "ln",
+      "reading": {
+        "zh": "自然对数；英文读 natural log",
+        "en": "natural log"
+      },
+      "meaning": {
+        "zh": "以 e 为底的对数，定义域为正数。",
+        "en": "Logarithm with base e and positive input."
+      },
+      "memory": {
+        "zh": "ln(ab)=ln a+ln b，乘法变加法。",
+        "en": "ln(ab)=ln a+ln b turns a product into a sum."
+      }
     }
   ]
 }

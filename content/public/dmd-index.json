@@ -389,5 +389,53 @@
         }
       }
     ]
+  },
+  {
+    "id": "regression-output",
+    "title": {
+      "zh": "回归输出与非线性",
+      "en": "Regression output and nonlinearity"
+    },
+    "label": {
+      "zh": "Lecture 9 · 预习",
+      "en": "Lecture 9 · Preview"
+    },
+    "nodes": [
+      {
+        "id": "regression-fit",
+        "title": {
+          "zh": "R² 与调整后 R²",
+          "en": "R squared and adjusted R squared"
+        }
+      },
+      {
+        "id": "regression-coefficient-ci",
+        "title": {
+          "zh": "系数标准误与置信区间",
+          "en": "Coefficient standard errors and confidence intervals"
+        }
+      },
+      {
+        "id": "regression-coefficient-test",
+        "title": {
+          "zh": "单个系数的 t 检验",
+          "en": "Individual coefficient t test"
+        }
+      },
+      {
+        "id": "regression-overall-f",
+        "title": {
+          "zh": "整体 F 检验与 ANOVA",
+          "en": "Overall F test and ANOVA"
+        }
+      },
+      {
+        "id": "regression-nonlinear",
+        "title": {
+          "zh": "平方项与对数变换",
+          "en": "Quadratic terms and log transforms"
+        }
+      }
+    ]
   }
 ]

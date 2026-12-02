@@ -2098,6 +2098,246 @@
           }
         ]
       }
+    },
+    "regression-fit": {
+      "kind": {
+        "zh": "逐步推导",
+        "en": "Step-by-step derivation"
+      },
+      "derivation": [
+        {
+          "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
+          "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+        },
+        {
+          "zh": "把 y−ȳ 写成 (ŷ−ȳ)+e，平方求和。最小二乘使残差与拟合值正交且残差和为零，交叉项消失，因此 SST=SSR+SSE。",
+          "en": "Expand y−ȳ=(ŷ−ȳ)+e. OLS residuals are orthogonal to fitted values and sum to zero, so SST=SSR+SSE."
+        },
+        {
+          "zh": "将 SSR/SST 写成 1−SSE/SST。调整后 R² 用各自自由度计算两个均方，惩罚无效变量；它可能为负。要求 SST>0 且 n>k+1。",
+          "en": "Rewrite SSR/SST as 1−SSE/SST. Adjusted R² compares the two mean squares, penalizing unhelpful predictors. It may be negative. Require SST>0 and n>k+1."
+        },
+        {
+          "zh": "整理得到 R²=1−SSE/SST；调整后 R²=1−[SSE/(n−k−1)]/[SST/(n−1)]",
+          "en": "Rearrange to obtain R²=1−SSE/SST; adjusted R²=1−[SSE/(n−k−1)]/[SST/(n−1)]"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "某门店模型 n=21、k=2、SST=200、SSE=50，比较两个拟合指标。",
+          "en": "A store model has n=21, k=2, SST=200 and SSE=50. Compare the two fit measures."
+        },
+        "steps": [
+          {
+            "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
+            "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+          },
+          {
+            "zh": "把 y−ȳ 写成 (ŷ−ȳ)+e，平方求和。最小二乘使残差与拟合值正交且残差和为零，交叉项消失，因此 SST=SSR+SSE。",
+            "en": "Expand y−ȳ=(ŷ−ȳ)+e. OLS residuals are orthogonal to fitted values and sum to zero, so SST=SSR+SSE."
+          },
+          {
+            "zh": "R²=1−50/200=0.75；调整后 R²=1−(50/18)/(200/20)≈0.7222。样本内拟合度不证明因果或预测效果。",
+            "en": "R²=0.75 and adjusted R²≈0.7222. In-sample fit alone establishes neither causality nor predictive performance."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      }
+    },
+    "regression-coefficient-ci": {
+      "kind": {
+        "zh": "逐步推导",
+        "en": "Step-by-step derivation"
+      },
+      "derivation": [
+        {
+          "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
+          "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+        },
+        {
+          "zh": "给定固定满秩设计和独立同方差正态误差，系数估计标准化后为正态。在简单回归中，b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx，因此方差为 σ²/Sxx。",
+          "en": "With fixed full-rank design and iid normal errors, standardized coefficient estimates are normal. For a simple slope, b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx, so its variance is σ²/Sxx."
+        },
+        {
+          "zh": "残差方差估计独立于系数估计，且 (n−k−1)s²/σ² 服从对应自由度的 χ² 分布。用 s 替代 σ 后比值服从 t 分布，解中心概率不等式得到区间。",
+          "en": "The residual variance estimate is independent of the coefficients and (n−k−1)s²/σ² is chi-square. Replacing σ with s gives a t ratio; invert its central probability to obtain the interval."
+        },
+        {
+          "zh": "整理得到 bⱼ ± t* SE(bⱼ)，df=n−k−1",
+          "en": "Rearrange to obtain bⱼ ± t* SE(bⱼ), df=n−k−1"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "单变量回归 n=12，斜率 4、标准误 1，给定双侧95%临界值 2.228，求区间。",
+          "en": "Simple regression with n=12 gives slope 4 and SE 1. Use the two-sided 95% critical value 2.228."
+        },
+        "steps": [
+          {
+            "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
+            "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+          },
+          {
+            "zh": "给定固定满秩设计和独立同方差正态误差，系数估计标准化后为正态。在简单回归中，b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx，因此方差为 σ²/Sxx。",
+            "en": "With fixed full-rank design and iid normal errors, standardized coefficient estimates are normal. For a simple slope, b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx, so its variance is σ²/Sxx."
+          },
+          {
+            "zh": "自由度 10，误差界 2.228，区间 [1.772,6.228]。",
+            "en": "With 10 df, the margin is 2.228 and the interval is [1.772,6.228]."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      }
+    },
+    "regression-coefficient-test": {
+      "kind": {
+        "zh": "逐步推导",
+        "en": "Step-by-step derivation"
+      },
+      "derivation": [
+        {
+          "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
+          "en": "Tests a predictor’s conditional linear association while holding others fixed."
+        },
+        {
+          "zh": "先写 H₀:βⱼ=βⱼ,₀，通常零值表示控制其他变量后的斜率为零。",
+          "en": "Start with H₀:βⱼ=βⱼ,₀. A zero null usually represents zero slope conditional on other predictors."
+        },
+        {
+          "zh": "用同一系数区间的 t 枢轴，把 βⱼ 换成原假设值。双侧 p 从左右两尾取得，Excel 的 P-value 列对应双侧检验。",
+          "en": "Use the same t pivot as for the coefficient CI, substituting the null value. Compare the two tails for the two-sided p reported by Excel."
+        },
+        {
+          "zh": "整理得到 t=(bⱼ−βⱼ,₀)/SE(bⱼ)，df=n−k−1",
+          "en": "Rearrange to obtain t=(bⱼ−βⱼ,₀)/SE(bⱼ), df=n−k−1"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "广告系数 6、SE=2，Excel 双侧 p=0.007。按 5% 水平解释。",
+          "en": "Advertising coefficient is 6, SE=2 and Excel’s two-sided p is 0.007. Interpret at 5%."
+        },
+        "steps": [
+          {
+            "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
+            "en": "Tests a predictor’s conditional linear association while holding others fixed."
+          },
+          {
+            "zh": "先写 H₀:βⱼ=βⱼ,₀，通常零值表示控制其他变量后的斜率为零。",
+            "en": "Start with H₀:βⱼ=βⱼ,₀. A zero null usually represents zero slope conditional on other predictors."
+          },
+          {
+            "zh": "t=6/2=3，p<0.05，拒绝零斜率。报告正向关联，避免因果表述。",
+            "en": "t=3 and p<0.05, so reject a zero slope. Report positive association without a causal claim."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      }
+    },
+    "regression-overall-f": {
+      "kind": {
+        "zh": "逐步推导",
+        "en": "Step-by-step derivation"
+      },
+      "derivation": [
+        {
+          "zh": "整体检验比较含截距模型与只有截距的模型。",
+          "en": "The overall test compares a regression with an intercept to an intercept-only model."
+        },
+        {
+          "zh": "仅用截距预测 ȳ 时误差平方和是 SST。加入 k 个变量后降为 SSE，减少的 SST−SSE=SSR 是拟合改进。",
+          "en": "The intercept-only model has SSE equal to SST. Adding k predictors reduces it to SSE, an improvement of SSR=SST−SSE."
+        },
+        {
+          "zh": "在原假设所有斜率为零且满足经典正态模型条件时，两个正交平方和除以 σ² 分别为独立 χ²；各除自由度再取比得到 F。用右尾概率，即 Excel Significance F。",
+          "en": "Under the null of all zero slopes and classical normal assumptions, the orthogonal sums of squares divided by σ² are independent chi-squares. Divide by their df to form F. Excel’s Significance F gives the right-tail p."
+        },
+        {
+          "zh": "整理得到 F=(SSR/k)/(SSE/(n−k−1))",
+          "en": "Rearrange to obtain F=(SSR/k)/(SSE/(n−k−1))"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "n=23、k=2、SSR=120、SSE=60，求 F 和自由度。",
+          "en": "Given n=23, k=2, SSR=120 and SSE=60, find F and its df."
+        },
+        "steps": [
+          {
+            "zh": "整体检验比较含截距模型与只有截距的模型。",
+            "en": "The overall test compares a regression with an intercept to an intercept-only model."
+          },
+          {
+            "zh": "仅用截距预测 ȳ 时误差平方和是 SST。加入 k 个变量后降为 SSE，减少的 SST−SSE=SSR 是拟合改进。",
+            "en": "The intercept-only model has SSE equal to SST. Adding k predictors reduces it to SSE, an improvement of SSR=SST−SSE."
+          },
+          {
+            "zh": "回归均方60、残差均方3，F=20，自由度 (2,20)。整体显著只表示至少一个斜率非零。",
+            "en": "Regression MS is 60, residual MS is 3 and F=20 with df (2,20). Overall significance indicates at least one nonzero slope."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      }
+    },
+    "regression-nonlinear": {
+      "kind": {
+        "zh": "逐步推导",
+        "en": "Step-by-step derivation"
+      },
+      "derivation": [
+        {
+          "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
+          "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+        },
+        {
+          "zh": "令 z=x²，模型写作 ŷ=b₀+b₁x+b₂z。对 x 呈曲线，对待估系数仍为线性，因此可用最小二乘。",
+          "en": "Set z=x² and fit ŷ=b₀+b₁x+b₂z. The curve is nonlinear in x but linear in the coefficients, so OLS still applies."
+        },
+        {
+          "zh": "对正值 α、ε 和 Y，指数乘法模型 Y=α exp(βx)ε 两侧取 ln，乘积变相加。回到原尺度时，直接取 exp 给几何均值尺度的拟合；估算算术均值需考虑误差分布和回转偏差。",
+          "en": "For positive α, ε and Y, log the multiplicative exponential model to turn products into sums. Exponentiating fits the geometric mean scale; estimating an arithmetic mean needs an error-based retransformation correction."
+        },
+        {
+          "zh": "整理得到 ŷ=b₀+b₁x+b₂x²；ln Y=ln α+βx+ln ε",
+          "en": "Rearrange to obtain ŷ=b₀+b₁x+b₂x²; ln Y=ln α+βx+ln ε"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "门店预测 ŷ=3+4x−x²，求 x=1 与 x=2 的预测变化。",
+          "en": "For ŷ=3+4x−x², compute the prediction change from x=1 to x=2."
+        },
+        "steps": [
+          {
+            "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
+            "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+          },
+          {
+            "zh": "令 z=x²，模型写作 ŷ=b₀+b₁x+b₂z。对 x 呈曲线，对待估系数仍为线性，因此可用最小二乘。",
+            "en": "Set z=x² and fit ŷ=b₀+b₁x+b₂z. The curve is nonlinear in x but linear in the coefficients, so OLS still applies."
+          },
+          {
+            "zh": "分别代入得 6 和 7，增加 1。保留平方项才得到该区间正确的变化量。",
+            "en": "Predictions are 6 and 7, an increase of 1. Include the square term when computing changes."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      }
     }
   }
 }

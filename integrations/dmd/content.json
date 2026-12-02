@@ -89,6 +89,17 @@
         "zh": "Lecture 8 · 预习",
         "en": "Lecture 8 · Preview"
       }
+    },
+    {
+      "id": "regression-output",
+      "title": {
+        "zh": "回归输出与非线性",
+        "en": "Regression output and nonlinearity"
+      },
+      "label": {
+        "zh": "Lecture 9 · 预习",
+        "en": "Lecture 9 · Preview"
+      }
     }
   ],
   "nodes": [
@@ -5350,6 +5361,595 @@
               "en": "Predicted sales fall by 2 when x₁ increases by 1"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "regression-fit",
+      "group": "regression-output",
+      "title": {
+        "zh": "R² 与调整后 R²",
+        "en": "R squared and adjusted R squared"
+      },
+      "goal": {
+        "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
+        "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+      },
+      "formula": {
+        "zh": "R²=1−SSE/SST；调整后 R²=1−[SSE/(n−k−1)]/[SST/(n−1)]",
+        "en": "R²=1−SSE/SST; adjusted R²=1−[SSE/(n−k−1)]/[SST/(n−1)]"
+      },
+      "body": [
+        {
+          "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
+          "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+        },
+        {
+          "zh": "把 y−ȳ 写成 (ŷ−ȳ)+e，平方求和。最小二乘使残差与拟合值正交且残差和为零，交叉项消失，因此 SST=SSR+SSE。",
+          "en": "Expand y−ȳ=(ŷ−ȳ)+e. OLS residuals are orthogonal to fitted values and sum to zero, so SST=SSR+SSE."
+        },
+        {
+          "zh": "将 SSR/SST 写成 1−SSE/SST。调整后 R² 用各自自由度计算两个均方，惩罚无效变量；它可能为负。要求 SST>0 且 n>k+1。",
+          "en": "Rewrite SSR/SST as 1−SSE/SST. Adjusted R² compares the two mean squares, penalizing unhelpful predictors. It may be negative. Require SST>0 and n>k+1."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "n：观测数；k：解释变量数；bⱼ：第 j 个拟合系数。",
+          "en": "n: observations; k: predictor count; bⱼ: fitted coefficient j."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "某门店模型 n=21、k=2、SST=200、SSE=50，比较两个拟合指标。",
+          "en": "A store model has n=21, k=2, SST=200 and SSE=50. Compare the two fit measures."
+        },
+        "steps": [
+          {
+            "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
+            "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+          },
+          {
+            "zh": "把 y−ȳ 写成 (ŷ−ȳ)+e，平方求和。最小二乘使残差与拟合值正交且残差和为零，交叉项消失，因此 SST=SSR+SSE。",
+            "en": "Expand y−ȳ=(ŷ−ȳ)+e. OLS residuals are orthogonal to fitted values and sum to zero, so SST=SSR+SSE."
+          },
+          {
+            "zh": "R²=1−50/200=0.75；调整后 R²=1−(50/18)/(200/20)≈0.7222。样本内拟合度不证明因果或预测效果。",
+            "en": "R²=0.75 and adjusted R²≈0.7222. In-sample fit alone establishes neither causality nor predictive performance."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先检查模型条件，区分样本内拟合、统计显著性与实用价值。",
+          "en": "Check model assumptions and distinguish in-sample fit, significance and practical value."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture9-2026-1203.pdf",
+      "pages": [
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "lab": "regression",
+      "media": [],
+      "questions": [
+        {
+          "id": "regression-fit-case1",
+          "type": "number",
+          "prompt": {
+            "zh": "评估广告支出模型，SST=500、SSE=100，求 R²。",
+            "en": "An advertising model has SST=500 and SSE=100. Find R²."
+          },
+          "answer": 0.8,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：1−100/500=0.8",
+            "en": "1−100/500=0.8"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        },
+        {
+          "id": "regression-fit-case2",
+          "type": "number",
+          "prompt": {
+            "zh": "n=21、k=2、R²=0.64，求调整后 R²。",
+            "en": "With n=21, k=2 and R²=0.64, find adjusted R²."
+          },
+          "answer": 0.6,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：1−(1−0.64)×20/18=0.6",
+            "en": "1−(1−0.64)×20/18=0.6"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "regression-coefficient-ci",
+      "group": "regression-output",
+      "title": {
+        "zh": "系数标准误与置信区间",
+        "en": "Coefficient standard errors and confidence intervals"
+      },
+      "goal": {
+        "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
+        "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+      },
+      "formula": {
+        "zh": "bⱼ ± t* SE(bⱼ)，df=n−k−1",
+        "en": "bⱼ ± t* SE(bⱼ), df=n−k−1"
+      },
+      "body": [
+        {
+          "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
+          "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+        },
+        {
+          "zh": "给定固定满秩设计和独立同方差正态误差，系数估计标准化后为正态。在简单回归中，b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx，因此方差为 σ²/Sxx。",
+          "en": "With fixed full-rank design and iid normal errors, standardized coefficient estimates are normal. For a simple slope, b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx, so its variance is σ²/Sxx."
+        },
+        {
+          "zh": "残差方差估计独立于系数估计，且 (n−k−1)s²/σ² 服从对应自由度的 χ² 分布。用 s 替代 σ 后比值服从 t 分布，解中心概率不等式得到区间。",
+          "en": "The residual variance estimate is independent of the coefficients and (n−k−1)s²/σ² is chi-square. Replacing σ with s gives a t ratio; invert its central probability to obtain the interval."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "n：观测数；k：解释变量数；bⱼ：第 j 个拟合系数。",
+          "en": "n: observations; k: predictor count; bⱼ: fitted coefficient j."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "单变量回归 n=12，斜率 4、标准误 1，给定双侧95%临界值 2.228，求区间。",
+          "en": "Simple regression with n=12 gives slope 4 and SE 1. Use the two-sided 95% critical value 2.228."
+        },
+        "steps": [
+          {
+            "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
+            "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+          },
+          {
+            "zh": "给定固定满秩设计和独立同方差正态误差，系数估计标准化后为正态。在简单回归中，b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx，因此方差为 σ²/Sxx。",
+            "en": "With fixed full-rank design and iid normal errors, standardized coefficient estimates are normal. For a simple slope, b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx, so its variance is σ²/Sxx."
+          },
+          {
+            "zh": "自由度 10，误差界 2.228，区间 [1.772,6.228]。",
+            "en": "With 10 df, the margin is 2.228 and the interval is [1.772,6.228]."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先检查模型条件，区分样本内拟合、统计显著性与实用价值。",
+          "en": "Check model assumptions and distinguish in-sample fit, significance and practical value."
+        }
+      ],
+      "prerequisites": [
+        "regression-fit"
+      ],
+      "source": "lecture9-2026-1203.pdf",
+      "pages": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "lab": "regression",
+      "media": [],
+      "questions": [
+        {
+          "id": "regression-coefficient-ci-case1",
+          "type": "number",
+          "prompt": {
+            "zh": "某价格系数为−3，SE=0.5，t*=2.1，求区间上限。",
+            "en": "A price coefficient is −3, SE=0.5 and t*=2.1. Find the upper limit."
+          },
+          "answer": -1.95,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：−3+2.1×0.5=−1.95",
+            "en": "−3+2.1×0.5=−1.95"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        },
+        {
+          "id": "regression-coefficient-ci-case2",
+          "type": "number",
+          "prompt": {
+            "zh": "简单回归中 s=6，Sxx=36，求斜率标准误。",
+            "en": "In simple regression, s=6 and Sxx=36. Find the slope SE."
+          },
+          "answer": 1.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：6/√36=1",
+            "en": "6/√36=1"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "regression-coefficient-test",
+      "group": "regression-output",
+      "title": {
+        "zh": "单个系数的 t 检验",
+        "en": "Individual coefficient t test"
+      },
+      "goal": {
+        "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
+        "en": "Tests a predictor’s conditional linear association while holding others fixed."
+      },
+      "formula": {
+        "zh": "t=(bⱼ−βⱼ,₀)/SE(bⱼ)，df=n−k−1",
+        "en": "t=(bⱼ−βⱼ,₀)/SE(bⱼ), df=n−k−1"
+      },
+      "body": [
+        {
+          "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
+          "en": "Tests a predictor’s conditional linear association while holding others fixed."
+        },
+        {
+          "zh": "先写 H₀:βⱼ=βⱼ,₀，通常零值表示控制其他变量后的斜率为零。",
+          "en": "Start with H₀:βⱼ=βⱼ,₀. A zero null usually represents zero slope conditional on other predictors."
+        },
+        {
+          "zh": "用同一系数区间的 t 枢轴，把 βⱼ 换成原假设值。双侧 p 从左右两尾取得，Excel 的 P-value 列对应双侧检验。",
+          "en": "Use the same t pivot as for the coefficient CI, substituting the null value. Compare the two tails for the two-sided p reported by Excel."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "n：观测数；k：解释变量数；bⱼ：第 j 个拟合系数。",
+          "en": "n: observations; k: predictor count; bⱼ: fitted coefficient j."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "广告系数 6、SE=2，Excel 双侧 p=0.007。按 5% 水平解释。",
+          "en": "Advertising coefficient is 6, SE=2 and Excel’s two-sided p is 0.007. Interpret at 5%."
+        },
+        "steps": [
+          {
+            "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
+            "en": "Tests a predictor’s conditional linear association while holding others fixed."
+          },
+          {
+            "zh": "先写 H₀:βⱼ=βⱼ,₀，通常零值表示控制其他变量后的斜率为零。",
+            "en": "Start with H₀:βⱼ=βⱼ,₀. A zero null usually represents zero slope conditional on other predictors."
+          },
+          {
+            "zh": "t=6/2=3，p<0.05，拒绝零斜率。报告正向关联，避免因果表述。",
+            "en": "t=3 and p<0.05, so reject a zero slope. Report positive association without a causal claim."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先检查模型条件，区分样本内拟合、统计显著性与实用价值。",
+          "en": "Check model assumptions and distinguish in-sample fit, significance and practical value."
+        }
+      ],
+      "prerequisites": [
+        "regression-coefficient-ci"
+      ],
+      "source": "lecture9-2026-1203.pdf",
+      "pages": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "lab": "regression",
+      "media": [],
+      "questions": [
+        {
+          "id": "regression-coefficient-test-case1",
+          "type": "number",
+          "prompt": {
+            "zh": "竞品价格系数−2.4，SE=0.8，零值检验的 t 为多少？",
+            "en": "A competitor price coefficient is −2.4 with SE 0.8. Find t against zero."
+          },
+          "answer": -3.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：−2.4/0.8=−3",
+            "en": "−2.4/0.8=−3"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        },
+        {
+          "id": "regression-coefficient-test-case2",
+          "type": "number",
+          "prompt": {
+            "zh": "含截距满秩模型有30条记录和4个解释变量，求系数 t 检验自由度。",
+            "en": "A full-rank model has an intercept, 30 records and 4 predictors. Find t-test df."
+          },
+          "answer": 25.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：30−4−1=25",
+            "en": "30−4−1=25"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "regression-overall-f",
+      "group": "regression-output",
+      "title": {
+        "zh": "整体 F 检验与 ANOVA",
+        "en": "Overall F test and ANOVA"
+      },
+      "goal": {
+        "zh": "整体检验比较含截距模型与只有截距的模型。",
+        "en": "The overall test compares a regression with an intercept to an intercept-only model."
+      },
+      "formula": {
+        "zh": "F=(SSR/k)/(SSE/(n−k−1))",
+        "en": "F=(SSR/k)/(SSE/(n−k−1))"
+      },
+      "body": [
+        {
+          "zh": "整体检验比较含截距模型与只有截距的模型。",
+          "en": "The overall test compares a regression with an intercept to an intercept-only model."
+        },
+        {
+          "zh": "仅用截距预测 ȳ 时误差平方和是 SST。加入 k 个变量后降为 SSE，减少的 SST−SSE=SSR 是拟合改进。",
+          "en": "The intercept-only model has SSE equal to SST. Adding k predictors reduces it to SSE, an improvement of SSR=SST−SSE."
+        },
+        {
+          "zh": "在原假设所有斜率为零且满足经典正态模型条件时，两个正交平方和除以 σ² 分别为独立 χ²；各除自由度再取比得到 F。用右尾概率，即 Excel Significance F。",
+          "en": "Under the null of all zero slopes and classical normal assumptions, the orthogonal sums of squares divided by σ² are independent chi-squares. Divide by their df to form F. Excel’s Significance F gives the right-tail p."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "n：观测数；k：解释变量数；bⱼ：第 j 个拟合系数。",
+          "en": "n: observations; k: predictor count; bⱼ: fitted coefficient j."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "n=23、k=2、SSR=120、SSE=60，求 F 和自由度。",
+          "en": "Given n=23, k=2, SSR=120 and SSE=60, find F and its df."
+        },
+        "steps": [
+          {
+            "zh": "整体检验比较含截距模型与只有截距的模型。",
+            "en": "The overall test compares a regression with an intercept to an intercept-only model."
+          },
+          {
+            "zh": "仅用截距预测 ȳ 时误差平方和是 SST。加入 k 个变量后降为 SSE，减少的 SST−SSE=SSR 是拟合改进。",
+            "en": "The intercept-only model has SSE equal to SST. Adding k predictors reduces it to SSE, an improvement of SSR=SST−SSE."
+          },
+          {
+            "zh": "回归均方60、残差均方3，F=20，自由度 (2,20)。整体显著只表示至少一个斜率非零。",
+            "en": "Regression MS is 60, residual MS is 3 and F=20 with df (2,20). Overall significance indicates at least one nonzero slope."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先检查模型条件，区分样本内拟合、统计显著性与实用价值。",
+          "en": "Check model assumptions and distinguish in-sample fit, significance and practical value."
+        }
+      ],
+      "prerequisites": [
+        "regression-coefficient-test"
+      ],
+      "source": "lecture9-2026-1203.pdf",
+      "pages": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "lab": "regression",
+      "media": [],
+      "questions": [
+        {
+          "id": "regression-overall-f-case1",
+          "type": "number",
+          "prompt": {
+            "zh": "n=27、k=2、SSR=90、SSE=72，求 F。",
+            "en": "Given n=27, k=2, SSR=90 and SSE=72, find F."
+          },
+          "answer": 15.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：(90/2)/(72/24)=15",
+            "en": "(90/2)/(72/24)=15"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        },
+        {
+          "id": "regression-overall-f-case2",
+          "type": "number",
+          "prompt": {
+            "zh": "含截距满秩模型 n=40、k=3，求 F 分布的分母自由度。",
+            "en": "A full-rank model has an intercept, n=40 and k=3. Find the denominator df."
+          },
+          "answer": 36.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：40−3−1=36",
+            "en": "40−3−1=36"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "regression-nonlinear",
+      "group": "regression-output",
+      "title": {
+        "zh": "平方项与对数变换",
+        "en": "Quadratic terms and log transforms"
+      },
+      "goal": {
+        "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
+        "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+      },
+      "formula": {
+        "zh": "ŷ=b₀+b₁x+b₂x²；ln Y=ln α+βx+ln ε",
+        "en": "ŷ=b₀+b₁x+b₂x²; ln Y=ln α+βx+ln ε"
+      },
+      "body": [
+        {
+          "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
+          "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+        },
+        {
+          "zh": "令 z=x²，模型写作 ŷ=b₀+b₁x+b₂z。对 x 呈曲线，对待估系数仍为线性，因此可用最小二乘。",
+          "en": "Set z=x² and fit ŷ=b₀+b₁x+b₂z. The curve is nonlinear in x but linear in the coefficients, so OLS still applies."
+        },
+        {
+          "zh": "对正值 α、ε 和 Y，指数乘法模型 Y=α exp(βx)ε 两侧取 ln，乘积变相加。回到原尺度时，直接取 exp 给几何均值尺度的拟合；估算算术均值需考虑误差分布和回转偏差。",
+          "en": "For positive α, ε and Y, log the multiplicative exponential model to turn products into sums. Exponentiating fits the geometric mean scale; estimating an arithmetic mean needs an error-based retransformation correction."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "n：观测数；k：解释变量数；bⱼ：第 j 个拟合系数。",
+          "en": "n: observations; k: predictor count; bⱼ: fitted coefficient j."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "门店预测 ŷ=3+4x−x²，求 x=1 与 x=2 的预测变化。",
+          "en": "For ŷ=3+4x−x², compute the prediction change from x=1 to x=2."
+        },
+        "steps": [
+          {
+            "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
+            "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+          },
+          {
+            "zh": "令 z=x²，模型写作 ŷ=b₀+b₁x+b₂z。对 x 呈曲线，对待估系数仍为线性，因此可用最小二乘。",
+            "en": "Set z=x² and fit ŷ=b₀+b₁x+b₂z. The curve is nonlinear in x but linear in the coefficients, so OLS still applies."
+          },
+          {
+            "zh": "分别代入得 6 和 7，增加 1。保留平方项才得到该区间正确的变化量。",
+            "en": "Predictions are 6 and 7, an increase of 1. Include the square term when computing changes."
+          },
+          {
+            "zh": "结合题意检查单位与假设。",
+            "en": "Check units and assumptions against the question."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先检查模型条件，区分样本内拟合、统计显著性与实用价值。",
+          "en": "Check model assumptions and distinguish in-sample fit, significance and practical value."
+        }
+      ],
+      "prerequisites": [
+        "regression-overall-f"
+      ],
+      "source": "lecture9-2026-1203.pdf",
+      "pages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "lab": "regression",
+      "media": [],
+      "questions": [
+        {
+          "id": "regression-nonlinear-case1",
+          "type": "number",
+          "prompt": {
+            "zh": "某产量模型 ŷ=12+5x−0.5x²，求 x=4 的预测。",
+            "en": "For ŷ=12+5x−0.5x², predict at x=4."
+          },
+          "answer": 24.0,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：12+5×4−0.5×16=24",
+            "en": "12+5×4−0.5×16=24"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
+        },
+        {
+          "id": "regression-nonlinear-case2",
+          "type": "number",
+          "prompt": {
+            "zh": "若拟合 ln ŷ=1+0.2x，x 增加1，原尺度的拟合值乘以多少？填小数倍率。",
+            "en": "If fitted log outcome is 1+0.2x, by what factor does exponentiated fit change when x increases by one?"
+          },
+          "answer": 1.221403,
+          "tolerance": 0.0005,
+          "why": {
+            "zh": "代入：exp(0.2)≈1.221403",
+            "en": "exp(0.2)≈1.221403"
+          },
+          "hint": {
+            "zh": "先找本题给出的分子、分母或模型系数。",
+            "en": "Identify the relevant quantities or model coefficients first."
+          }
         }
       ]
     }
