@@ -245,8 +245,8 @@
         }
       ],
       "scene": {
-        "zh": "两家水果店各退了5盒草莓。甲店卖了50盒，乙店卖了100盒。经理把退货单分别放回各店的销售单里，才看出甲店每百盒退10盒，乙店退5盒。",
-        "en": "Two fruit shops each received five returns. One sold 50 boxes and the other 100. Matching returns to each shop’s sales shows 10 versus 5 returns per hundred boxes."
+        "zh": "小陈帮爸妈卖草莓。晚上对账，两家店都退了5盒。爸爸说：“退得一样多嘛。”小陈翻出小票：街口店卖了50盒，平均每10盒退1盒；车站店卖了100盒，每20盒才退1盒。爸爸这才决定先去街口店看看包装。算退货率时，“退了多少”要和“卖了多少”放在一起看。",
+        "en": "Chen helps his parents sell strawberries. Both shops had five boxes returned. “Same problem at both shops?” his dad asks. Chen checks the receipts. The corner shop sold 50 boxes, so one in ten came back. The station shop sold 100, so only one in twenty came back. Dad checks the packaging at the corner shop first. A return rate needs both a return count and a sales count."
       }
     },
     {
@@ -393,8 +393,8 @@
         }
       ],
       "scene": {
-        "zh": "拼车平台收起步费8元，每公里2元。看到28元账单，先拿掉固定的8元，再把20元分成每份2元，就还原出了10公里。",
-        "en": "A ride costs 8 yuan plus 2 per kilometre. From a bill of 28, remove the fixed 8 and divide the remaining 20 by 2 to recover 10 kilometres."
+        "zh": "小周打车花了28元。他只记得起步费8元，之后每公里2元。朋友问：“你坐了多远？”他从账单里扣掉8元，剩20元是按里程收的，够付10公里。回头验一下：8元加上10个2元，正好28元。解方程就像把这张账单倒着拆开。",
+        "en": "Zhou paid 28 yuan for a ride. The base fare was 8 yuan and each kilometre cost 2 more. How far did he go? Take 8 off the bill. The remaining 20 pays for ten kilometres. Check it the way the driver charged it: 8 plus ten lots of 2 makes 28. Solving the equation is reading the bill backwards."
       }
     },
     {
@@ -541,8 +541,8 @@
         }
       ],
       "scene": {
-        "zh": "店员在三张小票上写下等餐时间。x₂指第二张小票上的分钟数，Σ让他把三张都加起来，横线 x̄ 表示最后算出的平均等餐时间。",
-        "en": "A cashier records waiting times on three receipts. x₂ picks the second receipt, Σ tells her to add all three times, and x̄ labels the average."
+        "zh": "小夏去食堂，连着三天分别等了4、7、10分钟。老师在黑板上写 x₂，她就指第二天那张小票：“这个是7分钟。”看到 Σ，她把三张加起来得到21；看到 x̄，她再除以3，得到平均7分钟。下标帮她找哪一张，横线提醒她算平均。",
+        "en": "Xia waits 4, 7 and 10 minutes for lunch on three days. When she sees x₂ on the board, she points to the second receipt: seven minutes. Σ tells her to add all three waits, giving 21. The bar over x tells her to average them, giving seven minutes. The little index picks a receipt; the bar asks for the average."
       }
     },
     {
@@ -690,8 +690,8 @@
         }
       ],
       "scene": {
-        "zh": "两条公交线平均都等10分钟。一条总是等9或11分钟，另一条常等2或18分钟。赶面试时你会在意后一条的不稳定，这就是标准差要量的东西。",
-        "en": "Two bus lines average a ten-minute wait. One takes 9 or 11 minutes and the other 2 or 18. When heading to an interview, that difference in reliability matters. Standard deviation measures it."
+        "zh": "小吴要赶9点面试。过去四次等公交，甲线等了9、11、9、11分钟，乙线等了2、18、2、18分钟。两条线平均都等10分钟。可他今天只留出12分钟，宁愿坐甲线：乙线一慢就可能等18分钟。标准差想告诉他的，就是平时会偏离那10分钟多远。",
+        "en": "Wu has a 9 a.m. interview and twelve minutes to spare for the bus. His last four waits on route A were 9, 11, 9 and 11 minutes. On B they were 2, 18, 2 and 18. Both average ten. He chooses A because an 18-minute wait on B would make him late. Standard deviation puts a number on how far the waits tend to stray from ten."
       }
     },
     {
@@ -839,8 +839,8 @@
         }
       ],
       "scene": {
-        "zh": "快递客服要查“至少等两天”的订单。英文报表写 at least，正好两天也要计入。先在时间轴上圈出两天及其右侧，再决定查询条件。",
-        "en": "A courier counts parcels delayed at least two days. A parcel delayed exactly two days qualifies. Mark two and everything to its right before setting the filter."
+        "zh": "客服小林拿到三张工单，已经等了1天、2天、3天。经理发来英文消息：“Call customers waiting at least 2 days.” 她先说成中文：“等满两天就打。”于是她给第2张和第3张打电话。如果表格里输成“>2”，正好等两天的那位就被漏了。",
+        "en": "Lin has three open tickets. Their customers have waited one, two and three days. Her manager writes, “Call customers waiting at least 2 days.” She reads it aloud as “once they reach two days, call.” She calls the second and third customers. Filtering the sheet for >2 would miss the customer who has waited exactly two days."
       }
     },
     {
@@ -994,8 +994,8 @@
         }
       ],
       "scene": {
-        "zh": "野餐前要决定订室内桌还是露天桌。订桌由你选，下不下雨由天气决定。把晴天和雨天各自的体验写在两种桌旁，才看得出你愿为避雨多付多少。",
-        "en": "Booking indoors or outdoors is your choice. Rain is uncertain. Writing down the experience in each weather condition for each table clarifies what shelter is worth to you."
+        "zh": "周六全家野餐，小叶现在就要订桌。露天桌免费，下雨要损失60元餐食；有棚桌收20元，晴雨都能用。她先把能选的两件事写下，再单独写下自己选不了的天气。爷爷说“我最怕白跑一趟”，她便知道还要把这份担心算进决定里。",
+        "en": "Ye must book a picnic table now. An outdoor table is free, but rain would spoil 60 yuan of food. A covered table costs 20 and works in either weather. She writes down the two bookings she can choose, then the weather she cannot choose. Grandpa says he hates a wasted trip. That tells her which consequence matters to her family."
       }
     },
     {
@@ -1158,8 +1158,8 @@
         }
       ],
       "scene": {
-        "zh": "摊主先决定做多少杯冷饮，下午才知道是否下雨。她在每个销量结果旁写下净收入，先在每种备货量内按天气概率加权，再比较该备多少。",
-        "en": "A vendor prepares drinks before the weather is known. She writes net earnings at each endpoint, averages over weather for each stock level, then compares the stocking choices."
+        "zh": "阿明卖柠檬茶，早上只能选做一桶或两桶。假设晴雨各半：做两桶，晴天净赚100元，雨天亏20元；做一桶，两种天气都赚35元。他从树梢往回算，两桶平均赚(100−20)/2=40元，一桶是35元。如果只比长期平均，两桶划算；明天碰上下雨，账上照样会亏20元。",
+        "en": "Ming must make one or two jugs of lemonade before he knows the weather. Suppose sun and rain are equally likely. Two jugs earn 100 yuan in sun but lose 20 in rain. One jug earns 35 either way. Work backwards: two average (100−20)/2=40 yuan, versus 35 for one. Two win on average, though tomorrow could still bring a 20-yuan loss."
       }
     },
     {
@@ -1313,8 +1313,8 @@
         }
       ],
       "scene": {
-        "zh": "食堂统计点过面或饭的人。小周午餐点面、晚餐点饭，两张名单都有他。合并名单时删去一次重复记录，就能数出当天服务了多少不同的人。",
-        "en": "A diner orders noodles at lunch and rice at dinner. He appears on both lists. Deduplicating the overlap counts distinct diners who ordered either dish."
+        "zh": "班长给20位同学订饮料，8人勾奶茶，7人勾咖啡，其中3人两样都勾。她想给点过饮料的人每人发一张券。若按8+7发15张，那3个人会各领两张。把重复的3张拿掉，只需12张。随机点一位同学，点过至少一种的机会就是12/20。",
+        "en": "A class of twenty orders drinks. Eight tick milk tea, seven tick coffee and three tick both. The organiser wants one voucher per person who ordered a drink. Printing 8+7 vouchers would give three people two each. Remove the three extras: she needs twelve. A randomly picked classmate has a 12-in-20 chance of having ordered at least one drink."
       }
     },
     {
@@ -1471,8 +1471,8 @@
         }
       ],
       "scene": {
-        "zh": "你想知道“带伞的乘客有多少穿雨衣”。先只看带伞的人，再在其中数穿雨衣的人。其他乘客走过来，也不会改变这个条件比例。",
-        "en": "To find the share of umbrella carriers wearing raincoats, first keep only umbrella carriers. Count raincoats within that group. Other passengers do not enter the denominator."
+        "zh": "早餐店来了10个人，4人自带杯，其中3人点了拿铁。朋友问：“那个自带杯的客人，点拿铁的可能性多大？”店员把没带杯的6张小票放到一旁，只看剩下4张。里面3张是拿铁，所以答3/4。题目多给了“自带杯”这条消息，分母就从10变成了4。",
+        "en": "Ten customers enter a café. Four bring their own cups and three of those order lattes. “If the customer brought a cup, how likely is a latte?” The cashier puts aside the six receipts from people without cups. Three of the four remaining receipts say latte, so the answer is 3/4. The detail about the cup changes which receipts count."
       }
     },
     {
@@ -1627,8 +1627,8 @@
         }
       ],
       "scene": {
-        "zh": "手机把一封邮件标成垃圾。你翻看以往邮件，发现正常邮件很多，偶尔也被误标。把误标与真正命中的邮件放在同一堆里，才能判断这次提示有多可信。",
-        "en": "Your phone flags a message as spam. Legitimate emails are common and sometimes get flagged too. Compare false alarms with genuine hits among flagged messages to judge the warning."
+        "zh": "小唐想知道：“邮箱亮了垃圾邮件警告，我就该删吗？”他翻出100封旧邮件：10封真是垃圾，其中8封亮过警告；另外90封是正常邮件，也有9封被误标。现在只看亮警告的17封，真垃圾占8封，大约47%。警告让他比原先的10%更警觉，但他还是会先看一眼发件人。",
+        "en": "Tang wonders whether to delete anything flagged as spam. Of 100 old emails, ten were spam and eight of those were flagged. Of the 90 legitimate emails, nine were flagged too. Among the 17 warnings, only eight were genuine hits, about 47%. The warning raises his estimate from the original 10%, so he checks the sender before deleting."
       }
     },
     {
@@ -1780,8 +1780,8 @@
         }
       ],
       "scene": {
-        "zh": "袋里一红一蓝两颗糖。先拿到红糖且不放回，下一颗必是蓝糖。若放回并重新摇匀，下一次拿到蓝糖的机会又回到一半。",
-        "en": "A bag holds one red and one blue sweet. Drawing red without replacement guarantees blue next. Replace it and mix thoroughly, and the next draw again has a one-half chance of blue."
+        "zh": "袋里只有一颗红糖、一颗蓝糖。妹妹闭眼拿出红糖，哥哥马上知道：“下一颗一定是蓝的。”如果她把红糖放回去摇匀，哥哥再摸，蓝糖又是二选一。同一次摸糖不可能既红又蓝，这叫互斥；放回摇匀后，第一次摸到什么不改变第二次的机会，这叫独立。",
+        "en": "A bag holds one red sweet and one blue sweet. After his sister takes the red one, Ben knows the next sweet must be blue. If she puts it back and mixes well, blue is again a one-in-two chance. Red and blue cannot happen on the same draw: they are mutually exclusive. With replacement and mixing, the first colour does not change the second draw’s chances: the draws are independent."
       }
     },
     {
@@ -1923,8 +1923,8 @@
         }
       ],
       "scene": {
-        "zh": "门铃可能响，也可能不响。你约定 X 是晚饭半小时内的响铃次数，于是“没人来”和“来了两次”变成0和2。用同一规则记录很多天，就能估计各取值的概率。",
-        "en": "Define X as doorbell rings during dinner’s first half hour. No visitor gives 0 and two rings give 2. Repeating the same observation across days estimates the probability of each count."
+        "zh": "小林每天晚上7点到7点半做饭，想知道会被门铃打断几次。周一没人按，她记0；周二快递员按一次，她记1；周三两位访客各按一次，她记2。她给这栏起名 X，就是“这半小时响了几次”。记满20晚，发现有8晚是0，她就用8/20来估计明晚能安静做饭的机会。",
+        "en": "Lin cooks from 7 to 7:30 each evening. She writes 0 when nobody rings on Monday, 1 when a courier rings once on Tuesday, and 2 when two visitors each ring once on Wednesday. She labels that column X: rings in this half hour. After twenty evenings, eight entries are zero. She uses 8/20 as her estimate of the chance of an uninterrupted dinner tomorrow."
       }
     },
     {
@@ -2062,8 +2062,8 @@
         }
       ],
       "scene": {
-        "zh": "早餐摊有时一份套餐都卖不出，有时能卖十份。摊主按各类早晨出现的频率计算备料参考量。得到的小数是长期平均，一天里仍只能卖整份。",
-        "en": "A breakfast stall may sell zero or ten set meals. Weighting each outcome by how often that kind of morning occurs gives a planning average. An individual day still has whole meals."
+        "zh": "早餐摊的小孟照着过去10天备饭团：7天卖出2个，3天卖出6个。一共卖了7×2+3×6=32个，摊到每天是3.2个。他当然包不出0.2个饭团；这个数帮他估的是，如果这样的日子反复出现，十天大概要准备多少米。",
+        "en": "Meng looks at ten days of rice-ball sales: two per day on seven days, six per day on three. That is 7×2+3×6=32, or 3.2 a day. He cannot roll 0.2 of a rice ball. But if this pattern keeps recurring, the average helps him budget rice for the next ten days."
       }
     },
     {
@@ -2202,8 +2202,8 @@
         }
       ],
       "scene": {
-        "zh": "两位室友平时通勤都平均30分钟。小李的早到和迟到互相抵消，光加偏差看不出误车风险。把偏差平方，特别慢的那几天就会显出来。",
-        "en": "Two roommates average 30 minutes to work. Early and late trips cancel when signed differences are added. Squaring differences makes unusually slow days count in the measure of spread."
+        "zh": "阿姨每天收摊数剩包子。假设一半日子剩0个、一半剩4个，平均剩2个。两种日子比平均数一个少2、一个多2，直接相加会变成0，看不出落差。把差各自平方，就都是4，平均也是4。若改成每个包子值3元，偏差变成±6元，方差就从4个²变成36元²。",
+        "en": "At closing time a vendor has zero buns left on half the days and four on the rest. The average is two. The deviations, −2 and +2, cancel if added. Squaring gives 4 either way, so the variance is 4 buns squared. If each bun is worth 3 yuan, the deviations are −6 and +6 yuan, making the variance 36 yuan squared."
       }
     },
     {
@@ -2349,8 +2349,8 @@
         }
       ],
       "scene": {
-        "zh": "你给四盆花各播一粒同批种子，把发芽记为成功。如果各盆条件相同、发芽近似独立，就能用二项分布估计几盆会出苗。若共用水槽受污染，独立假设就值得重查。",
-        "en": "Sow one seed in each of four pots. With equal germination chances and approximately independent outcomes, a binomial model describes the number that sprout. Shared contaminated water could break independence."
+        "zh": "小安把4粒豆子分种在4个杯子里。假设每粒发芽的机会都是一半，谁发芽也不影响别的杯子。她想知道恰好一杯发芽的机会：发芽的可以是任一杯，共4种排法；每种排法都是1/16，所以是4/16。这里数的是发芽的杯数，哪一杯放在窗台左边并不重要。",
+        "en": "An plants one bean in each of four cups. Suppose each has a one-half chance of sprouting, independently. For exactly one sprout, any one of the four cups can be the lucky one. Each particular pattern has probability 1/16, giving 4/16 altogether. The count of sprouting cups matters; their order on the windowsill does not."
       }
     },
     {
@@ -2496,8 +2496,8 @@
         }
       ],
       "scene": {
-        "zh": "冰品店每天同时记气温与冰棒销量。两者在同一天都高于各自均值时，两个偏差相乘为正；连续多天如此，就会推高协方差。",
-        "en": "An ice-cream shop records temperature and sales together. On days both exceed their own averages, their deviations have a positive product. Many such days push covariance upward."
+        "zh": "冰棒摊三天的记录是：20度卖10根，25度卖20根，30度卖30根。小齐拿中间那天当平均水平看：凉的那天，气温和销量都偏低；热的那天，两样都偏高。同一天的两个偏差常常同向，协方差就偏正。把温度改用华氏度，协方差数值会变，相关系数表达的同向程度却一样。",
+        "en": "An ice-pop stall records 10 sales at 20°C, 20 at 25°C and 30 at 30°C. On the cool day both temperature and sales are below their averages; on the hot day both are above. Deviations moving together make covariance positive. Recording Fahrenheit changes the numerical covariance, but correlation still describes the same strength of association."
       }
     },
     {
@@ -2641,8 +2641,8 @@
         }
       ],
       "scene": {
-        "zh": "你同时经营雨伞和遮阳帽。雨天一边多卖、一边少卖，两种收入的反向变化能抵消部分波动。合计收入的风险要看它们怎样一起变。",
-        "en": "You sell umbrellas and sun hats. On rainy days one sells more and the other less. Their opposing movements can smooth combined takings, so total risk depends on how sales move together."
+        "zh": "小郑雨天卖伞赚80元、卖帽赚20元，晴天恰好反过来。只盯着伞摊，他每天收入能差60元；把两摊账本合起来，晴天雨天都是100元。这是个极端的小例子：一边少赚时另一边正好多赚，总收入就稳了。算两摊合计的波动，要看它们是不是一起涨跌。",
+        "en": "Zheng earns 80 yuan on umbrellas and 20 on hats when it rains. In sunshine the amounts swap. Umbrella earnings alone swing by 60 yuan, but the two stalls together bring in 100 either way. Here the gains happen to cancel the losses exactly. To judge the risk of the total, check how the two stalls move together."
       }
     },
     {
@@ -2790,8 +2790,8 @@
         }
       ],
       "scene": {
-        "zh": "导航显示通勤耗时的连续分布。要估计20到30分钟抵达的机会，就看这十分钟下方的面积；单看25分钟处曲线有多高，回答不了区间问题。",
-        "en": "A navigation app models trip time continuously. The chance of arriving in 20 to 30 minutes is the area under that whole interval. The height at minute 25 cannot answer the interval question."
+        "zh": "小陶看外卖平台的到餐时间图。客服告诉她，30分钟内送到的占70%，20分钟内送到的占25%。她问“那20到30分钟这段呢？”从70%里扣掉前20分钟的25%，还剩45%。在密度图上，这45%就是20和30之间那整条窄带下的面积。",
+        "en": "Tao checks a food-delivery chart. The service says 70% arrive within 30 minutes and 25% within 20. What share arrives between 20 and 30? Remove the first 25% from the 70% and 45% remain. On a density plot, that 45% is the whole area under the curve between minutes 20 and 30."
       }
     },
     {
@@ -2932,8 +2932,8 @@
         }
       ],
       "scene": {
-        "zh": "地铁严格每8分钟一班，你在两班之间等可能地到站。只要赶在下一班前最后两分钟到，就最多等两分钟，所以这件事占整个周期的四分之一。",
-        "en": "Trains arrive exactly eight minutes apart and you arrive uniformly within the cycle. Arriving during its last two minutes means waiting at most two minutes, which covers one quarter of the cycle."
+        "zh": "地铁8:00和8:08准时发车。小余没有看时刻表，这8分钟里哪个时刻到站都一样可能。她要是8:02到，就得等6分钟；要是8:07到，只等1分钟。想最多等2分钟，就得落在最后2分钟里。8分钟里占了2分钟，机会就是四分之一。",
+        "en": "Trains leave at 8:00 and 8:08 sharp. Yu arrives at a random instant between them, with no part of the interval favoured. At 8:02 she waits six minutes; at 8:07 she waits one. To wait at most two minutes she must arrive in the last two of the eight minutes. That gives a one-in-four chance."
       }
     },
     {
@@ -3077,8 +3077,8 @@
         }
       ],
       "scene": {
-        "zh": "烘焙店称量同一机器切出的面团，多数挤在目标重量附近。若直方图近似对称钟形，就可用均值定位中心，再用标准差估算超重面团占比。",
-        "en": "Most dough portions from a cutter cluster near the target weight. If their histogram is roughly bell-shaped and symmetric, use its mean and standard deviation to estimate the overweight share."
+        "zh": "面包师把小面团挨个称重，多数在100克附近，90克和110克都少见。假设重量大致呈钟形，标准差是5克。那么95到105克是中心左右各一个标准差，大约能装下68%的面团。换一台切得更不匀的机器，即使平均仍是100克，这个范围里也可能装不下那么多了。",
+        "en": "A baker weighs dough balls. Most cluster around 100 g; 90 g and 110 g are rarer. Suppose the weights are roughly normal with a standard deviation of 5 g. From 95 to 105 g is one standard deviation either side of the centre, covering about 68%. A less consistent cutter could keep the same average but put fewer portions in that band."
       }
     },
     {
@@ -3224,8 +3224,8 @@
         }
       ],
       "scene": {
-        "zh": "你两次跑步都比训练组平均快一分钟。若一组用时本来就很接近，这一分钟更突出。把差距除以各组标准差，才知道自己分别离中心有多远。",
-        "en": "You beat two running groups’ average times by one minute each. The same gap stands out more in the more consistent group. Divide by each group’s standard deviation to compare relative positions."
+        "zh": "小周英语考80分，数学也考80分。英语班平均70、标准差5，他高出两个标准差；数学班平均75、标准差10，他只高出半个。两张卷子都是80分，但相对各自班级，他英语更突出。把“高多少分”换成“高几个标准差”，就是标准化。",
+        "en": "Zhou scores 80 in English and 80 in maths. In English the class averages 70 with a standard deviation of 5: he is two standard deviations above average. In maths the average is 75 and the standard deviation is 10: he is only half a standard deviation above. Standardising puts the two marks on a scale that shows where he stands in each class."
       }
     },
     {
@@ -3369,8 +3369,8 @@
         }
       ],
       "scene": {
-        "zh": "为了准时赴约，你想找一个缓冲时间，使十次类似行程里大约九次能赶到。把用时从短到长排，找到覆盖前九成的位置，就是要参考的分位数。",
-        "en": "To arrive on time on roughly nine trips out of ten, sort comparable journey times and find the point covering the shortest 90 percent. That percentile is the time budget you want."
+        "zh": "小叶去机场，平时开车平均40分钟。她翻出100次类似行程，由短到长排好，发现90次在55分钟内到，另外10次更久。她若想按过去经验十次里约九次赶到，就会给路上留55分钟。这个“能罩住前九成行程”的时间，就是她要找的90%分位数。",
+        "en": "Ye usually takes 40 minutes on average to drive to the airport. She sorts 100 similar trips and sees that 90 took at most 55 minutes and ten took longer. For a time budget that covered about nine trips in ten, she would allow 55 minutes. That cutoff is the 90th percentile she needs."
       }
     },
     {
@@ -3517,8 +3517,8 @@
         }
       ],
       "scene": {
-        "zh": "你要为两段行程预留总时间。若两段耗时联合正态，总时间也服从正态；若两段都会受同一场堵车影响，求总方差时还得计入协方差。",
-        "en": "Budget time for a two-leg journey. If both durations are jointly normal, their sum is normal. If the same congestion affects both legs, include covariance when calculating total variance."
+        "zh": "小高补货，两家分店平均每天分别要40和60瓶水，标准差是3瓶和4瓶。假设两店需求独立、各自近似正态，总量就以100瓶为中心，标准差约是√(3²+4²)=5瓶。若两店都在同一球场旁，比赛日可能一起爆单，再按5瓶估波动就容易估小。",
+        "en": "Gao supplies two shops averaging 40 and 60 bottles a day, with standard deviations of 3 and 4 bottles. If demands are independent and approximately normal, the total is centred at 100 with a standard deviation of about √(3²+4²)=5 bottles. If both shops sit beside the same stadium, match days can lift both at once and five may understate the swings."
       }
     },
     {
@@ -3661,8 +3661,8 @@
         }
       ],
       "scene": {
-        "zh": "单笔菜市场消费往往右偏。把许多独立顾客随机分组，记录每组的平均消费。组足够大且总体方差有限时，这些平均数的分布会比单笔金额更接近钟形。",
-        "en": "Market purchases can be right-skewed. Randomly group independent shoppers and record each group’s average spend. With large groups and finite population variance, these averages approach a bell-shaped distribution."
+        "zh": "菜市场有很多十几元的小票，偶尔冒出一张几百元的。小苗闭眼随机抽30张，只记一个数：这组平均每张多少钱。把小票放回、打乱，再做很多组。单张金额依旧一边倒，但各组均价里，特别高和特别低的更少，多数挤在中间。样本够大且独立时，趋近钟形的是这一堆均价。",
+        "en": "A market has many small receipts and an occasional huge one. Miao randomly picks 30 receipts and records just the group average. She returns them, mixes and repeats many times. Individual bills still look lopsided. But very high and low group averages are rarer, with most near the middle. With sufficiently large independent samples and finite variance, it is the averages that approach a bell shape."
       }
     },
     {
@@ -3802,8 +3802,8 @@
         }
       ],
       "scene": {
-        "zh": "票务员估计大量独立预约中最多有多少人到场。人数只能一人一人地数；用平滑钟形曲线近似时，算“至多50人”要把边界放到50.5，覆盖完整的第50格。",
-        "en": "A ticket clerk estimates attendance from many independent reservations with equal show-up chances. To approximate “at most 50” using a smooth normal curve, place the boundary at 50.5 to include the full bar for 50."
+        "zh": "小赵有100位预约客人，假设每人独立到场的机会都是一半。他在纸上给每个人数画一格，50人那格从49.5画到50.5。要用平滑的钟形曲线估“最多来50人”，就把50人这一整格也涂上，涂到50.5为止。停在50，会把属于50人的那格截掉一半。",
+        "en": "Zhao has 100 bookings, each independently showing up with probability one-half. On his chart, the bar for 50 people stretches from 49.5 to 50.5. When he uses a smooth bell curve to estimate “at most 50”, he shades the entire bar for 50, up to 50.5. Stopping at 50 would cut that last bar in half."
       }
     },
     {
@@ -3945,8 +3945,8 @@
         }
       ],
       "scene": {
-        "zh": "物业在工作日早晨的电梯里调查全楼住户。上夜班或居家办公的人很可能没被问到。继续在同一时间多拦人，仍然遗漏同一批住户。",
-        "en": "A building manager surveys residents in the lift on weekday mornings. Night workers and remote workers may be missed. Interviewing more people at that same hour leaves the same gap."
+        "zh": "物业小许想问“全楼住户要不要把健身房开到晚上11点”。他早上7点守在电梯口，拦了50人。邻居提醒：“我上夜班，那会儿还没回家。”明天照旧再问50人，夜班住户还是可能没人答。小许改从住户名单随机抽门牌，再约合适时间联系。",
+        "en": "Xu wants to know whether residents want the gym open until 11 p.m. He catches 50 people by the lift at 7 a.m. “I work nights. I’m not even home then,” a neighbour says. Asking 50 more people at the same hour could miss the same neighbours. Xu instead samples addresses from the resident list and arranges times to reach them."
       }
     },
     {
@@ -4085,8 +4085,8 @@
         }
       ],
       "scene": {
-        "zh": "家庭记账时，你抽取若干天的买菜小票，用平均金额估计平日每天花费。换一批日期会算出另一数字，所以这个点估计也有抽样波动。",
-        "en": "Sample several days of grocery receipts and average them to estimate daily spending. A different sample of dates gives a different number, so even a single point estimate varies across samples."
+        "zh": "小陆搬家，想知道平时一天买菜花多少，却没有完整账本。她随机找出三天的小票：30、45、60元，加起来135元，除以3，先报45元。这里“抽几天再取平均”是她的办法，“45元”是这次算出的点估计。再抽三天，报出的数可能会换。",
+        "en": "Lu wants her usual daily grocery spend but lacks a full ledger. She samples three days with bills of 30, 45 and 60 yuan. The total is 135, so she reports 45 yuan a day. “Sample days and average the bills” is her method. The 45 yuan is this sample’s point estimate. Another three days could give a different number."
       }
     },
     {
@@ -4225,8 +4225,8 @@
         }
       ],
       "scene": {
-        "zh": "咖啡店每次随机抽一桌顾客的账单估计客单价。若改为独立随机抽四倍多的账单，均值的标准误会减半；单张账单的金额仍可以相差很大。",
-        "en": "A café estimates average spend from a random sample of bills. Quadrupling the number of independent bills halves the standard error of the mean. Individual bills can still vary widely."
+        "zh": "店长问平均客单价是多少。小方每次随机抽25张小票算平均，换25张，答案会晃一晃。假如单张小票的标准差是20元，独立抽25张时，均价的标准误是20/5=4元；改抽100张，就变成20/10=2元。更稳的是报给店长的平均数，顾客本人还是可能一单花很多。",
+        "en": "Fang estimates average spend from 25 random receipts. A fresh batch gives a slightly different average. If individual bills have a standard deviation of 20 yuan and draws are independent, the average has a standard error of 20/5=4 yuan. With 100 receipts it falls to 20/10=2. The estimate he gives the manager gets steadier; individual customers can still spend very different amounts."
       }
     },
     {
@@ -4379,8 +4379,8 @@
         }
       ],
       "scene": {
-        "zh": "民调员想象让许多团队独立重做同一次抽样调查。每队都会画出不同的区间。95%说的是这种画法在长期重复中覆盖固定真实比例的频率。",
-        "en": "Imagine many polling teams independently repeating the same survey design. Each draws a different interval. The 95% refers to how often that procedure covers the fixed true proportion in repeated use."
+        "zh": "全校到底几成人支持延长图书馆开放？想象100个小组各自随机抽一批同学。甲组算出52%到62%，乙组算出48%到58%。全校真实比例只有一个，变来变去的是这些区间。“95%”评价的是这套做法：一批批重做，长期看，画出的区间约有95%能圈住真值。",
+        "en": "How many students support later library hours? Imagine 100 teams taking separate random samples. One reports 52% to 62%; another reports 48% to 58%. The true campus share stays fixed while the intervals change. The 95% describes the method: over repeated sampling, about 95% of the intervals it produces cover that fixed share."
       }
     },
     {
@@ -4525,8 +4525,8 @@
         }
       ],
       "scene": {
-        "zh": "面包师随机称几只面包来估算平均重量。总体标准差未知，他用样本标准差算标准误，小样本且重量近似正态时再用 t 临界值画出均值区间。",
-        "en": "A baker weighs random loaves to estimate mean weight. Population spread is unknown, so he estimates the standard error from the sample. For a small approximately normal sample, he uses a t critical value."
+        "zh": "烘焙师随机称了16个面包，平均100克，样本标准差8克。老板问：“整批平均重量能估到多准？”整批的标准差不知道，若单个重量近似正态，就用 t。平均数的标准误是8/4=2克，95%临界值约2.13，所以答“整批平均大概在96到104克之间”。这是在估整批平均，一只面包完全可能重110克。",
+        "en": "A baker weighs 16 random loaves. They average 100 g with a sample standard deviation of 8 g. The boss asks how precisely that estimates the batch mean. The batch spread is unknown, so for approximately normal weights she uses t. The standard error is 8/4=2 g and the 95% multiplier is about 2.13, giving roughly 96 to 104 g for the mean. A single loaf could still weigh 110 g."
       }
     },
     {
@@ -4667,8 +4667,8 @@
         }
       ],
       "scene": {
-        "zh": "小区随机调查居民是否支持延长快递柜开放时间，每人只答是或否。用赞成人数除以受访人数，再考虑抽样波动，才得到全体居民支持率的区间。",
-        "en": "Residents in a random survey vote yes or no on longer parcel-locker hours. Divide yes votes by respondents, then account for sampling variability to estimate an interval for support across the community."
+        "zh": "楼里随机问了100位住户，有60位支持加装快递柜。物业想在公告上写“全楼正好60%支持”。小李提醒，再抽100人，举手的人数很可能变。按这次样本估，支持率上下大约要留10个百分点，约50%到70%。这样读者既看见这次有多少人赞成，也知道估计有多粗。",
+        "en": "Sixty of 100 randomly surveyed residents want parcel lockers. The manager starts a notice: “Exactly 60% of the building supports them.” Li points out that another 100 residents might vote differently. The approximate 95% margin here is ten percentage points, giving roughly 50% to 70%. Readers can see both the sample result and how rough the estimate is."
       }
     },
     {
@@ -4809,8 +4809,8 @@
         }
       ],
       "scene": {
-        "zh": "超市想把平均排队时间估到正负一分钟以内。经理先用试调查估计等候时间的波动，再按目标精度倒推要观察多少人。若允许误差减半，所需样本量约变四倍。",
-        "en": "A supermarket wants mean queue time to within a minute. Using pilot variability, the manager works backwards from that target to the observation count. Halving the margin roughly quadruples the required sample."
+        "zh": "小严想调查平均排队时间。上次的估算要看约100人，才能把误差范围压到正负2分钟。经理这次要求正负1分钟。小严算了算：同样的置信水平和人群波动，误差要减半，人数得变成约四倍，也就是约400人。于是他按400份记录来排班。",
+        "en": "Yan’s previous queue survey needed about 100 observations for a margin of two minutes either way. This time the manager wants one minute either way. At the same confidence level and with the same variability, halving the margin takes about four times as many people. Yan schedules enough shifts for roughly 400 observations."
       }
     },
     {
@@ -4965,8 +4965,8 @@
         }
       ],
       "scene": {
-        "zh": "洗衣店声称新流程能缩短平均取衣时间。店主先写下基准和“更短”这个方向，再记录用时，这样就不会看到结果后临时改成另一种主张。",
-        "en": "A laundry claims its new process cuts average collection time. The owner writes down the benchmark and the “shorter” alternative before measuring, so the claim does not change after seeing the data."
+        "zh": "洗衣店原来平均等10分钟取衣，新流程上线，店长问：“真的快了吗？”小于在看数据前写下规则：先按“平均仍是10分钟或更久”来审视证据，只有数据有力支持“少于10分钟”，才宣布变快。顾客只关心更快，这句话也就定下了检验该看哪一边。",
+        "en": "A laundry used to take ten minutes on average to hand over clothes. After a change the owner asks, “Is it really faster?” Before checking the data, Yu writes the rule: start from an average of ten minutes or more, and claim improvement only if the data support less than ten. The owner’s question determines which direction to test."
       }
     },
     {
@@ -5111,8 +5111,8 @@
         }
       ],
       "scene": {
-        "zh": "冰箱温度警报以“制冷正常”为默认状态。正常时报警是误报，真的升温却没响是漏报。调低报警门槛可能更快发现升温，也可能增加误报。",
-        "en": "A fridge alarm takes normal cooling as its default. Sounding during normal operation is a false alarm. Staying silent during warming is a miss. A lower threshold can detect warming sooner but trigger more false alarms."
+        "zh": "冰箱超过8度才算故障。周一实际只有4度，警报却响了，店员白跑一趟，这是误报。周二实际12度，警报没响，酸奶可能坏掉，这是漏报。店长若说“宁肯多跑几次，也别漏掉坏冰箱”，就会愿意把报警门槛调得更敏感。",
+        "en": "A fridge counts as faulty above 8°C. On Monday it is 4°C but the alarm rings and a worker makes a wasted trip: a false alarm. On Tuesday it is 12°C and stays silent, risking spoiled yoghurt: a miss. A manager willing to make extra trips to catch more real faults might choose a more sensitive alarm threshold."
       }
     },
     {
@@ -5261,8 +5261,8 @@
         }
       ],
       "scene": {
-        "zh": "配送站想判断平均送达时间是否偏离30分钟。样本均值只差两分钟，如果路线时间十分分散，这个差距可能很普通。除以标准误才知道差距相对抽样噪声有多大。",
-        "en": "A delivery station compares mean travel time with 30 minutes. A two-minute sample gap could be ordinary if routes vary widely. Scaling by the standard error measures the gap against sampling noise."
+        "zh": "站长承诺平均30分钟送到。小韩随机记了25单，平均32分钟，样本标准差10分钟。多出的2分钟算大吗？平均数本身就会晃，标准误是10/5=2分钟。于是这次只高出一个标准误，t=1。按常用双侧5%标准，这批记录还不足以说平均时间偏离了承诺。",
+        "en": "A depot promises an average of 30 minutes. Han samples 25 deliveries: average 32, sample standard deviation 10 minutes. Is that two-minute gap big? The mean itself has a standard error of 10/5=2 minutes, so the gap is just one standard error, t=1. On a usual two-sided 5% test, these records give insufficient evidence of a departure from 30."
       }
     },
     {
@@ -5403,8 +5403,8 @@
         }
       ],
       "scene": {
-        "zh": "桌游玩家怀疑硬币偏向正面。先假设硬币公平，再问公平硬币投同样多次时，能有多大机会出现眼前这么偏或更偏的结果。这个概率回答的是证据有多反常。",
-        "en": "Board-game players suspect a coin favours heads. Assuming fairness, they ask how often the same number of tosses would produce this many heads or more. That one-sided probability measures how unusual their evidence is under fairness."
+        "zh": "桌游开始前，小陈先约定：“我只怀疑这枚硬币太容易出正面。”他抛5次，次次正面。如果硬币公平、每次独立，这么偏向正面的结果只有连续5个正面一种，机会是1/32，约3.1%。这个 p 值说的是“公平硬币也抛出这种结果有多稀奇”。它没有给硬币本身贴上“有96.9%概率作弊”的标签。",
+        "en": "Before tossing, Chen says he suspects the coin favours heads. All five tosses land heads. If the coin is fair and tosses are independent, the only result at least this far towards heads is five heads, with chance 1/32, about 3.1%. This one-sided p-value measures how surprising the result is under fairness. It does not give a 96.9% probability that the coin is rigged."
       }
     },
     {
@@ -5545,8 +5545,8 @@
         }
       ],
       "scene": {
-        "zh": "图书馆要检验预约爽约率是否高于平时的10%。先按10%推算随机样本中比例本应怎样波动，再看这周观测到的比例距离基准有多远。",
-        "en": "A library tests whether reservation no-shows exceed the usual 10%. Compute how sample proportions should fluctuate at 10%, then compare this week’s observed proportion with that benchmark."
+        "zh": "图书馆平常约有10%的预约者不来。这周随机看100条独立预约，16人没来。管理员想知道是不是变差了。先按老比例想：100人该有约10个爽约，人数的标准差是√(100×0.1×0.9)=3人。这次多了6人，约高两个标准差，管理员便有理由进一步查本周的变化。",
+        "en": "A library usually has a 10% no-show rate. In a random sample of 100 independent bookings this week, 16 people missed theirs. At the old rate, about ten misses are expected, with a count standard deviation of √(100×0.1×0.9)=3. The six extra misses put this week about two standard deviations above the benchmark, enough to warrant a closer look."
       }
     },
     {
@@ -5688,8 +5688,8 @@
         }
       ],
       "scene": {
-        "zh": "同一家维修店给不同工时的订单报价。直线的起点可代表基础费，斜率表示每多一小时预测费用增加多少。某张账单高于预测的部分，就是这张账单的残差。",
-        "en": "A repair shop quotes jobs of different durations. The intercept can represent a base fee and the slope the predicted extra charge per hour. The amount an actual bill exceeds its prediction is its residual."
+        "zh": "修车师傅拿旧账单估价：“上门大约20元，每干一小时再加30元。”小孙的车修了2小时，照这条线估是80元，结账却是90元。他在账本旁记“+10”。这10元叫残差，就是这单实际比模型估的多收了多少。下一单还没结账，他能先报估价，却还不知道残差。",
+        "en": "A mechanic estimates from old bills: about 20 yuan for the visit plus 30 per hour. Sun’s two-hour repair is predicted to cost 80 yuan, but the actual bill is 90. He writes “+10” beside it. That gap, actual minus predicted, is the residual. For the next job he can quote a prediction, but he cannot know its residual until the bill arrives."
       }
     },
     {
@@ -5831,8 +5831,8 @@
         }
       ],
       "scene": {
-        "zh": "骑手把里程和配送时间画成点。移动一条候选直线，有的订单更贴近、有的更远。把每条订单的纵向距离平方再加总，最低的那条线就是最小二乘拟合。",
-        "en": "A rider plots distance against delivery time. Moving a candidate line helps some orders and hurts others. Square each vertical gap and add them. The line with the lowest total is the least-squares fit."
+        "zh": "骑手小冯拿三单试两条估时线。甲线三次分别估多2分钟、估少2分钟、刚好；乙线估多1分钟、估少1分钟、刚好。光把正负差相加，两条都是0。改成先平方再加，甲得8，乙得2，这两条里乙更贴近记录。最小二乘就是用这把尺去挑总分最低的线。",
+        "en": "Feng tries two time-estimate lines on three deliveries. Line A is two minutes over, two under and spot on. B is one over, one under and spot on. Adding signed errors gives zero for both. Square first and add: A scores 8 and B scores 2. B is closer on these trips. Least squares uses this score to choose the lowest-scoring line among all candidates."
       }
     },
     {
@@ -5975,8 +5975,8 @@
         }
       ],
       "scene": {
-        "zh": "地图用里程预测车程。想知道通常偏差几分钟，就把历史残差平方，加总后按残差自由度求平均，再开方。开方后才回到司机熟悉的分钟单位。",
-        "en": "A map predicts drive time from distance. Square past residuals, sum them, divide by residual degrees of freedom and take the square root. The result expresses typical scatter in minutes again."
+        "zh": "小郭用里程估骑车时间。十趟车拟合一条有起点、有斜率的直线，软件报残差平方和72。店长只问：“一般会差几分钟？”两个参数用掉两个自由度，72除以剩下的8得到9分钟²，再开方是3分钟。小郭答“偏差大致是几分钟这个量级”，赶车时仍会多留时间，因为某一趟可能差得更多。",
+        "en": "Guo fits a line with an intercept and slope to ten bike trips. The software reports a residual sum of squares of 72. His boss asks, “About how many minutes off are we?” Two fitted parameters leave eight degrees of freedom. Divide 72 by 8 to get 9 minutes squared and take the square root: three minutes. That is the rough scale of the errors; a particular trip can miss by more."
       }
     },
     {
@@ -6129,8 +6129,8 @@
         }
       ],
       "scene": {
-        "zh": "租房时，离地铁近的房子往往面积也不同。把面积和步行距离都放入模型后，距离系数描述同等面积下，多走一分钟对应的预测租金变化。",
-        "en": "Flats near the metro may differ in size. Include both floor area and walking time. The walking-time coefficient describes the predicted rent change per extra minute for flats of the same size."
+        "zh": "小杨租房，看中两套都是50平方米的房子。一套走到地铁要3分钟，另一套8分钟。假设模型里，面积相同时，每多走1分钟，预测月租少30元。那么多走5分钟的那套，预测便宜150元。若第二套还多出一间房，就不能把整笔租金差都算在这5分钟头上。",
+        "en": "Yang compares two 50-square-metre flats. One is three minutes from the metro and the other eight. His model says each extra walking minute predicts 30 yuan less monthly rent at the same floor area. Five more minutes therefore predicts 150 yuan less. If the second flat were also larger, he could not attribute the entire rent gap to the walk."
       }
     },
     {
@@ -6270,8 +6270,8 @@
         }
       ],
       "scene": {
-        "zh": "面包店先用平均销量预测每一天，再加入天气和星期。R²看样本中原有的波动减少了多少。再加一个几乎无用的变量，普通 R²不会下降，调整后 R² 却可能下降。",
-        "en": "A bakery first predicts daily sales with the average, then adds weather and weekday. R² measures the share of in-sample variation explained. Adding a weak predictor cannot lower ordinary R² on the same data, but adjusted R² may fall."
+        "zh": "面包店老板原先每天都报同一个平均销量。把每天“报错多少”平方再加，得100。小马把星期几也算进去，同一批日子的错误分降到40，原先的100分消掉60分，所以 R²=60%。老板又想加“日期尾号”，错误分只从40降到39。多用一个变量值不值？调整后 R² 会把这个代价也算进去。",
+        "en": "A baker used to predict the same average sales every day. Squaring and adding the daily misses gives a score of 100. Adding weekday cuts the score on those same days to 40. The model removed 60 of the original 100, so R² is 60%. Adding the last digit of the date only moves 40 to 39. Adjusted R² asks whether that tiny improvement was worth another predictor."
       }
     },
     {
@@ -6407,8 +6407,8 @@
         }
       ],
       "scene": {
-        "zh": "跑步教练用训练时长预测比赛成绩。每次多抽一批运动员，估出的斜率都会变。斜率区间描述这种估计的不确定性，单位仍是每多训练一小时对应的成绩变化。",
-        "en": "A coach regresses race time on training hours. Different samples of runners give different slopes. A slope interval captures estimation uncertainty in units of race-time change per additional training hour."
+        "zh": "配送员问：“多骑一公里，一般多花多久？”小乔从旧订单估出每公里多2分钟，但换一批订单，斜率也会变。假设斜率标准误是0.5分钟/公里，95%临界值约2，误差余量就是1分钟/公里。她向站长报“平均每多一公里，大约多1到3分钟”。这说的是平均规律，遇上红灯的那一单可能多花5分钟。",
+        "en": "A rider asks how much longer one extra kilometre usually takes. Qiao estimates two extra minutes per km, but a new batch of orders would give a different slope. With slope SE 0.5 minute/km and a 95% multiplier near two, the margin is about one minute/km. She reports roughly one to three extra minutes per km on average. A single trip with red lights could take five minutes longer."
       }
     },
     {
@@ -6543,8 +6543,8 @@
         }
       ],
       "scene": {
-        "zh": "奶茶店把气温和周末都放进销量模型。店长问“控制气温后，周末这项还有信息吗？”检验周末系数是否为零，就是把估计差距和这个系数自己的标准误比较。",
-        "en": "A tea shop models sales using temperature and a weekend indicator. Does weekend still carry information at a given temperature? Testing its coefficient against zero compares the estimated gap with that coefficient’s own standard error."
+        "zh": "奶茶店老板说：“周末一定更好卖吧？”小兰先在模型里考虑气温，再比较周末和平日。模型估周末多卖6杯，可这个系数的标准误就有4杯。6÷4=1.5，离“没差别”的零点只有1.5个标准误。按常用双侧5%检验，这批数据还不够让她跟老板打包票。",
+        "en": "“Weekends must sell better, right?” asks a tea-shop owner. Lan accounts for temperature and estimates six extra cups on weekends. But the standard error of that estimate is four cups. Six divided by four is 1.5, only 1.5 standard errors from the zero-difference benchmark. A usual two-sided 5% test gives her too little evidence to promise the owner a weekend boost."
       }
     },
     {
@@ -6680,8 +6680,8 @@
         }
       ],
       "scene": {
-        "zh": "电影院用天气和票价预测上座率。经理先问整组变量比只报平均上座率有无帮助。整体 F 检验回答这个联合问题；要弄清具体是哪项，还得分别看系数。",
-        "en": "A cinema predicts attendance from weather and ticket price. Management first asks whether the predictors together help beyond the mean. The overall F-test addresses this joint question. Individual coefficients answer narrower questions."
+        "zh": "影院经理以前只报平均上座率，现在让小宋试着同时用票价和天气。看23天的数据，两项合起来解释了120份波动，平均每项60份；剩下60份没解释，除以20个残差自由度，每份是3。60÷3=20，就是整体 F 值。经理用它先问“这两项合起来有没有用”，还不能凭这个数决定该调票价。",
+        "en": "A cinema manager asks Song to improve on predicting average attendance by using ticket price and weather together. Over 23 days the model explains 120 units of squared variation, or 60 per predictor. The remaining 60 over 20 residual degrees of freedom gives 3. Their ratio, 60/3=20, is the overall F statistic. It helps ask whether the pair contributes together; it cannot by itself tell the manager to change prices."
       }
     },
     {
@@ -6818,8 +6818,8 @@
         }
       ],
       "scene": {
-        "zh": "复习第一小时可能比第六小时带来更大的进步。在模型里同时放入时长和时长平方后，比较从1到2小时与从5到6小时的预测差，就能读出随起点变化的增量。",
-        "en": "The first hour of revision may help more than the sixth. Include hours and hours squared, then compare predicted gains from hours 1 to 2 and 5 to 6. The gain now depends on the starting point."
+        "zh": "小何给自习室做预测：复习 h 小时，分数估为50+8h−h²。在这张练习表里，从1小时到2小时，预测从57分涨到62分，多5分；从3小时到4小时，从65分到66分，只多1分。同样是多学一小时，起点不同，增加的分数就不同。平方项让线能弯，别拿这条练习曲线去猜通宵会考几分。",
+        "en": "He models a practice score after h study hours as 50+8h−h². From one to two hours, the prediction rises from 57 to 62, a five-point gain. From three to four it rises from 65 to 66, only one point. Another hour gives a different gain depending on where you start. The squared term lets the line bend. Extending this practice curve to an all-night session would be a poor guess."
       }
     }
   ]
