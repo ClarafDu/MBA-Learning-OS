@@ -176,7 +176,9 @@
       "source": "补充基础 / Supplement",
       "pages": [],
       "lab": "proportion",
-      "media": [],
+      "media": [
+        "percent-video"
+      ],
       "questions": [
         {
           "type": "choice",
@@ -227,7 +229,25 @@
           },
           "id": "numbers-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "圈出整体",
+          "en": "Identify the whole"
+        },
+        {
+          "zh": "找出部分",
+          "en": "Count the part"
+        },
+        {
+          "zh": "换算百分比",
+          "en": "Convert to percent"
+        }
+      ],
+      "scene": {
+        "zh": "两家水果店各退了5盒草莓。甲店卖了50盒，乙店卖了100盒。经理把退货单分别放回各店的销售单里，才看出甲店每百盒退10盒，乙店退5盒。",
+        "en": "Two fruit shops each received five returns. One sold 50 boxes and the other 100. Matching returns to each shop’s sales shows 10 versus 5 returns per hundred boxes."
+      }
     },
     {
       "id": "algebra",
@@ -304,7 +324,9 @@
       "source": "补充基础 / Supplement",
       "pages": [],
       "lab": "clt",
-      "media": [],
+      "media": [
+        "equation-video"
+      ],
       "questions": [
         {
           "type": "choice",
@@ -355,7 +377,25 @@
           },
           "id": "algebra-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "写出关系",
+          "en": "Write the relationship"
+        },
+        {
+          "zh": "逆向运算",
+          "en": "Undo each operation"
+        },
+        {
+          "zh": "代回核对",
+          "en": "Check by substitution"
+        }
+      ],
+      "scene": {
+        "zh": "拼车平台收起步费8元，每公里2元。看到28元账单，先拿掉固定的8元，再把20元分成每份2元，就还原出了10公里。",
+        "en": "A ride costs 8 yuan plus 2 per kilometre. From a bill of 28, remove the fixed 8 and divide the remaining 20 by 2 to recover 10 kilometres."
+      }
     },
     {
       "id": "symbols",
@@ -485,7 +525,25 @@
           },
           "id": "symbols-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "标出每次观测",
+          "en": "Index observations"
+        },
+        {
+          "zh": "按下标求和",
+          "en": "Sum the values"
+        },
+        {
+          "zh": "除以观测数",
+          "en": "Divide by their count"
+        }
+      ],
+      "scene": {
+        "zh": "店员在三张小票上写下等餐时间。x₂指第二张小票上的分钟数，Σ让他把三张都加起来，横线 x̄ 表示最后算出的平均等餐时间。",
+        "en": "A cashier records waiting times on three receipts. x₂ picks the second receipt, Σ tells her to add all three times, and x̄ labels the average."
+      }
     },
     {
       "id": "spread",
@@ -616,7 +674,25 @@
           },
           "id": "spread-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "找中心",
+          "en": "Find the centre"
+        },
+        {
+          "zh": "量出偏差",
+          "en": "Measure deviations"
+        },
+        {
+          "zh": "还原原单位",
+          "en": "Return to original units"
+        }
+      ],
+      "scene": {
+        "zh": "两条公交线平均都等10分钟。一条总是等9或11分钟，另一条常等2或18分钟。赶面试时你会在意后一条的不稳定，这就是标准差要量的东西。",
+        "en": "Two bus lines average a ten-minute wait. One takes 9 or 11 minutes and the other 2 or 18. When heading to an interview, that difference in reliability matters. Standard deviation measures it."
+      }
     },
     {
       "id": "reading-tools",
@@ -747,7 +823,25 @@
           },
           "id": "reading-tools-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "圈方向词",
+          "en": "Spot the direction word"
+        },
+        {
+          "zh": "标出尾部",
+          "en": "Mark the tail"
+        },
+        {
+          "zh": "选择累计或补集",
+          "en": "Choose cumulative area or its complement"
+        }
+      ],
+      "scene": {
+        "zh": "快递客服要查“至少等两天”的订单。英文报表写 at least，正好两天也要计入。先在时间轴上圈出两天及其右侧，再决定查询条件。",
+        "en": "A courier counts parcels delayed at least two days. A parcel delayed exactly two days qualifies. Mark two and everything to its right before setting the filter."
+      }
     },
     {
       "id": "decision",
@@ -831,7 +925,9 @@
         26
       ],
       "lab": "decision",
-      "media": [],
+      "media": [
+        "ev-video"
+      ],
       "questions": [
         {
           "type": "choice",
@@ -882,7 +978,25 @@
           },
           "id": "decision-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "列方案",
+          "en": "List choices"
+        },
+        {
+          "zh": "列可能结果",
+          "en": "List outcomes"
+        },
+        {
+          "zh": "按准则比较",
+          "en": "Compare by criterion"
+        }
+      ],
+      "scene": {
+        "zh": "野餐前要决定订室内桌还是露天桌。订桌由你选，下不下雨由天气决定。把晴天和雨天各自的体验写在两种桌旁，才看得出你愿为避雨多付多少。",
+        "en": "Booking indoors or outdoors is your choice. Rain is uncertain. Writing down the experience in each weather condition for each table clarifies what shelter is worth to you."
+      }
     },
     {
       "id": "decision-tree",
@@ -975,7 +1089,9 @@
         46
       ],
       "lab": "decision",
-      "media": [],
+      "media": [
+        "ev-video"
+      ],
       "questions": [
         {
           "type": "choice",
@@ -1026,7 +1142,25 @@
           },
           "id": "decision-tree-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "先画选择",
+          "en": "Draw the choice"
+        },
+        {
+          "zh": "再分天气",
+          "en": "Branch on weather"
+        },
+        {
+          "zh": "从末端倒推",
+          "en": "Work backwards"
+        }
+      ],
+      "scene": {
+        "zh": "摊主先决定做多少杯冷饮，下午才知道是否下雨。她在每个销量结果旁写下净收入，先在每种备货量内按天气概率加权，再比较该备多少。",
+        "en": "A vendor prepares drinks before the weather is known. She writes net earnings at each endpoint, averages over weather for each stock level, then compares the stocking choices."
+      }
     },
     {
       "id": "events",
@@ -1163,7 +1297,25 @@
           },
           "id": "events-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "标出两个集合",
+          "en": "Mark both sets"
+        },
+        {
+          "zh": "识别重叠",
+          "en": "Find overlap"
+        },
+        {
+          "zh": "计算并集",
+          "en": "Count the union"
+        }
+      ],
+      "scene": {
+        "zh": "食堂统计点过面或饭的人。小周午餐点面、晚餐点饭，两张名单都有他。合并名单时删去一次重复记录，就能数出当天服务了多少不同的人。",
+        "en": "A diner orders noodles at lunch and rice at dinner. He appears on both lists. Deduplicating the overlap counts distinct diners who ordered either dish."
+      }
     },
     {
       "id": "conditional",
@@ -1303,7 +1455,25 @@
           },
           "id": "conditional-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "知道条件",
+          "en": "Observe the condition"
+        },
+        {
+          "zh": "缩小人群",
+          "en": "Restrict the group"
+        },
+        {
+          "zh": "重新算比例",
+          "en": "Recalculate the share"
+        }
+      ],
+      "scene": {
+        "zh": "你想知道“带伞的乘客有多少穿雨衣”。先只看带伞的人，再在其中数穿雨衣的人。其他乘客走过来，也不会改变这个条件比例。",
+        "en": "To find the share of umbrella carriers wearing raincoats, first keep only umbrella carriers. Count raincoats within that group. Other passengers do not enter the denominator."
+      }
     },
     {
       "id": "bayes",
@@ -1441,7 +1611,25 @@
           },
           "id": "bayes-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "先看基准比例",
+          "en": "Start with base rates"
+        },
+        {
+          "zh": "计入信号",
+          "en": "Account for the signal"
+        },
+        {
+          "zh": "更新判断",
+          "en": "Update the odds"
+        }
+      ],
+      "scene": {
+        "zh": "手机把一封邮件标成垃圾。你翻看以往邮件，发现正常邮件很多，偶尔也被误标。把误标与真正命中的邮件放在同一堆里，才能判断这次提示有多可信。",
+        "en": "Your phone flags a message as spam. Legitimate emails are common and sometimes get flagged too. Compare false alarms with genuine hits among flagged messages to judge the warning."
+      }
     },
     {
       "id": "independence",
@@ -1576,7 +1764,25 @@
           },
           "id": "independence-q2"
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "观察一个事件",
+          "en": "Observe one event"
+        },
+        {
+          "zh": "比较条件概率",
+          "en": "Compare probabilities"
+        },
+        {
+          "zh": "判断独立性",
+          "en": "Assess independence"
+        }
+      ],
+      "scene": {
+        "zh": "袋里一红一蓝两颗糖。先拿到红糖且不放回，下一颗必是蓝糖。若放回并重新摇匀，下一次拿到蓝糖的机会又回到一半。",
+        "en": "A bag holds one red and one blue sweet. Drawing red without replacement guarantees blue next. Replace it and mix thoroughly, and the next draw again has a one-half chance of blue."
+      }
     },
     {
       "id": "random-variable",
@@ -1701,7 +1907,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "定义一次观察",
+          "en": "Define a trial"
+        },
+        {
+          "zh": "给结果赋数",
+          "en": "Assign a number"
+        },
+        {
+          "zh": "列出分布",
+          "en": "List its distribution"
+        }
+      ],
+      "scene": {
+        "zh": "门铃可能响，也可能不响。你约定 X 是晚饭半小时内的响铃次数，于是“没人来”和“来了两次”变成0和2。用同一规则记录很多天，就能估计各取值的概率。",
+        "en": "Define X as doorbell rings during dinner’s first half hour. No visitor gives 0 and two rings give 2. Repeating the same observation across days estimates the probability of each count."
+      }
     },
     {
       "id": "expectation",
@@ -1782,7 +2006,8 @@
       ],
       "lab": "binomial",
       "media": [
-        "binomial-video"
+        "binomial-video",
+        "ev-video"
       ],
       "questions": [
         {
@@ -1821,7 +2046,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "列出取值",
+          "en": "List outcomes"
+        },
+        {
+          "zh": "乘对应概率",
+          "en": "Weight by probability"
+        },
+        {
+          "zh": "加权求和",
+          "en": "Add contributions"
+        }
+      ],
+      "scene": {
+        "zh": "早餐摊有时一份套餐都卖不出，有时能卖十份。摊主按各类早晨出现的频率计算备料参考量。得到的小数是长期平均，一天里仍只能卖整份。",
+        "en": "A breakfast stall may sell zero or ten set meals. Weighting each outcome by how often that kind of morning occurs gives a planning average. An individual day still has whole meals."
+      }
     },
     {
       "id": "variance",
@@ -1943,7 +2186,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "减去期望",
+          "en": "Subtract the mean"
+        },
+        {
+          "zh": "平方偏差",
+          "en": "Square deviations"
+        },
+        {
+          "zh": "按概率平均",
+          "en": "Average by probability"
+        }
+      ],
+      "scene": {
+        "zh": "两位室友平时通勤都平均30分钟。小李的早到和迟到互相抵消，光加偏差看不出误车风险。把偏差平方，特别慢的那几天就会显出来。",
+        "en": "Two roommates average 30 minutes to work. Early and late trips cancel when signed differences are added. Squaring differences makes unusually slow days count in the measure of spread."
+      }
     },
     {
       "id": "binomial",
@@ -2072,7 +2333,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "固定试验次数",
+          "en": "Fix the trial count"
+        },
+        {
+          "zh": "核对独立与同概率",
+          "en": "Check independence and equal chances"
+        },
+        {
+          "zh": "数成功次数",
+          "en": "Count successes"
+        }
+      ],
+      "scene": {
+        "zh": "你给四盆花各播一粒同批种子，把发芽记为成功。如果各盆条件相同、发芽近似独立，就能用二项分布估计几盆会出苗。若共用水槽受污染，独立假设就值得重查。",
+        "en": "Sow one seed in each of four pots. With equal germination chances and approximately independent outcomes, a binomial model describes the number that sprout. Shared contaminated water could break independence."
+      }
     },
     {
       "id": "covariance",
@@ -2161,7 +2440,9 @@
         38
       ],
       "lab": "portfolio",
-      "media": [],
+      "media": [
+        "cov-video"
+      ],
       "questions": [
         {
           "id": "covariance-case1",
@@ -2199,7 +2480,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "成对记录",
+          "en": "Pair observations"
+        },
+        {
+          "zh": "比较偏离方向",
+          "en": "Compare deviations"
+        },
+        {
+          "zh": "判断同涨同跌",
+          "en": "Identify co-movement"
+        }
+      ],
+      "scene": {
+        "zh": "冰品店每天同时记气温与冰棒销量。两者在同一天都高于各自均值时，两个偏差相乘为正；连续多天如此，就会推高协方差。",
+        "en": "An ice-cream shop records temperature and sales together. On days both exceed their own averages, their deviations have a positive product. Many such days push covariance upward."
+      }
     },
     {
       "id": "combination",
@@ -2286,7 +2585,9 @@
         47
       ],
       "lab": "portfolio",
-      "media": [],
+      "media": [
+        "cov-video"
+      ],
       "questions": [
         {
           "id": "combination-case1",
@@ -2324,7 +2625,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "写总量",
+          "en": "Write the total"
+        },
+        {
+          "zh": "拆分方差与协方差",
+          "en": "Include variances and covariance"
+        },
+        {
+          "zh": "得到总波动",
+          "en": "Find total spread"
+        }
+      ],
+      "scene": {
+        "zh": "你同时经营雨伞和遮阳帽。雨天一边多卖、一边少卖，两种收入的反向变化能抵消部分波动。合计收入的风险要看它们怎样一起变。",
+        "en": "You sell umbrellas and sun hats. On rainy days one sells more and the other less. Their opposing movements can smooth combined takings, so total risk depends on how sales move together."
+      }
     },
     {
       "id": "density",
@@ -2415,7 +2734,8 @@
       ],
       "lab": "uniform",
       "media": [
-        "normal-video"
+        "normal-video",
+        "density-video"
       ],
       "questions": [
         {
@@ -2454,7 +2774,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "选取区间",
+          "en": "Choose an interval"
+        },
+        {
+          "zh": "读取累计面积",
+          "en": "Read cumulative areas"
+        },
+        {
+          "zh": "作差",
+          "en": "Subtract"
+        }
+      ],
+      "scene": {
+        "zh": "导航显示通勤耗时的连续分布。要估计20到30分钟抵达的机会，就看这十分钟下方的面积；单看25分钟处曲线有多高，回答不了区间问题。",
+        "en": "A navigation app models trip time continuously. The chance of arriving in 20 to 30 minutes is the area under that whole interval. The height at minute 25 cannot answer the interval question."
+      }
     },
     {
       "id": "uniform",
@@ -2538,7 +2876,9 @@
         23
       ],
       "lab": "uniform",
-      "media": [],
+      "media": [
+        "density-video"
+      ],
       "questions": [
         {
           "id": "uniform-case1",
@@ -2576,7 +2916,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "定上下界",
+          "en": "Set the bounds"
+        },
+        {
+          "zh": "量目标长度",
+          "en": "Measure target length"
+        },
+        {
+          "zh": "除以总长度",
+          "en": "Divide by total length"
+        }
+      ],
+      "scene": {
+        "zh": "地铁严格每8分钟一班，你在两班之间等可能地到站。只要赶在下一班前最后两分钟到，就最多等两分钟，所以这件事占整个周期的四分之一。",
+        "en": "Trains arrive exactly eight minutes apart and you arrive uniformly within the cycle. Arriving during its last two minutes means waiting at most two minutes, which covers one quarter of the cycle."
+      }
     },
     {
       "id": "normal",
@@ -2703,7 +3061,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "定位均值",
+          "en": "Locate the mean"
+        },
+        {
+          "zh": "按标准差量距离",
+          "en": "Measure in standard deviations"
+        },
+        {
+          "zh": "读曲线面积",
+          "en": "Read the area"
+        }
+      ],
+      "scene": {
+        "zh": "烘焙店称量同一机器切出的面团，多数挤在目标重量附近。若直方图近似对称钟形，就可用均值定位中心，再用标准差估算超重面团占比。",
+        "en": "Most dough portions from a cutter cluster near the target weight. If their histogram is roughly bell-shaped and symmetric, use its mean and standard deviation to estimate the overweight share."
+      }
     },
     {
       "id": "standardize",
@@ -2832,7 +3208,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "减去均值",
+          "en": "Subtract the mean"
+        },
+        {
+          "zh": "除以标准差",
+          "en": "Divide by the SD"
+        },
+        {
+          "zh": "比较相对位置",
+          "en": "Compare relative positions"
+        }
+      ],
+      "scene": {
+        "zh": "你两次跑步都比训练组平均快一分钟。若一组用时本来就很接近，这一分钟更突出。把差距除以各组标准差，才知道自己分别离中心有多远。",
+        "en": "You beat two running groups’ average times by one minute each. The same gap stands out more in the more consistent group. Divide by each group’s standard deviation to compare relative positions."
+      }
     },
     {
       "id": "quantile",
@@ -2959,7 +3353,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "指定覆盖概率",
+          "en": "Set the coverage"
+        },
+        {
+          "zh": "找累计位置",
+          "en": "Locate its cumulative position"
+        },
+        {
+          "zh": "换回原单位",
+          "en": "Recover original units"
+        }
+      ],
+      "scene": {
+        "zh": "为了准时赴约，你想找一个缓冲时间，使十次类似行程里大约九次能赶到。把用时从短到长排，找到覆盖前九成的位置，就是要参考的分位数。",
+        "en": "To arrive on time on roughly nine trips out of ten, sort comparable journey times and find the point covering the shortest 90 percent. That percentile is the time budget you want."
+      }
     },
     {
       "id": "joint-normal",
@@ -3048,7 +3460,10 @@
         26
       ],
       "lab": "portfolio",
-      "media": [],
+      "media": [
+        "cov-video",
+        "normal-video"
+      ],
       "questions": [
         {
           "id": "joint-normal-case1",
@@ -3086,7 +3501,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "写线性组合",
+          "en": "Form a linear combination"
+        },
+        {
+          "zh": "求均值与方差",
+          "en": "Compute mean and variance"
+        },
+        {
+          "zh": "确定正态分布",
+          "en": "Identify the normal distribution"
+        }
+      ],
+      "scene": {
+        "zh": "你要为两段行程预留总时间。若两段耗时联合正态，总时间也服从正态；若两段都会受同一场堵车影响，求总方差时还得计入协方差。",
+        "en": "Budget time for a two-leg journey. If both durations are jointly normal, their sum is normal. If the same congestion affects both legs, include covariance when calculating total variance."
+      }
     },
     {
       "id": "clt",
@@ -3212,7 +3645,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "反复独立取样",
+          "en": "Repeat independent sampling"
+        },
+        {
+          "zh": "每组取平均",
+          "en": "Average within groups"
+        },
+        {
+          "zh": "观察均值分布",
+          "en": "Study the means"
+        }
+      ],
+      "scene": {
+        "zh": "单笔菜市场消费往往右偏。把许多独立顾客随机分组，记录每组的平均消费。组足够大且总体方差有限时，这些平均数的分布会比单笔金额更接近钟形。",
+        "en": "Market purchases can be right-skewed. Randomly group independent shoppers and record each group’s average spend. With large groups and finite population variance, these averages approach a bell-shaped distribution."
+      }
     },
     {
       "id": "binomial-approx",
@@ -3335,7 +3786,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "检查成功失败期望数",
+          "en": "Check expected counts"
+        },
+        {
+          "zh": "作连续性修正",
+          "en": "Apply continuity correction"
+        },
+        {
+          "zh": "用正态面积近似",
+          "en": "Approximate with normal area"
+        }
+      ],
+      "scene": {
+        "zh": "票务员估计大量独立预约中最多有多少人到场。人数只能一人一人地数；用平滑钟形曲线近似时，算“至多50人”要把边界放到50.5，覆盖完整的第50格。",
+        "en": "A ticket clerk estimates attendance from many independent reservations with equal show-up chances. To approximate “at most 50” using a smooth normal curve, place the boundary at 50.5 to include the full bar for 50."
+      }
     },
     {
       "id": "sampling",
@@ -3420,7 +3889,9 @@
         45
       ],
       "lab": "clt",
-      "media": [],
+      "media": [
+        "sampling-video"
+      ],
       "questions": [
         {
           "id": "sampling-case1",
@@ -3458,7 +3929,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "界定目标人群",
+          "en": "Define the target population"
+        },
+        {
+          "zh": "检查抽样机会",
+          "en": "Check selection chances"
+        },
+        {
+          "zh": "判断偏差",
+          "en": "Assess bias"
+        }
+      ],
+      "scene": {
+        "zh": "物业在工作日早晨的电梯里调查全楼住户。上夜班或居家办公的人很可能没被问到。继续在同一时间多拦人，仍然遗漏同一批住户。",
+        "en": "A building manager surveys residents in the lift on weekday mornings. Night workers and remote workers may be missed. Interviewing more people at that same hour leaves the same gap."
+      }
     },
     {
       "id": "point-estimation",
@@ -3580,7 +4069,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "明确总体参数",
+          "en": "Choose a parameter"
+        },
+        {
+          "zh": "计算样本统计量",
+          "en": "Calculate a sample statistic"
+        },
+        {
+          "zh": "给出单值估计",
+          "en": "Report one estimate"
+        }
+      ],
+      "scene": {
+        "zh": "家庭记账时，你抽取若干天的买菜小票，用平均金额估计平日每天花费。换一批日期会算出另一数字，所以这个点估计也有抽样波动。",
+        "en": "Sample several days of grocery receipts and average them to estimate daily spending. A different sample of dates gives a different number, so even a single point estimate varies across samples."
+      }
     },
     {
       "id": "standard-error",
@@ -3702,7 +4209,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "反复抽同样多的人",
+          "en": "Repeat equal-size samples"
+        },
+        {
+          "zh": "每次取均值",
+          "en": "Average each sample"
+        },
+        {
+          "zh": "衡量均值波动",
+          "en": "Measure spread across means"
+        }
+      ],
+      "scene": {
+        "zh": "咖啡店每次随机抽一桌顾客的账单估计客单价。若改为独立随机抽四倍多的账单，均值的标准误会减半；单张账单的金额仍可以相差很大。",
+        "en": "A café estimates average spend from a random sample of bills. Quadrupling the number of independent bills halves the standard error of the mean. Individual bills can still vary widely."
+      }
     },
     {
       "id": "confidence",
@@ -3838,7 +4363,25 @@
             }
           ]
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "重复抽样",
+          "en": "Repeat sampling"
+        },
+        {
+          "zh": "按同一规则造区间",
+          "en": "Build intervals by one rule"
+        },
+        {
+          "zh": "看覆盖率",
+          "en": "Assess coverage"
+        }
+      ],
+      "scene": {
+        "zh": "民调员想象让许多团队独立重做同一次抽样调查。每队都会画出不同的区间。95%说的是这种画法在长期重复中覆盖固定真实比例的频率。",
+        "en": "Imagine many polling teams independently repeating the same survey design. Each draws a different interval. The 95% refers to how often that procedure covers the fixed true proportion in repeated use."
+      }
     },
     {
       "id": "mean-ci",
@@ -3966,7 +4509,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "估计均值",
+          "en": "Estimate the mean"
+        },
+        {
+          "zh": "选取临界值与标准误",
+          "en": "Select critical value and SE"
+        },
+        {
+          "zh": "加减误差界",
+          "en": "Add and subtract the margin"
+        }
+      ],
+      "scene": {
+        "zh": "面包师随机称几只面包来估算平均重量。总体标准差未知，他用样本标准差算标准误，小样本且重量近似正态时再用 t 临界值画出均值区间。",
+        "en": "A baker weighs random loaves to estimate mean weight. Population spread is unknown, so he estimates the standard error from the sample. For a small approximately normal sample, he uses a t critical value."
+      }
     },
     {
       "id": "proportion-ci",
@@ -4090,7 +4651,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "数成功人数",
+          "en": "Count successes"
+        },
+        {
+          "zh": "估样本比例",
+          "en": "Estimate the proportion"
+        },
+        {
+          "zh": "加减比例误差界",
+          "en": "Apply a proportion margin"
+        }
+      ],
+      "scene": {
+        "zh": "小区随机调查居民是否支持延长快递柜开放时间，每人只答是或否。用赞成人数除以受访人数，再考虑抽样波动，才得到全体居民支持率的区间。",
+        "en": "Residents in a random survey vote yes or no on longer parcel-locker hours. Divide yes votes by respondents, then account for sampling variability to estimate an interval for support across the community."
+      }
     },
     {
       "id": "sample-size",
@@ -4174,7 +4753,9 @@
         45
       ],
       "lab": "clt",
-      "media": [],
+      "media": [
+        "ci-video"
+      ],
       "questions": [
         {
           "id": "sample-size-case1",
@@ -4212,7 +4793,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "确定允许误差",
+          "en": "Set a margin"
+        },
+        {
+          "zh": "反解样本数",
+          "en": "Solve for sample size"
+        },
+        {
+          "zh": "向上取整",
+          "en": "Round up"
+        }
+      ],
+      "scene": {
+        "zh": "超市想把平均排队时间估到正负一分钟以内。经理先用试调查估计等候时间的波动，再按目标精度倒推要观察多少人。若允许误差减半，所需样本量约变四倍。",
+        "en": "A supermarket wants mean queue time to within a minute. Using pilot variability, the manager works backwards from that target to the observation count. Halving the margin roughly quadruples the required sample."
+      }
     },
     {
       "id": "hypotheses",
@@ -4350,7 +4949,25 @@
             }
           ]
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "提出可检验主张",
+          "en": "State a testable claim"
+        },
+        {
+          "zh": "确定方向",
+          "en": "Choose the direction"
+        },
+        {
+          "zh": "收集证据",
+          "en": "Collect evidence"
+        }
+      ],
+      "scene": {
+        "zh": "洗衣店声称新流程能缩短平均取衣时间。店主先写下基准和“更短”这个方向，再记录用时，这样就不会看到结果后临时改成另一种主张。",
+        "en": "A laundry claims its new process cuts average collection time. The owner writes down the benchmark and the “shorter” alternative before measuring, so the claim does not change after seeing the data."
+      }
     },
     {
       "id": "errors",
@@ -4478,7 +5095,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "确定真实状态",
+          "en": "Specify the true state"
+        },
+        {
+          "zh": "作出检验决定",
+          "en": "Make the test decision"
+        },
+        {
+          "zh": "识别误报或漏报",
+          "en": "Identify false alarm or miss"
+        }
+      ],
+      "scene": {
+        "zh": "冰箱温度警报以“制冷正常”为默认状态。正常时报警是误报，真的升温却没响是漏报。调低报警门槛可能更快发现升温，也可能增加误报。",
+        "en": "A fridge alarm takes normal cooling as its default. Sounding during normal operation is a false alarm. Staying silent during warming is a miss. A lower threshold can detect warming sooner but trigger more false alarms."
+      }
     },
     {
       "id": "mean-test",
@@ -4610,7 +5245,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "计算与基准的差",
+          "en": "Compute the gap from the benchmark"
+        },
+        {
+          "zh": "除以标准误",
+          "en": "Divide by the SE"
+        },
+        {
+          "zh": "对照检验分布",
+          "en": "Compare to the test distribution"
+        }
+      ],
+      "scene": {
+        "zh": "配送站想判断平均送达时间是否偏离30分钟。样本均值只差两分钟，如果路线时间十分分散，这个差距可能很普通。除以标准误才知道差距相对抽样噪声有多大。",
+        "en": "A delivery station compares mean travel time with 30 minutes. A two-minute sample gap could be ordinary if routes vary widely. Scaling by the standard error measures the gap against sampling noise."
+      }
     },
     {
       "id": "p-value",
@@ -4734,7 +5387,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "暂按原假设",
+          "en": "Assume the null"
+        },
+        {
+          "zh": "数同样或更极端结果",
+          "en": "Count equally or more extreme results"
+        },
+        {
+          "zh": "与阈值比较",
+          "en": "Compare with the threshold"
+        }
+      ],
+      "scene": {
+        "zh": "桌游玩家怀疑硬币偏向正面。先假设硬币公平，再问公平硬币投同样多次时，能有多大机会出现眼前这么偏或更偏的结果。这个概率回答的是证据有多反常。",
+        "en": "Board-game players suspect a coin favours heads. Assuming fairness, they ask how often the same number of tosses would produce this many heads or more. That one-sided probability measures how unusual their evidence is under fairness."
+      }
     },
     {
       "id": "proportion-test",
@@ -4858,7 +5529,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "指定基准比例",
+          "en": "Specify the null proportion"
+        },
+        {
+          "zh": "按基准算标准误",
+          "en": "Compute its standard error"
+        },
+        {
+          "zh": "衡量比例差",
+          "en": "Scale the observed gap"
+        }
+      ],
+      "scene": {
+        "zh": "图书馆要检验预约爽约率是否高于平时的10%。先按10%推算随机样本中比例本应怎样波动，再看这周观测到的比例距离基准有多远。",
+        "en": "A library tests whether reservation no-shows exceed the usual 10%. Compute how sample proportions should fluctuate at 10%, then compare this week’s observed proportion with that benchmark."
+      }
     },
     {
       "id": "regression-model",
@@ -4901,25 +5590,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "维修店用 ŷ=20+3x 预测工单费用，x 为工时。实际 4 小时收费 35 元，求预测与残差。",
-          "en": "A repair shop predicts cost by ŷ=20+3x for x hours. A four-hour job cost 35. Find the prediction and residual."
+          "zh": "共享单车用 ŷ=5+2x 预测骑行分钟数，x 是公里数。骑3公里实际用了9分钟，模型高估了多少？",
+          "en": "A bike model predicts minutes by ŷ=5+2x, with x in km. A 3 km trip took 9 minutes. How much did the model overpredict?"
         },
         "steps": [
           {
-            "zh": "确定所求量，读清各变量的单位。",
-            "en": "Identify the requested quantity and its units."
+            "zh": "每增加1公里，预测时间增加2分钟。",
+            "en": "Each extra kilometre adds 2 predicted minutes."
           },
           {
-            "zh": "拟合直线描述给定 x 的平均结果。误差 ε 看不见，残差 e 可用观测与拟合值算出。",
-            "en": "The fitted line represents the mean response at given x. The error ε is unobserved, while the residual e can be calculated."
+            "zh": "代入 x=3，预测为5+6=11分钟。",
+            "en": "At x=3 the prediction is 5+6=11 minutes."
           },
           {
-            "zh": "x=4，ŷ=20+3×4=32，e=35−32=3元，预测低了3元。",
-            "en": "At x=4, ŷ=20+3×4=32 and e=35−32=3. The model underpredicted by 3."
+            "zh": "残差=实测−预测=9−11=−2分钟。",
+            "en": "Residual = observed minus predicted = 9−11=−2 minutes."
           },
           {
-            "zh": "用业务单位解释结果，留意模型适用范围。",
-            "en": "Interpret in business units and check the model’s scope."
+            "zh": "负残差表示实测较短，模型高估2分钟。",
+            "en": "The negative residual means the model overpredicted by 2 minutes."
           }
         ]
       },
@@ -4943,7 +5632,9 @@
         31
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "ols-video"
+      ],
       "questions": [
         {
           "id": "regression-model-case1",
@@ -4981,7 +5672,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "确定输入与输出",
+          "en": "Identify input and outcome"
+        },
+        {
+          "zh": "沿直线预测",
+          "en": "Predict on the line"
+        },
+        {
+          "zh": "比较实测",
+          "en": "Compare with observation"
+        }
+      ],
+      "scene": {
+        "zh": "同一家维修店给不同工时的订单报价。直线的起点可代表基础费，斜率表示每多一小时预测费用增加多少。某张账单高于预测的部分，就是这张账单的残差。",
+        "en": "A repair shop quotes jobs of different durations. The intercept can represent a base fee and the slope the predicted extra charge per hour. The amount an actual bill exceeds its prediction is its residual."
+      }
     },
     {
       "id": "regression-ols",
@@ -5024,25 +5733,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "三个配送记录 (x,y) 为 (1,4)、(2,5)、(3,8)。求拟合线。",
-          "en": "Fit a line to three delivery records (1,4), (2,5) and (3,8)."
+          "zh": "三次行程用时为3、5、7分钟。两条候选线在这三点的预测分别为 (2,5,8) 和 (3,6,9)。按最小二乘准则选哪条？",
+          "en": "Three trips took 3, 5 and 7 minutes. Two candidate lines predict (2,5,8) and (3,6,9). Which wins by least squares?"
         },
         "steps": [
           {
-            "zh": "确定所求量，读清各变量的单位。",
-            "en": "Identify the requested quantity and its units."
+            "zh": "第一条残差为1、0、−1。",
+            "en": "The first line has residuals 1, 0 and −1."
           },
           {
-            "zh": "固定斜率，对截距求导得 Σeᵢ=0，所以 b₀=ȳ−b₁x̄；固定截距对斜率求导得 Σxᵢeᵢ=0。",
-            "en": "The intercept derivative gives Σeᵢ=0 and hence b₀=ȳ−b₁x̄. The slope derivative gives Σxᵢeᵢ=0."
+            "zh": "第一条平方和=1+0+1=2。",
+            "en": "Its squared residuals sum to 2."
           },
           {
-            "zh": "x̄=2，ȳ=17/3，Sxy=8−4=4，Sxx=1+0+1=2，故 b₁=2、b₀=5/3。",
-            "en": "x̄=2, ȳ=17/3, Sxy=8−4=4 and Sxx=2. Thus b₁=2 and b₀=5/3."
+            "zh": "第二条残差为0、−1、−2，平方和=0+1+4=5。",
+            "en": "The second gives 0, −1 and −2, with squared sum 5."
           },
           {
-            "zh": "用业务单位解释结果，留意模型适用范围。",
-            "en": "Interpret in business units and check the model’s scope."
+            "zh": "两条中选第一条，因为2<5。",
+            "en": "Of these candidates choose the first because 2<5."
           }
         ]
       },
@@ -5066,7 +5775,9 @@
         37
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "ols-video"
+      ],
       "questions": [
         {
           "id": "regression-ols-case1",
@@ -5104,7 +5815,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "试画直线",
+          "en": "Try a line"
+        },
+        {
+          "zh": "平方各点纵向偏差",
+          "en": "Square vertical gaps"
+        },
+        {
+          "zh": "找总和最小的线",
+          "en": "Minimise their sum"
+        }
+      ],
+      "scene": {
+        "zh": "骑手把里程和配送时间画成点。移动一条候选直线，有的订单更贴近、有的更远。把每条订单的纵向距离平方再加总，最低的那条线就是最小二乘拟合。",
+        "en": "A rider plots distance against delivery time. Moving a candidate line helps some orders and hurts others. Square each vertical gap and add them. The line with the lowest total is the least-squares fit."
+      }
     },
     {
       "id": "regression-error",
@@ -5147,25 +5876,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "某门店回归有 12 条观测，Excel 残差行平方和为 90。求误差方差和回归标准误。",
-          "en": "A store regression uses 12 observations and Excel reports residual SS of 90. Find the error variance and regression standard error."
+          "zh": "用里程预测时间的简单回归含截距。10次行程的 SSE=32，残差的典型量级是多少分钟？",
+          "en": "A simple regression with intercept predicts time from distance. Ten trips give SSE=32. What is the typical residual scale in minutes?"
         },
         "steps": [
           {
-            "zh": "确定所求量，读清各变量的单位。",
-            "en": "Identify the requested quantity and its units."
+            "zh": "拟合了截距和斜率两个参数。",
+            "en": "Two parameters were fitted, the intercept and slope."
           },
           {
-            "zh": "估计斜率和截距后，残差向量满足两个独立约束，剩 n−2 个自由度。",
-            "en": "Fitting an intercept and slope imposes two independent constraints on the residual vector, leaving n−2 degrees of freedom."
+            "zh": "残差自由度=10−2=8。",
+            "en": "Residual degrees of freedom are 10−2=8."
           },
           {
-            "zh": "自由度=12−2=10，s²=90/10=9，s=3，单位与 y 相同。",
-            "en": "Residual df=12−2=10, so s²=90/10=9 and s=3 in outcome units."
+            "zh": "误差方差估计为32/8=4分钟²。",
+            "en": "Estimated error variance is 32/8=4 minutes squared."
           },
           {
-            "zh": "用业务单位解释结果，留意模型适用范围。",
-            "en": "Interpret in business units and check the model’s scope."
+            "zh": "开方得2分钟，这是误差量级，单次偏差可更大。",
+            "en": "The square root is 2 minutes. Individual errors can be larger."
           }
         ]
       },
@@ -5190,7 +5919,9 @@
         42
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "ols-video"
+      ],
       "questions": [
         {
           "id": "regression-error-case1",
@@ -5228,7 +5959,25 @@
             "en": "Identify the quantity and applicable formula before substituting the data."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "汇总残差平方",
+          "en": "Sum squared residuals"
+        },
+        {
+          "zh": "按自由度估方差",
+          "en": "Divide by residual degrees of freedom"
+        },
+        {
+          "zh": "开方回到原单位",
+          "en": "Take the square root"
+        }
+      ],
+      "scene": {
+        "zh": "地图用里程预测车程。想知道通常偏差几分钟，就把历史残差平方，加总后按残差自由度求平均，再开方。开方后才回到司机熟悉的分钟单位。",
+        "en": "A map predicts drive time from distance. Square past residuals, sum them, divide by residual degrees of freedom and take the square root. The result expresses typical scatter in minutes again."
+      }
     },
     {
       "id": "multiple-regression",
@@ -5271,25 +6020,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "预测工单量为 ŷ=30+4x₁−2x₂。若 x₁=5、x₂=3，求预测；x₂ 再增 1 而 x₁ 不变，预测如何变化？",
-          "en": "Order count is predicted by ŷ=30+4x₁−2x₂. Predict at x₁=5 and x₂=3, then increase x₂ by one with x₁ fixed."
+          "zh": "租金模型 ŷ=900+50A−30D，A 为面积，D 为步行分钟数。两套同面积房离车站分别5和8分钟，预测月租差多少元？",
+          "en": "Monthly rent is predicted by ŷ=900+50A−30D, with area A and walking minutes D. Equal-size flats are 5 and 8 minutes from the station. What is the predicted difference?"
         },
         "steps": [
           {
-            "zh": "确定所求量，读清各变量的单位。",
-            "en": "Identify the requested quantity and its units."
+            "zh": "保持面积相同，两套房的900+50A相互抵消。",
+            "en": "At equal area the common 900+50A cancels."
           },
           {
-            "zh": "只改变 xⱼ，把两次拟合值相减，其余项抵消，得到 Δŷ=bⱼΔxⱼ。",
-            "en": "Holding other predictors fixed and subtracting fitted values gives Δŷ=bⱼΔxⱼ."
+            "zh": "第二套多走8−5=3分钟。",
+            "en": "The second flat is 8−5=3 minutes farther."
           },
           {
-            "zh": "代入得 30+20−6=44；增加 x₂ 后预测减少 2，变为 42。",
-            "en": "Substitution gives 30+20−6=44. Increasing x₂ lowers the prediction by 2 to 42."
+            "zh": "预测差额=−30×3=−90元。",
+            "en": "Predicted difference = −30×3=−90 yuan."
           },
           {
-            "zh": "用业务单位解释结果，留意模型适用范围。",
-            "en": "Interpret in business units and check the model’s scope."
+            "zh": "第二套预测月租低90元，系数描述控制面积后的关系。",
+            "en": "Predicted monthly rent is 90 yuan lower for the second flat, holding area fixed."
           }
         ]
       },
@@ -5311,7 +6060,9 @@
         49
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "multiple-video"
+      ],
       "questions": [
         {
           "id": "multiple-regression-case1",
@@ -5362,7 +6113,25 @@
             }
           ]
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "列出多个输入",
+          "en": "Choose predictors"
+        },
+        {
+          "zh": "固定其余条件",
+          "en": "Hold the others fixed"
+        },
+        {
+          "zh": "解释一个系数",
+          "en": "Interpret one coefficient"
+        }
+      ],
+      "scene": {
+        "zh": "租房时，离地铁近的房子往往面积也不同。把面积和步行距离都放入模型后，距离系数描述同等面积下，多走一分钟对应的预测租金变化。",
+        "en": "Flats near the metro may differ in size. Include both floor area and walking time. The walking-time coefficient describes the predicted rent change per extra minute for flats of the same size."
+      }
     },
     {
       "id": "regression-fit",
@@ -5401,25 +6170,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "某门店模型 n=21、k=2、SST=200、SSE=50，比较两个拟合指标。",
-          "en": "A store model has n=21, k=2, SST=200 and SSE=50. Compare the two fit measures."
+          "zh": "相同的12天销量，SST=100。含截距的模型A有1个预测变量，SSE=40；模型B有2个，SSE=39。加入变量后调整 R² 改善了吗？",
+          "en": "For the same 12 days, SST=100. Models with intercepts have SSE=40 with one predictor (A) and SSE=39 with two (B). Does adjusted R² improve?"
         },
         "steps": [
           {
-            "zh": "含截距的最小二乘回归将 y 的总离均差平方和 SST 分为回归平方和 SSR 与残差平方和 SSE。",
-            "en": "OLS with an intercept partitions total variation SST into explained SSR and residual SSE."
+            "zh": "普通 R² 分别是1−40/100=0.60与0.61。",
+            "en": "Ordinary R² is 1−40/100=0.60 for A and 0.61 for B."
           },
           {
-            "zh": "把 y−ȳ 写成 (ŷ−ȳ)+e，平方求和。最小二乘使残差与拟合值正交且残差和为零，交叉项消失，因此 SST=SSR+SSE。",
-            "en": "Expand y−ȳ=(ŷ−ȳ)+e. OLS residuals are orthogonal to fitted values and sum to zero, so SST=SSR+SSE."
+            "zh": "基准均方=100/(12−1)=100/11。",
+            "en": "The baseline mean square is 100/11."
           },
           {
-            "zh": "R²=1−50/200=0.75；调整后 R²=1−(50/18)/(200/20)≈0.7222。样本内拟合度不证明因果或预测效果。",
-            "en": "R²=0.75 and adjusted R²≈0.7222. In-sample fit alone establishes neither causality nor predictive performance."
+            "zh": "A 的调整值=1−(40/10)/(100/11)=0.56；B 为1−(39/9)/(100/11)≈0.523。",
+            "en": "Adjusted values are 1−(40/10)/(100/11)=0.56 and 1−(39/9)/(100/11)≈0.523."
           },
           {
-            "zh": "结合题意检查单位与假设。",
-            "en": "Check units and assumptions against the question."
+            "zh": "调整值下降，新增变量减少的误差不足以抵消损失的自由度。",
+            "en": "Adjusted R² falls. The small error reduction did not offset the lost degree of freedom."
           }
         ]
       },
@@ -5445,7 +6214,9 @@
         24
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "fit-video"
+      ],
       "questions": [
         {
           "id": "regression-fit-case1",
@@ -5483,7 +6254,25 @@
             "en": "Identify the relevant quantities or model coefficients first."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "先用均值预测",
+          "en": "Start from the mean"
+        },
+        {
+          "zh": "比较剩余平方误差",
+          "en": "Compare remaining squared error"
+        },
+        {
+          "zh": "考虑变量个数",
+          "en": "Account for predictor count"
+        }
+      ],
+      "scene": {
+        "zh": "面包店先用平均销量预测每一天，再加入天气和星期。R²看样本中原有的波动减少了多少。再加一个几乎无用的变量，普通 R²不会下降，调整后 R² 却可能下降。",
+        "en": "A bakery first predicts daily sales with the average, then adds weather and weekday. R² measures the share of in-sample variation explained. Adding a weak predictor cannot lower ordinary R² on the same data, but adjusted R² may fall."
+      }
     },
     {
       "id": "regression-coefficient-ci",
@@ -5522,25 +6311,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "单变量回归 n=12，斜率 4、标准误 1，给定双侧95%临界值 2.228，求区间。",
-          "en": "Simple regression with n=12 gives slope 4 and SE 1. Use the two-sided 95% critical value 2.228."
+          "zh": "配送模型的里程系数是2分钟/公里，SE=0.5，双侧95%临界值取2.1。如何向骑手解释区间？",
+          "en": "A distance slope is 2 minutes/km with SE=0.5 and two-sided 95% critical value 2.1. Interpret the interval for a rider."
         },
         "steps": [
           {
-            "zh": "Excel 系数表的 Standard Error 衡量单个系数估计的不确定性。",
-            "en": "Standard Error in Excel’s coefficient table measures uncertainty in one coefficient."
+            "zh": "半宽=2.1×0.5=1.05分钟/公里。",
+            "en": "Margin = 2.1×0.5=1.05 minutes/km."
           },
           {
-            "zh": "给定固定满秩设计和独立同方差正态误差，系数估计标准化后为正态。在简单回归中，b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx，因此方差为 σ²/Sxx。",
-            "en": "With fixed full-rank design and iid normal errors, standardized coefficient estimates are normal. For a simple slope, b₁−β₁=Σ(xᵢ−x̄)εᵢ/Sxx, so its variance is σ²/Sxx."
+            "zh": "下界=2−1.05=0.95。",
+            "en": "Lower endpoint = 2−1.05=0.95."
           },
           {
-            "zh": "自由度 10，误差界 2.228，区间 [1.772,6.228]。",
-            "en": "With 10 df, the margin is 2.228 and the interval is [1.772,6.228]."
+            "zh": "上界=2+1.05=3.05。",
+            "en": "Upper endpoint = 2+1.05=3.05."
           },
           {
-            "zh": "结合题意检查单位与假设。",
-            "en": "Check units and assumptions against the question."
+            "zh": "每多一公里，平均配送时间变化的95%区间为0.95至3.05分钟。",
+            "en": "The 95% interval for the change in mean delivery time per extra kilometre is 0.95 to 3.05 minutes."
           }
         ]
       },
@@ -5562,7 +6351,9 @@
         29
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "ci-video"
+      ],
       "questions": [
         {
           "id": "regression-coefficient-ci-case1",
@@ -5600,7 +6391,25 @@
             "en": "Identify the relevant quantities or model coefficients first."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "估计斜率",
+          "en": "Estimate the slope"
+        },
+        {
+          "zh": "用标准误求半宽",
+          "en": "Use its SE to find the margin"
+        },
+        {
+          "zh": "读可能的变化范围",
+          "en": "Interpret the slope interval"
+        }
+      ],
+      "scene": {
+        "zh": "跑步教练用训练时长预测比赛成绩。每次多抽一批运动员，估出的斜率都会变。斜率区间描述这种估计的不确定性，单位仍是每多训练一小时对应的成绩变化。",
+        "en": "A coach regresses race time on training hours. Different samples of runners give different slopes. A slope interval captures estimation uncertainty in units of race-time change per additional training hour."
+      }
     },
     {
       "id": "regression-coefficient-test",
@@ -5639,25 +6448,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "广告系数 6、SE=2，Excel 双侧 p=0.007。按 5% 水平解释。",
-          "en": "Advertising coefficient is 6, SE=2 and Excel’s two-sided p is 0.007. Interpret at 5%."
+          "zh": "客流模型中周末系数为−3，SE=2，残差自由度20。双侧5%临界值约2.086，有足够证据说周末系数非零吗？",
+          "en": "A weekend coefficient is −3 with SE=2 and 20 residual degrees of freedom. The two-sided 5% cutoff is 2.086. Is there evidence of a nonzero coefficient?"
         },
         "steps": [
           {
-            "zh": "检验某个变量在其余变量固定时是否有条件线性关联。",
-            "en": "Tests a predictor’s conditional linear association while holding others fixed."
+            "zh": "原假设为控制其余变量后，周末系数等于0。",
+            "en": "The null sets the weekend coefficient to zero with other predictors held fixed."
           },
           {
-            "zh": "先写 H₀:βⱼ=βⱼ,₀，通常零值表示控制其他变量后的斜率为零。",
-            "en": "Start with H₀:βⱼ=βⱼ,₀. A zero null usually represents zero slope conditional on other predictors."
+            "zh": "t=(−3−0)/2=−1.5。",
+            "en": "Compute t=(−3−0)/2=−1.5."
           },
           {
-            "zh": "t=6/2=3，p<0.05，拒绝零斜率。报告正向关联，避免因果表述。",
-            "en": "t=3 and p<0.05, so reject a zero slope. Report positive association without a causal claim."
+            "zh": "比较绝对值，1.5小于2.086。",
+            "en": "Compare absolute values: 1.5 is below 2.086."
           },
           {
-            "zh": "结合题意检查单位与假设。",
-            "en": "Check units and assumptions against the question."
+            "zh": "在5%水平不能拒绝原假设，样本尚不足以分辨该效应。",
+            "en": "At 5% we fail to reject. These data do not resolve the weekend effect."
           }
         ]
       },
@@ -5678,7 +6487,9 @@
         33
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "lm-video"
+      ],
       "questions": [
         {
           "id": "regression-coefficient-test-case1",
@@ -5716,7 +6527,25 @@
             "en": "Identify the relevant quantities or model coefficients first."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "设系数为零",
+          "en": "Set the coefficient to zero"
+        },
+        {
+          "zh": "用标准误缩放",
+          "en": "Scale by its SE"
+        },
+        {
+          "zh": "读双侧概率",
+          "en": "Read the two-sided probability"
+        }
+      ],
+      "scene": {
+        "zh": "奶茶店把气温和周末都放进销量模型。店长问“控制气温后，周末这项还有信息吗？”检验周末系数是否为零，就是把估计差距和这个系数自己的标准误比较。",
+        "en": "A tea shop models sales using temperature and a weekend indicator. Does weekend still carry information at a given temperature? Testing its coefficient against zero compares the estimated gap with that coefficient’s own standard error."
+      }
     },
     {
       "id": "regression-overall-f",
@@ -5755,25 +6584,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "n=23、k=2、SSR=120、SSE=60，求 F 和自由度。",
-          "en": "Given n=23, k=2, SSR=120 and SSE=60, find F and its df."
+          "zh": "预测客流的含截距模型有15条记录、2个解释变量。解释平方和48、残差平方和72，临界值 F₀.₉₅(2,12)≈3.89。模型整体显著吗？",
+          "en": "An intercept model for footfall has 15 observations, two predictors, explained SS 48 and residual SS 72. The 5% upper cutoff F(2,12) is 3.89. Is the model jointly significant?"
         },
         "steps": [
           {
-            "zh": "整体检验比较含截距模型与只有截距的模型。",
-            "en": "The overall test compares a regression with an intercept to an intercept-only model."
+            "zh": "解释均方=48/2=24。",
+            "en": "Explained mean square = 48/2=24."
           },
           {
-            "zh": "仅用截距预测 ȳ 时误差平方和是 SST。加入 k 个变量后降为 SSE，减少的 SST−SSE=SSR 是拟合改进。",
-            "en": "The intercept-only model has SSE equal to SST. Adding k predictors reduces it to SSE, an improvement of SSR=SST−SSE."
+            "zh": "残差自由度=15−2−1=12，残差均方=72/12=6。",
+            "en": "Residual degrees of freedom = 12 and residual mean square = 72/12=6."
           },
           {
-            "zh": "回归均方60、残差均方3，F=20，自由度 (2,20)。整体显著只表示至少一个斜率非零。",
-            "en": "Regression MS is 60, residual MS is 3 and F=20 with df (2,20). Overall significance indicates at least one nonzero slope."
+            "zh": "F=24/6=4，大于3.89。",
+            "en": "F=24/6=4 exceeds 3.89."
           },
           {
-            "zh": "结合题意检查单位与假设。",
-            "en": "Check units and assumptions against the question."
+            "zh": "在5%水平拒绝两斜率同时为零。仍需单独检查每个系数。",
+            "en": "Reject the joint zero-slopes null at 5%. Each individual coefficient still needs its own assessment."
           }
         ]
       },
@@ -5795,7 +6624,9 @@
         38
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "lm-video"
+      ],
       "questions": [
         {
           "id": "regression-overall-f-case1",
@@ -5833,7 +6664,25 @@
             "en": "Identify the relevant quantities or model coefficients first."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "设所有斜率为零",
+          "en": "Set all slopes to zero"
+        },
+        {
+          "zh": "比较两类均方",
+          "en": "Compare explained and residual mean squares"
+        },
+        {
+          "zh": "判断整体证据",
+          "en": "Assess joint evidence"
+        }
+      ],
+      "scene": {
+        "zh": "电影院用天气和票价预测上座率。经理先问整组变量比只报平均上座率有无帮助。整体 F 检验回答这个联合问题；要弄清具体是哪项，还得分别看系数。",
+        "en": "A cinema predicts attendance from weather and ticket price. Management first asks whether the predictors together help beyond the mean. The overall F-test addresses this joint question. Individual coefficients answer narrower questions."
+      }
     },
     {
       "id": "regression-nonlinear",
@@ -5872,25 +6721,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "门店预测 ŷ=3+4x−x²，求 x=1 与 x=2 的预测变化。",
-          "en": "For ŷ=3+4x−x², compute the prediction change from x=1 to x=2."
+          "zh": "若某店拟合 ln(销量)=2+0.1x，x 为展示天数，展示多一天时，模型反变换后的预测销量增加多少百分比？",
+          "en": "A shop fits ln(sales)=2+0.1x for display days x. By what percent does the back-transformed sales prediction rise for one extra day?"
         },
         "steps": [
           {
-            "zh": "散点图呈弯曲趋势时，可尝试为回归加入 x²，或者选择适合业务的变换。",
-            "en": "Curvature in the scatterplot motivates an x² predictor or a transformation appropriate to the context."
+            "zh": "原来的反变换预测为 exp(2+0.1x)。",
+            "en": "The original back-transformed prediction is exp(2+0.1x)."
           },
           {
-            "zh": "令 z=x²，模型写作 ŷ=b₀+b₁x+b₂z。对 x 呈曲线，对待估系数仍为线性，因此可用最小二乘。",
-            "en": "Set z=x² and fit ŷ=b₀+b₁x+b₂z. The curve is nonlinear in x but linear in the coefficients, so OLS still applies."
+            "zh": "增加一天，指数里的数增加0.1。",
+            "en": "One extra day adds 0.1 to the exponent."
           },
           {
-            "zh": "分别代入得 6 和 7，增加 1。保留平方项才得到该区间正确的变化量。",
-            "en": "Predictions are 6 and 7, an increase of 1. Include the square term when computing changes."
+            "zh": "新旧预测之比=exp(0.1)≈1.1052。",
+            "en": "The new-to-old prediction ratio is exp(0.1)≈1.1052."
           },
           {
-            "zh": "结合题意检查单位与假设。",
-            "en": "Check units and assumptions against the question."
+            "zh": "相对增加约10.52%，对应固定比例的变化。",
+            "en": "The relative increase is about 10.52%, a constant proportional change."
           }
         ]
       },
@@ -5913,7 +6762,9 @@
         45
       ],
       "lab": "regression",
-      "media": [],
+      "media": [
+        "multiple-video"
+      ],
       "questions": [
         {
           "id": "regression-nonlinear-case1",
@@ -5951,7 +6802,25 @@
             "en": "Identify the relevant quantities or model coefficients first."
           }
         }
-      ]
+      ],
+      "flow": [
+        {
+          "zh": "观察弯曲关系",
+          "en": "Identify curvature"
+        },
+        {
+          "zh": "加入变换项",
+          "en": "Add a transformed term"
+        },
+        {
+          "zh": "比较相邻预测",
+          "en": "Compare nearby predictions"
+        }
+      ],
+      "scene": {
+        "zh": "复习第一小时可能比第六小时带来更大的进步。在模型里同时放入时长和时长平方后，比较从1到2小时与从5到6小时的预测差，就能读出随起点变化的增量。",
+        "en": "The first hour of revision may help more than the sixth. Include hours and hours squared, then compare predicted gains from hours 1 to 2 and 5 to 6. The gain now depends on the starting point."
+      }
     }
   ]
 }

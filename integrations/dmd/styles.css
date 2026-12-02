@@ -33,3 +33,11 @@
 .chapter-example summary{cursor:pointer;font-weight:700;line-height:1.7}
 .chapter-example li p{margin-top:4px;overflow-wrap:anywhere}
 @media(max-width:900px){.chapter-scroll{grid-auto-columns:max(150px,calc((100% - 60px) / 5.5))}}
+
+.concept-flow{margin:1.5rem 0;color:var(--teal)}
+.concept-flow figcaption{font-weight:700;margin-bottom:.5rem}
+.concept-flow ol{list-style:none;display:flex;gap:2rem;padding:0;margin:0}
+.concept-flow li{flex:1;position:relative;border:1px solid var(--line);background:var(--mint);border-radius:.6rem;padding:.7rem;overflow-wrap:anywhere}
+.concept-flow li+li::before{content:'→';position:absolute;left:-1.55rem;top:50%;transform:translateY(-50%)}
+.worked-case+.worked-case{margin-top:2rem;border-top:1px solid var(--line)}
+@media(max-width:720px){.concept-flow ol{flex-direction:column;gap:1.65rem}.concept-flow li+li::before{content:'↓';left:1rem;top:-.85rem}}

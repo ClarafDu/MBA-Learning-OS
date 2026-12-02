@@ -1,3 +1,4 @@
+import {lessonHTML} from '../integrations/dmd/lesson.js';
 import {derivationHTML} from '../integrations/dmd/derivations.js';
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
@@ -7,7 +8,7 @@ export async function buildDmd({outputDir,basePath='',siteOrigin='https://claraf
  const data=JSON.parse(await readFile(join(from,'content.json'),'utf8')),media=JSON.parse(await readFile(join(from,'media.json'),'utf8'));
  const derivations=JSON.parse(await readFile(join(from,'derivations.json'),'utf8'));
  await mkdir(to,{recursive:true});
- for(const name of ['app.js','math.js','state.js','labs.js','styles.css','content.json','media.json','glossary.json','derivations.json','derivations.js','icon.svg'])await copyFile(join(from,name),join(to,name));
+ for(const name of ['app.js','lesson.js','math.js','state.js','labs.js','styles.css','content.json','media.json','glossary.json','derivations.json','derivations.js','icon.svg'])await copyFile(join(from,name),join(to,name));
  const raw=(await readFile(join(from,'index.html'),'utf8')).replace(/((?:href|src)=")\.\//g,(_,prefix)=>prefix+root).replace('data-route="" href="'+root+'"','data-route="" href="'+root+'"');
  const nodeUrl=id=>root+'learn/'+id+'/';
  const map=`<header><h1>DMD · 数 / Math</h1><p>零基础中英双语学习室 / A bilingual learning studio from the foundations.</p><p>Enable JavaScript for experiments, practice, language switching and private local notes.</p></header>${data.groups.map(g=>`<section><h2>${esc(g.title.zh)} · ${esc(g.title.en)}</h2><ul>${data.nodes.filter(n=>n.group===g.id).map(n=>`<li><a href="${nodeUrl(n.id)}">${esc(n.title.zh)} · ${esc(n.title.en)}</a></li>`).join('')}</ul></section>`).join('')}`;
@@ -17,7 +18,11 @@ export async function buildDmd({outputDir,basePath='',siteOrigin='https://claraf
  await page('glossary/',`<h1>术语中英对照表 · Bilingual glossary</h1><p><a href="${root}">← DMD</a></p><table class="glossary-table"><thead><tr><th>中文</th><th>English</th><th>符号 / Notation</th><th>理解与记忆 / Understand & remember</th><th>学习 / Learn</th></tr></thead><tbody>${glossary.terms.map(t=>`<tr><th scope="row">${esc(t.zh)}</th><td>${esc(t.en)}</td><td>${esc(t.symbol)}${t.reading?`<p lang="zh-CN">读法：${esc(t.reading.zh)}</p><p lang="en">Read as: ${esc(t.reading.en)}</p>`:''}</td><td>${['zh','en'].map(lang=>`<p lang="${lang}">${esc(t.meaning[lang])} ${esc(t.memory[lang])}</p>`).join('')}</td><td><a href="${nodeUrl(t.node)}">${esc(data.nodes.find(n=>n.id===t.node).title.zh)} · ${esc(data.nodes.find(n=>n.id===t.node).title.en)}</a></td></tr>`).join('')}</tbody></table>`,'DMD · 术语中英对照表 · Bilingual glossary');
  await page('formulas/',`<h1>公式讲解 · Formula explanations</h1>${data.nodes.map(n=>`<section class="panel">${body(n)}</section>`).join('')}`,'DMD · 公式讲解 · Formula explanations');
  await page('',map,'DMD · 数 / Math · MBA Learning OS');
- for(const n of data.nodes)await page('learn/'+n.id+'/',body(n),`${n.title.zh} · ${n.title.en} · DMD`);
+ for(const n of data.nodes){
+  const resources=n.media.map(id=>media.resources.find(m=>m.id===id)).filter(m=>m?.kind==='video');
+  const article=lang=>`<article lang="${lang}"><h1>${esc(n.title[lang])}</h1><p>${esc(n.goal[lang])}</p>${lessonHTML(n,derivations.entries[n.id],lang,resources.map(m=>`<p><a href="${esc(m.url)}">${esc(m.title[lang])}</a> — ${esc(m.guide[lang])}</p>`).join(''),{prefix:lang+'-'})}<p>${esc(n.source)} · PDF ${n.pages.join(', ')}</p>${n.prerequisites.map(id=>`<a class="route-tag" href="${nodeUrl(id)}">${esc(data.nodes.find(x=>x.id===id).title[lang])}</a>`).join('')}</article>`;
+  await page('learn/'+n.id+'/',`<a href="${root}">← DMD</a>${article('zh')}${article('en')}`,`${n.title.zh} · ${n.title.en} · DMD`);
+ }
  for(const r of ['labs','videos','notes','review','practice','about'])await page(r+'/',map,`DMD · ${r}`,!['notes','review','practice'].includes(r));
  console.log(`DMD exported: ${data.nodes.length} bilingual concepts, ${data.nodes.reduce((s,n)=>s+n.questions.length,0)} questions.`);
  return {nodes:data.nodes.length,root};

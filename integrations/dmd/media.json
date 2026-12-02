@@ -724,6 +724,391 @@
         "zh": "课件链接及已读取的 Wolfram CLT 页面相关推荐标题已核对；直接页面仅返回 JavaScript 页面壳，实时交互未验证",
         "en": "PDF URL and related-resource title on the previously read Wolfram CLT page checked; direct page returns a JavaScript shell; live interaction unverified"
       }
+    },
+    {
+      "id": "percent-video",
+      "url": "https://www.khanacademy.org/v/representing-a-number-as-a-decimal-percent-and-fraction",
+      "title": {
+        "zh": "百分比、小数与分数",
+        "en": "Converting percents to decimals and fractions"
+      },
+      "kind": "video",
+      "provider": "Khan Academy",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "跟着把百分比除以100。",
+        "en": "Follow the conversion from percent to a decimal."
+      },
+      "after": {
+        "zh": "把18%写成分数。",
+        "en": "Write 18% as a fraction."
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      }
+    },
+    {
+      "id": "equation-video",
+      "url": "https://www.khanacademy.org/math/revision-term-1-ka-math-class-7/xed7a6f5c16487109%3Aweek-2/xed7a6f5c16487109%3Asimple-equations/v/worked-example-two-step-equations-indian-accent",
+      "title": {
+        "zh": "两步解方程",
+        "en": "Solving a two-step equation"
+      },
+      "kind": "video",
+      "provider": "Khan Academy",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "留意两侧同时做的逆运算。",
+        "en": "Watch how each operation is undone on both sides."
+      },
+      "after": {
+        "zh": "把解代回原式。",
+        "en": "Substitute the solution back."
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      }
+    },
+    {
+      "id": "ev-video",
+      "url": "https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library/random-variables-discrete/v/expected-value-of-a-discrete-random-variable",
+      "title": {
+        "zh": "用概率给结果加权",
+        "en": "Expected value of a discrete random variable"
+      },
+      "kind": "video",
+      "provider": "Khan Academy",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "观察各结果怎样按概率加权。",
+        "en": "Watch how probability weights each outcome."
+      },
+      "after": {
+        "zh": "给决策树的一个机会节点算期望。",
+        "en": "Compute an expected value at a chance node."
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      }
+    },
+    {
+      "id": "cov-video",
+      "url": "https://www.youtube.com/watch?v=qtaqvPAeEJY",
+      "title": {
+        "zh": "协方差与共同波动",
+        "en": "Covariance"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "看成对偏差怎样决定正负号。",
+        "en": "Follow how paired deviations determine the sign."
+      },
+      "after": {
+        "zh": "两项总量的方差何时可以直接相加？",
+        "en": "When can the variances be added for a sum?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      },
+      "videoId": "qtaqvPAeEJY"
+    },
+    {
+      "id": "density-video",
+      "url": "https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data/modal/v/density-curves",
+      "title": {
+        "zh": "密度曲线与面积",
+        "en": "Density curves"
+      },
+      "kind": "video",
+      "provider": "Khan Academy",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "把区间概率看成曲线下的面积。",
+        "en": "Read interval probability as area."
+      },
+      "after": {
+        "zh": "等高矩形里怎样算区间概率？",
+        "en": "How do you compute area in a uniform rectangle?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      }
+    },
+    {
+      "id": "sampling-video",
+      "url": "https://www.khanacademy.org/v/probability-decisions",
+      "title": {
+        "zh": "抽样怎样做到公平",
+        "en": "Picking fairly"
+      },
+      "kind": "video",
+      "provider": "Khan Academy",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "看谁有机会被选中。",
+        "en": "Check who has a chance of selection."
+      },
+      "after": {
+        "zh": "只在早高峰抽样会漏掉谁？",
+        "en": "Who is missed in a rush-hour sample?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      }
+    },
+    {
+      "id": "ols-video",
+      "url": "https://www.youtube.com/watch?v=PaFPbb66DxQ",
+      "title": {
+        "zh": "用最小二乘拟合直线",
+        "en": "Fitting a line with least squares"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "跟踪点到直线的纵向距离。",
+        "en": "Follow the vertical distances from points to the line."
+      },
+      "after": {
+        "zh": "一个很大的残差会怎样影响平方和？",
+        "en": "How does a large residual affect the squared sum?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      },
+      "videoId": "PaFPbb66DxQ"
+    },
+    {
+      "id": "fit-video",
+      "url": "https://www.youtube.com/watch?v=2AQKmw14mHM",
+      "title": {
+        "zh": "读懂决定系数",
+        "en": "R-squared explained"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "比较均值预测与拟合模型的剩余误差。",
+        "en": "Compare remaining error against a mean-only prediction."
+      },
+      "after": {
+        "zh": "R² 能说明新样本误差吗？",
+        "en": "Does R² establish performance on new data?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      },
+      "videoId": "2AQKmw14mHM"
+    },
+    {
+      "id": "multiple-video",
+      "url": "https://www.youtube.com/watch?v=zITIFTsivN8",
+      "title": {
+        "zh": "多元线性回归",
+        "en": "Multiple regression"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "留意每个输入怎样进入预测。",
+        "en": "Watch how each predictor enters a prediction."
+      },
+      "after": {
+        "zh": "若第二列是第一列的平方，预测会怎样弯曲？",
+        "en": "What shape results if a second predictor is the first squared?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      },
+      "videoId": "zITIFTsivN8"
+    },
+    {
+      "id": "lm-video",
+      "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+      "title": {
+        "zh": "线性回归与模型显著性",
+        "en": "Linear regression"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "从拟合直线追踪到模型的显著性检验。",
+        "en": "Follow the fitted line through to the model significance test."
+      },
+      "after": {
+        "zh": "整体显著能否说明每条斜率都显著？",
+        "en": "Does overall significance establish significance for every slope?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+        "en": "Checked against the author’s video index or course page. Full playback was not tested."
+      },
+      "verified": {
+        "date": "2026-12-02",
+        "status": {
+          "zh": "已核对作者视频目录或官方课程页，未逐段试听。",
+          "en": "Checked against the author’s video index or course page. Full playback was not tested."
+        }
+      },
+      "videoId": "7ArmBVF2dCs"
     }
   ]
 }
