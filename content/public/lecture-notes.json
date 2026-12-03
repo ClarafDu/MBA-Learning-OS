@@ -2083,5 +2083,80 @@
         "caseEn": "When comparing regions, include several explanatory variables in a single model."
       }
     ]
+  },
+  {
+    "id": "ob-week2-20261202",
+    "course": "organizational-processes-behavior",
+    "date": "2026-12-02",
+    "titleZh": "工作动机、目标与公平感",
+    "titleEn": "Motivation, goals and equity",
+    "source": "Week 2 Short Version.pdf",
+    "summaryZh": "动机影响努力的方向、强度和持续性，绩效还取决于能力和工作条件。",
+    "summaryEn": "Motivation shapes the direction, intensity and persistence of effort. Performance also depends on ability and working conditions.",
+    "topics": [
+      {
+        "id": "ob-motivation-topic",
+        "chapter": "ob-motivation",
+        "titleZh": "工作动机、目标与公平感",
+        "titleEn": "Motivation, goals and equity",
+        "pages": "pp. 5–24",
+        "pointsZh": [
+          "动机影响努力的方向、强度和持续性，绩效还取决于能力和工作条件。",
+          "自我决定理论关注自主、胜任和联结。公平理论比较自己与参照对象的产出和投入之比。"
+        ],
+        "pointsEn": [
+          "Motivation shapes the direction, intensity and persistence of effort. Performance also depends on ability and working conditions.",
+          "Self-determination theory emphasizes autonomy, competence and relatedness. Equity theory compares outcome-to-input ratios with a reference person."
+        ],
+        "caseZh": "课堂角色扮演中，两人各得 265 美元。若只按工时衡量投入，10 小时对应每小时 26.50 美元，8 小时对应每小时 33.13 美元。",
+        "caseEn": "In the classroom role play, both earn $265. Based on time alone, 10 hours yields $26.50 per hour and 8 hours yields $33.13."
+      }
+    ]
+  },
+  {
+    "id": "dmd-1203",
+    "course": "data-models-decisions",
+    "date": "2026-12-03",
+    "titleZh": "第 9 讲 · 回归结果解读",
+    "titleEn": "Lecture 9 · Interpreting regression output",
+    "source": "lecture9-2026-1203.pdf",
+    "summaryZh": "增加解释变量时 R² 不会下降，调整 R² 对模型复杂度作惩罚。",
+    "summaryEn": "Adding predictors cannot lower R². Adjusted R² penalizes model size.",
+    "topics": [
+      {
+        "id": "dmd-1203-fit",
+        "chapter": "dmd-multiple",
+        "titleZh": "拟合优度与整体检验",
+        "titleEn": "Model fit and overall significance",
+        "pages": "pp. 10–27",
+        "pointsZh": [
+          "增加解释变量时 R² 不会下降，调整 R² 对模型复杂度作惩罚。",
+          "整体 F 检验考察所有斜率是否同时为零。"
+        ],
+        "pointsEn": [
+          "Adding predictors cannot lower R². Adjusted R² penalizes model size.",
+          "The overall F test checks whether all slopes are jointly zero."
+        ],
+        "caseZh": "用 Country Kitchen 销售回归表比较拟合优度和整体显著性。",
+        "caseEn": "Use the Country Kitchen sales regression to distinguish fit from overall significance."
+      },
+      {
+        "id": "dmd-1203-tests",
+        "chapter": "dmd-multiple",
+        "titleZh": "系数检验与二次回归",
+        "titleEn": "Coefficient tests and quadratic regression",
+        "pages": "pp. 28–46",
+        "pointsZh": [
+          "零斜率假设下，t 统计量为系数估计值除以标准误，残差自由度为 n−k−1。",
+          "散点图出现弯曲趋势时，可加入 x² 项，模型仍对系数线性。"
+        ],
+        "pointsEn": [
+          "Under a zero-slope null hypothesis, divide the estimate by its standard error. Residual degrees of freedom are n−k−1.",
+          "If the scatterplot curves, adding x² keeps the model linear in its coefficients."
+        ],
+        "caseZh": "先从散点图判断是否存在弯曲，再比较直线和二次拟合。",
+        "caseEn": "Look for curvature in the scatterplot before comparing linear and quadratic fits."
+      }
+    ]
   }
 ]
