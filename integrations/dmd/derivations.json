@@ -1520,25 +1520,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "n=25、x̄=50、s=10，独立正态样本，求95%均值区间；再比较σ已知为10的区间。",
-          "en": "For an iid normal sample with n=25, x̄=50 and s=10, construct a 95% mean interval and compare it with known σ=10."
+          "zh": "一家音响厂随机抽取35台播放器，用新碱性电池持续播放至断电。样本平均续航8.3小时，样本标准差1.2小时。假设测试相互独立、续航分布近似正态，求总体平均续航的95%置信区间。",
+          "en": "An audio company randomly tests 35 players with fresh alkaline batteries until they lose power. Mean runtime is 8.3 hours and sample SD is 1.2 hours. Assume independent tests and approximately normal runtimes. Find a 95% confidence interval for the population mean."
         },
         "steps": [
           {
-            "zh": "σ未知：df=25−1=24；SE=s/√25=10/5=2。",
-            "en": "For unknown σ, df=25−1=24 and estimated SE=10/√25=2."
+            "zh": "整理已知量：n=35，x̄=8.3小时，s=1.2小时。所求是总体平均续航 μ 的区间。",
+            "en": "Given n=35, x̄=8.3 hours and s=1.2 hours. The target is an interval for population mean μ."
           },
           {
-            "zh": "t₀.₉₇₅,₂₄≈2.063898562，误差界=2.063898562×2≈4.127797124。",
-            "en": "t₀.₉₇₅,₂₄≈2.063898562, so margin=2.063898562×2≈4.127797124."
+            "zh": "选择公式：总体标准差未知，用 t 区间 x̄±t*·s/√n。自由度为34，查得 t*≈2.032。",
+            "en": "The population SD is unknown. Use x̄±t*·s/√n with 34 degrees of freedom, giving t*≈2.032."
           },
           {
-            "zh": "t区间=[50−4.127797124,50+4.127797124]≈[45.8722,54.1278]。",
-            "en": "The t interval is [50−4.127797124,50+4.127797124]≈[45.8722,54.1278]."
+            "zh": "代入计算：标准误为1.2/√35≈0.2028小时，误差界为2.032×0.2028≈0.412小时。",
+            "en": "The standard error is 1.2/√35≈0.2028 hours. The margin is 2.032×0.2028≈0.412 hours."
           },
           {
-            "zh": "若σ确实已知为10，z区间半宽=1.959963985×2≈3.91992797，区间≈[46.0801,53.9199]；本例t区间更宽。",
-            "en": "With known σ=10 the z margin is about 3.91992797, yielding [46.0801,53.9199], narrower in this comparison."
+            "zh": "写出结论：8.3±0.412≈[7.89, 8.71]小时。这是对该测试条件下总体平均续航的95%置信区间。",
+            "en": "The interval is 8.3±0.412≈[7.89, 8.71] hours for mean runtime under these test conditions."
           }
         ]
       }
@@ -1624,25 +1624,25 @@
       ],
       "example": {
         "scenario": {
-          "zh": "用规划临界值z*=1.96：均值规划σ=10、L=2；比例无先验信息、L=0.05。各至少需要多少有效独立观测？",
-          "en": "Use planning critical value 1.96. For a mean use σ=10, L=2; for a proportion use no prior information and L=0.05. Find both sample sizes."
+          "zh": "音响厂想把平均电池续航估到正负10分钟以内，置信水平为99%。先用试测得到的标准差1.2小时来规划。至少应安排多少台独立测试的播放器？",
+          "en": "An audio company wants to estimate mean battery runtime within 10 minutes at 99% confidence. Use a pilot SD of 1.2 hours for planning. How many independently tested players are required?"
         },
         "steps": [
           {
-            "zh": "均值：(1.96×10/2)²=9.8²=96.04。",
-            "en": "For the mean: (1.96×10/2)²=9.8²=96.04."
+            "zh": "统一单位：误差界 L=10/60=1/6 小时，规划标准差 σ≈1.2 小时。",
+            "en": "Use a single unit: L=10/60=1/6 hour and planning SD σ≈1.2 hours."
           },
           {
-            "zh": "向上取整n=97；半宽=19.6/√97≈1.9901≤2；n=96时半宽≈2.0004>2。",
-            "en": "Round up to 97. Its half-width is about 1.9901; n=96 gives about 2.0004 and fails."
+            "zh": "选择公式：用正态临界值做样本量规划。双侧99%对应 z*≈2.575829，要求 z*σ/√n≤L。",
+            "en": "Use the normal critical value for planning. A two-sided 99% interval gives z*≈2.575829. Require z*σ/√n≤L."
           },
           {
-            "zh": "比例取p*=0.5：n≥1.96²×0.25/0.05²=0.9604/0.0025=384.16。",
-            "en": "For the proportion, p*=0.5 gives n≥1.96²×0.25/0.05²=0.9604/0.0025=384.16."
+            "zh": "代入计算：n≥(z*σ/L)²=(2.575829×1.2÷(1/6))²≈343.95。",
+            "en": "Substitute: n≥(z*σ/L)²=(2.575829×1.2÷(1/6))²≈343.95."
           },
           {
-            "zh": "向上取整n=385，规划半宽=1.96√(0.25/385)≈0.049946，不超过0.05。",
-            "en": "Round up to 385, giving planned half-width about 0.049946≤0.05."
+            "zh": "写出结论：向上取整，至少测试344台。这是基于试测标准差的规划值。",
+            "en": "Round up to at least 344 players. This planning estimate uses the pilot standard deviation."
           }
         ]
       }
