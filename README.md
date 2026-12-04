@@ -1,6 +1,7 @@
 # MBA Learning OS · V1.7.0
 
 面向 Fudan IMBA 的学生学习工作台：更少翻找、更清楚的安排、随时记录。
+https://clarafdu.github.io/MBA-Learning-OS/
 
 ## 本版先看这里
 
