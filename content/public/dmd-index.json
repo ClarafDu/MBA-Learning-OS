@@ -437,5 +437,60 @@
         }
       }
     ]
+  },
+  {
+    "id": "regression-practice",
+    "title": {
+      "zh": "回归诊断与实际应用",
+      "en": "Regression diagnostics and applications"
+    },
+    "label": {
+      "zh": "Lecture 10 · 预习",
+      "en": "Lecture 10 · Preview"
+    },
+    "nodes": [
+      {
+        "id": "vif",
+        "title": {
+          "zh": "共线性与变量筛选",
+          "en": "Collinearity and variable selection"
+        }
+      },
+      {
+        "id": "lasso",
+        "title": {
+          "zh": "高维变量筛选（选读）",
+          "en": "High-dimensional selection (optional)"
+        }
+      },
+      {
+        "id": "residual-checks",
+        "title": {
+          "zh": "用残差图检查模型",
+          "en": "Checking residual plots"
+        }
+      },
+      {
+        "id": "prediction-interval",
+        "title": {
+          "zh": "平均预测与单次预测",
+          "en": "Mean response and individual prediction"
+        }
+      },
+      {
+        "id": "dummy-coding",
+        "title": {
+          "zh": "分类变量与基准组",
+          "en": "Dummy variables and reference groups"
+        }
+      },
+      {
+        "id": "holdout-error",
+        "title": {
+          "zh": "测试集与预测误差",
+          "en": "Holdout testing and prediction error"
+        }
+      }
+    ]
   }
 ]

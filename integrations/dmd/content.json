@@ -100,6 +100,17 @@
         "zh": "Lecture 9 · 预习",
         "en": "Lecture 9 · Preview"
       }
+    },
+    {
+      "id": "regression-practice",
+      "title": {
+        "zh": "回归诊断与实际应用",
+        "en": "Regression diagnostics and applications"
+      },
+      "label": {
+        "zh": "Lecture 10 · 预习",
+        "en": "Lecture 10 · Preview"
+      }
     }
   ],
   "nodes": [
@@ -6821,6 +6832,831 @@
         "zh": "小何给自习室做预测：复习 h 小时，分数估为50+8h−h²。在这张练习表里，从1小时到2小时，预测从57分涨到62分，多5分；从3小时到4小时，从65分到66分，只多1分。同样是多学一小时，起点不同，增加的分数就不同。平方项让线能弯，别拿这条练习曲线去猜通宵会考几分。",
         "en": "He models a practice score after h study hours as 50+8h−h². From one to two hours, the prediction rises from 57 to 62, a five-point gain. From three to four it rises from 65 to 66, only one point. Another hour gives a different gain depending on where you start. The squared term lets the line bend. Extending this practice curve to an all-night session would be a poor guess."
       }
+    },
+    {
+      "id": "vif",
+      "group": "regression-practice",
+      "title": {
+        "zh": "共线性与变量筛选",
+        "en": "Collinearity and variable selection"
+      },
+      "goal": {
+        "zh": "用其他预测变量预测第 j 列，得到辅助回归的 Rⱼ²。",
+        "en": "Regress predictor j on the other predictors to obtain its auxiliary R²."
+      },
+      "formula": {
+        "zh": "VIFⱼ = 1/(1−Rⱼ²)",
+        "en": "VIFⱼ = 1/(1−Rⱼ²)"
+      },
+      "body": [
+        {
+          "zh": "用其他预测变量预测第 j 列，得到辅助回归的 Rⱼ²。",
+          "en": "Regress predictor j on the other predictors to obtain its auxiliary R²."
+        },
+        {
+          "zh": "剩余比例 1−Rⱼ² 越小，可用来单独估计该系数的信息越少。",
+          "en": "A smaller unexplained fraction leaves less information for estimating its separate slope."
+        },
+        {
+          "zh": "取倒数得到方差膨胀因子。加变量可提高样本内 R²，筛选时还要看业务含义、调整后 R² 和验证误差。",
+          "en": "Taking the reciprocal gives the variance inflation factor. Adding predictors can raise training R². Consider business meaning, adjusted R² and validation error when selecting them."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "Rⱼ²：辅助回归的决定系数。",
+          "en": "Rⱼ²: auxiliary regression R squared."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "辅助回归 R² 为0.8，求 VIF 和标准误膨胀倍数。",
+          "en": "An auxiliary regression has R² of 0.8. Find the variance and standard error inflation factors."
+        },
+        "steps": [
+          {
+            "zh": "未解释比例=1−0.8=0.2。",
+            "en": "Unexplained fraction = 1−0.8=0.2."
+          },
+          {
+            "zh": "VIF=1/0.2=5。",
+            "en": "VIF=1/0.2=5."
+          },
+          {
+            "zh": "标准误倍数=√5≈2.24。",
+            "en": "The standard error multiplier is √5≈2.24."
+          },
+          {
+            "zh": "其他条件相同时，该系数的方差是正交基准的5倍。",
+            "en": "Other things equal, coefficient variance is five times its orthogonal-predictor benchmark."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "取倒数得到方差膨胀因子。加变量可提高样本内 R²，筛选时还要看业务含义、调整后 R² 和验证误差。",
+          "en": "Taking the reciprocal gives the variance inflation factor. Adding predictors can raise training R². Consider business meaning, adjusted R² and validation error when selecting them."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        7,
+        15,
+        16,
+        17,
+        18,
+        22,
+        24
+      ],
+      "lab": "regression",
+      "media": [
+        "multiple-video"
+      ],
+      "questions": [
+        {
+          "id": "vif-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "R²=0.9，VIF是多少？",
+            "en": "For auxiliary R²=0.9, find VIF."
+          },
+          "answer": 10.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "1/(1−0.9)=10",
+            "en": "1/(1−0.9)=10"
+          },
+          "hint": {
+            "zh": "用其他预测变量预测第 j 列，得到辅助回归的 Rⱼ²。",
+            "en": "Regress predictor j on the other predictors to obtain its auxiliary R²."
+          }
+        },
+        {
+          "id": "vif-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "VIF=4，标准误放大几倍？",
+            "en": "For VIF=4, find the SE multiplier."
+          },
+          "answer": 2.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "√4=2",
+            "en": "√4=2"
+          },
+          "hint": {
+            "zh": "用其他预测变量预测第 j 列，得到辅助回归的 Rⱼ²。",
+            "en": "Regress predictor j on the other predictors to obtain its auxiliary R²."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "门店同时记录销售额的元数和千元数。两列说的是同一件事，经理很难说清究竟是哪一列带来了销量变化。",
+        "en": "A shop records revenue in yuan and thousands of yuan. Both columns tell the same story, making separate effects impossible to identify."
+      },
+      "flow": [
+        {
+          "zh": "辅助回归",
+          "en": "Auxiliary fit"
+        },
+        {
+          "zh": "剩余比例",
+          "en": "Unexplained fraction"
+        },
+        {
+          "zh": "方差放大倍数",
+          "en": "Variance multiplier"
+        }
+      ]
+    },
+    {
+      "id": "lasso",
+      "group": "regression-practice",
+      "title": {
+        "zh": "高维变量筛选（选读）",
+        "en": "High-dimensional selection (optional)"
+      },
+      "goal": {
+        "zh": "变量数超过样本数时，普通最小二乘无法唯一确定所有系数。",
+        "en": "When predictors outnumber observations, least squares cannot identify all coefficients uniquely."
+      },
+      "formula": {
+        "zh": "J = SSE + λΣ|bⱼ|",
+        "en": "J = SSE + λΣ|bⱼ|"
+      },
+      "body": [
+        {
+          "zh": "变量数超过样本数时，普通最小二乘无法唯一确定所有系数。",
+          "en": "When predictors outnumber observations, least squares cannot identify all coefficients uniquely."
+        },
+        {
+          "zh": "LASSO给斜率绝对值之和加罚分，某些斜率会变成零；岭回归改罚平方和，通常保留各项。",
+          "en": "LASSO penalises absolute slopes and can set some to zero. Ridge penalises squared slopes and usually retains them."
+        },
+        {
+          "zh": "先统一预测变量尺度，再用训练集内部验证来选罚分强度。截距通常不受罚。",
+          "en": "Scale predictors comparably and tune the penalty within the training data. The intercept is usually unpenalised."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "λ（lambda）：罚分强度。",
+          "en": "λ (lambda): penalty strength."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "两组候选斜率的绝对值和分别是6和2，SSE分别是10和13。λ=1时哪组得分更低？",
+          "en": "Two candidate fits have absolute slope sums 6 and 2, with SSE 10 and 13. Which scores lower at λ=1?"
+        },
+        "steps": [
+          {
+            "zh": "第一组罚分=1×6=6。",
+            "en": "First penalty = 1×6=6."
+          },
+          {
+            "zh": "第一组总分=10+6=16。",
+            "en": "First score = 10+6=16."
+          },
+          {
+            "zh": "第二组总分=13+1×2=15。",
+            "en": "Second score = 13+1×2=15."
+          },
+          {
+            "zh": "15<16，这两组中选第二组。",
+            "en": "15<16, so the second candidate wins."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "先统一预测变量尺度，再用训练集内部验证来选罚分强度。截距通常不受罚。",
+          "en": "Scale predictors comparably and tune the penalty within the training data. The intercept is usually unpenalised."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "lab": "regression",
+      "media": [
+        "multiple-video"
+      ],
+      "questions": [
+        {
+          "id": "lasso-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "SSE=8，绝对值和3，λ=2，总分多少？",
+            "en": "SSE=8, absolute sum 3 and λ=2. Find the score."
+          },
+          "answer": 14.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "8+2×3=14",
+            "en": "8+2×3=14"
+          },
+          "hint": {
+            "zh": "变量数超过样本数时，普通最小二乘无法唯一确定所有系数。",
+            "en": "When predictors outnumber observations, least squares cannot identify all coefficients uniquely."
+          }
+        },
+        {
+          "id": "lasso-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "斜率为−3和2，绝对值和多少？",
+            "en": "For slopes −3 and 2, find the absolute sum."
+          },
+          "answer": 5.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "3+2=5",
+            "en": "3+2=5"
+          },
+          "hint": {
+            "zh": "变量数超过样本数时，普通最小二乘无法唯一确定所有系数。",
+            "en": "When predictors outnumber observations, least squares cannot identify all coefficients uniquely."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "店长只有20天记录，却列出50项可能影响销量的因素。他想找一条在新日子也好用、又不用每天填50栏的预测公式。",
+        "en": "A manager has twenty days of receipts and fifty possible predictors. She wants a forecast that works on future days without filling in fifty fields each morning."
+      },
+      "flow": [
+        {
+          "zh": "平方误差",
+          "en": "Squared error"
+        },
+        {
+          "zh": "加绝对值罚分",
+          "en": "Add absolute penalty"
+        },
+        {
+          "zh": "比较总分",
+          "en": "Compare scores"
+        }
+      ]
+    },
+    {
+      "id": "residual-checks",
+      "group": "regression-practice",
+      "title": {
+        "zh": "用残差图检查模型",
+        "en": "Checking residual plots"
+      },
+      "goal": {
+        "zh": "把残差对拟合值画图。漏斗形提示误差方差可能随规模变化，弯曲形提示均值关系可能没写对。",
+        "en": "Plot residuals against fitted values. A fan suggests changing variance and curvature suggests a misspecified mean."
+      },
+      "formula": {
+        "zh": "eᵢ = yᵢ − ŷᵢ",
+        "en": "eᵢ = yᵢ − ŷᵢ"
+      },
+      "body": [
+        {
+          "zh": "把残差对拟合值画图。漏斗形提示误差方差可能随规模变化，弯曲形提示均值关系可能没写对。",
+          "en": "Plot residuals against fitted values. A fan suggests changing variance and curvature suggests a misspecified mean."
+        },
+        {
+          "zh": "按日期排列残差，连续多天同方向偏离值得检查自相关。",
+          "en": "Plot residuals by date. Runs of errors in one direction warrant checking autocorrelation."
+        },
+        {
+          "zh": "直方图与正态 Q-Q 图帮助检查误差分布。相近的回归摘要也可能来自形状完全不同的数据。",
+          "en": "Histograms and normal Q-Q plots help assess the error distribution. Similar regression summaries can hide very different data shapes."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "eᵢ：第 i 个残差。",
+          "en": "eᵢ: residual for observation i."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "预测用时为10、10、40、40分钟，实际为9、11、32、48。比较两档残差的散布。",
+          "en": "Predictions are 10,10,40,40 minutes and observations 9,11,32,48. Compare residual spread across the two levels."
+        },
+        "steps": [
+          {
+            "zh": "短单残差=9−10、11−10，即−1、1分钟。",
+            "en": "Short-trip residuals are 9−10 and 11−10, or −1 and 1 minute."
+          },
+          {
+            "zh": "长单残差=32−40、48−40，即−8、8分钟。",
+            "en": "Long-trip residuals are 32−40 and 48−40, or −8 and 8 minutes."
+          },
+          {
+            "zh": "残差极差分别为2和16分钟。",
+            "en": "Residual ranges are 2 and 16 minutes."
+          },
+          {
+            "zh": "长单更分散，应收集更多单据检查异方差。",
+            "en": "Long trips show more spread. Check more records for heteroscedasticity."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "直方图与正态 Q-Q 图帮助检查误差分布。相近的回归摘要也可能来自形状完全不同的数据。",
+          "en": "Histograms and normal Q-Q plots help assess the error distribution. Similar regression summaries can hide very different data shapes."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39,
+        40,
+        42,
+        45
+      ],
+      "lab": "regression",
+      "media": [
+        "ols-video"
+      ],
+      "questions": [
+        {
+          "id": "residual-checks-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "实际23分钟，预测19，残差多少？",
+            "en": "Actual 23 minutes, predicted 19. Find the residual."
+          },
+          "answer": 4.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "23−19=4",
+            "en": "23−19=4"
+          },
+          "hint": {
+            "zh": "把残差对拟合值画图。漏斗形提示误差方差可能随规模变化，弯曲形提示均值关系可能没写对。",
+            "en": "Plot residuals against fitted values. A fan suggests changing variance and curvature suggests a misspecified mean."
+          }
+        },
+        {
+          "id": "residual-checks-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "一组残差是−5和3，极差多少？",
+            "en": "Residuals are −5 and 3. Find the range."
+          },
+          "answer": 8.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "3−(−5)=8",
+            "en": "3−(−5)=8"
+          },
+          "hint": {
+            "zh": "把残差对拟合值画图。漏斗形提示误差方差可能随规模变化，弯曲形提示均值关系可能没写对。",
+            "en": "Plot residuals against fitted values. A fan suggests changing variance and curvature suggests a misspecified mean."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "骑手发现短单估时只差一两分钟，长单有时差十分钟。他把每单的误差点在纸上，右边越张越开，像把扇子。",
+        "en": "A rider misses short trips by a minute or two, but long trips by ten. Plotting errors against predicted time gives a fan opening to the right."
+      },
+      "flow": [
+        {
+          "zh": "计算残差",
+          "en": "Calculate residuals"
+        },
+        {
+          "zh": "画残差图",
+          "en": "Plot residuals"
+        },
+        {
+          "zh": "寻找形状",
+          "en": "Look for patterns"
+        }
+      ]
+    },
+    {
+      "id": "prediction-interval",
+      "group": "regression-practice",
+      "title": {
+        "zh": "平均预测与单次预测",
+        "en": "Mean response and individual prediction"
+      },
+      "goal": {
+        "zh": "代入新顾客的输入值，得到平均响应和单次响应共同的点预测。",
+        "en": "Plug the new inputs into the fitted equation for the shared point prediction."
+      },
+      "formula": {
+        "zh": "SE(mean) = s√h ; SE(new) = s√(1+h)",
+        "en": "SE(mean) = s√h ; SE(new) = s√(1+h)"
+      },
+      "body": [
+        {
+          "zh": "代入新顾客的输入值，得到平均响应和单次响应共同的点预测。",
+          "en": "Plug the new inputs into the fitted equation for the shared point prediction."
+        },
+        {
+          "zh": "估计平均值的方差是 s²h，其中 h 取决于新输入的位置。",
+          "en": "Estimated variance for the fitted mean is s²h, with h determined by the new inputs."
+        },
+        {
+          "zh": "独立新订单额外贡献 s² 的噪声方差，故单次预测区间通常更宽。",
+          "en": "An independent new order adds noise variance s², widening the individual prediction interval."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "h：新输入的杠杆值；s：残差标准差。",
+          "en": "h: leverage of the new inputs. s: residual standard deviation."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "预测20分钟，s=4，h=0.25，取临界值2。求均值区间与单次预测区间。",
+          "en": "Prediction 20 minutes, s=4, h=0.25 and critical value 2. Find the mean and individual intervals."
+        },
+        "steps": [
+          {
+            "zh": "均值标准误=4√0.25=2分钟。",
+            "en": "Mean SE=4√0.25=2 minutes."
+          },
+          {
+            "zh": "均值区间=20±2×2=[16,24]。",
+            "en": "Mean interval=20±2×2=[16,24]."
+          },
+          {
+            "zh": "单次预测标准误=4√1.25≈4.472分钟。",
+            "en": "Individual prediction SE=4√1.25≈4.472 minutes."
+          },
+          {
+            "zh": "单次区间约为20±8.94，即[11.06,28.94]分钟。",
+            "en": "Individual interval is about 20±8.94, or [11.06,28.94] minutes."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "独立新订单额外贡献 s² 的噪声方差，故单次预测区间通常更宽。",
+          "en": "An independent new order adds noise variance s², widening the individual prediction interval."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        47,
+        48,
+        49,
+        50
+      ],
+      "lab": "regression",
+      "media": [
+        "ci-video"
+      ],
+      "questions": [
+        {
+          "id": "prediction-interval-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "s=6，h=0.25，均值标准误多少？",
+            "en": "For s=6 and h=0.25 find the mean SE."
+          },
+          "answer": 3.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "6√0.25=3",
+            "en": "6√0.25=3"
+          },
+          "hint": {
+            "zh": "代入新顾客的输入值，得到平均响应和单次响应共同的点预测。",
+            "en": "Plug the new inputs into the fitted equation for the shared point prediction."
+          }
+        },
+        {
+          "id": "prediction-interval-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "预测30，半宽8，区间上界多少？",
+            "en": "Prediction 30, margin 8. Find the upper endpoint."
+          },
+          "answer": 38.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "30+8=38",
+            "en": "30+8=38"
+          },
+          "hint": {
+            "zh": "代入新顾客的输入值，得到平均响应和单次响应共同的点预测。",
+            "en": "Plug the new inputs into the fitted equation for the shared point prediction."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "等餐时，你想知道今天这一单几点好；店长关心的是相同订单平均几分钟做好。两人看同一张表，今天这一单还会碰上临时插单。",
+        "en": "You want to know when your own meal will arrive. The manager wants the average time for similar orders. Both use the same fitted line, but your meal also faces one-off delays."
+      },
+      "flow": [
+        {
+          "zh": "代入新输入",
+          "en": "Enter new inputs"
+        },
+        {
+          "zh": "合并两种方差",
+          "en": "Combine both variances"
+        },
+        {
+          "zh": "加减误差界",
+          "en": "Apply margin"
+        }
+      ]
+    },
+    {
+      "id": "dummy-coding",
+      "group": "regression-practice",
+      "title": {
+        "zh": "分类变量与基准组",
+        "en": "Dummy variables and reference groups"
+      },
+      "goal": {
+        "zh": "有截距时，K个类别通常用K−1个指示变量表示。",
+        "en": "With an intercept, represent K categories by K−1 indicators."
+      },
+      "formula": {
+        "zh": "ŷ = b₀ + b₁D",
+        "en": "ŷ = b₀ + b₁D"
+      },
+      "body": [
+        {
+          "zh": "有截距时，K个类别通常用K−1个指示变量表示。",
+          "en": "With an intercept, represent K categories by K−1 indicators."
+        },
+        {
+          "zh": "所有指示变量都为零的类别是基准组。",
+          "en": "The all-zero category is the reference group."
+        },
+        {
+          "zh": "保持其余输入相同，某组系数表示它相对基准组的预测差。筛选类别因素时要考虑整组。",
+          "en": "Holding other inputs fixed, each coefficient gives a predicted difference from the reference. Consider the factor as a group in selection."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "D：取0或1的指示变量。",
+          "en": "D: indicator taking value zero or one."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "模型预测分钟数为12+5D。堂食D=0，外送D=1。分别预测并解释系数。",
+          "en": "Predicted minutes equal 12+5D, with dine-in D=0 and delivery D=1. Predict each and interpret the coefficient."
+        },
+        "steps": [
+          {
+            "zh": "堂食代入0。",
+            "en": "Set D=0 for dine-in."
+          },
+          {
+            "zh": "堂食预测=12+5×0=12分钟。",
+            "en": "Dine-in prediction=12+5×0=12 minutes."
+          },
+          {
+            "zh": "外送预测=12+5×1=17分钟。",
+            "en": "Delivery prediction=12+5×1=17 minutes."
+          },
+          {
+            "zh": "差额17−12=5分钟，是模型估计的组间差。",
+            "en": "The 17−12=5 minute difference is the fitted group difference."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "保持其余输入相同，某组系数表示它相对基准组的预测差。筛选类别因素时要考虑整组。",
+          "en": "Holding other inputs fixed, each coefficient gives a predicted difference from the reference. Consider the factor as a group in selection."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        51,
+        52
+      ],
+      "lab": "regression",
+      "media": [
+        "multiple-video"
+      ],
+      "questions": [
+        {
+          "id": "dummy-coding-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "含截距，4个类别通常用几个指示变量？",
+            "en": "With an intercept, how many indicators represent four categories?"
+          },
+          "answer": 3.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "4−1=3",
+            "en": "4−1=3"
+          },
+          "hint": {
+            "zh": "有截距时，K个类别通常用K−1个指示变量表示。",
+            "en": "With an intercept, represent K categories by K−1 indicators."
+          }
+        },
+        {
+          "id": "dummy-coding-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "ŷ=18−3D，D=1时预测多少？",
+            "en": "For ŷ=18−3D and D=1, find the prediction."
+          },
+          "answer": 15.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "18−3=15",
+            "en": "18−3=15"
+          },
+          "hint": {
+            "zh": "有截距时，K个类别通常用K−1个指示变量表示。",
+            "en": "With an intercept, represent K categories by K−1 indicators."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "咖啡店把堂食写0、外送写1。表里这个1像个开关，打开就往基础用时上加一段送餐时间。",
+        "en": "A café codes dine-in as zero and delivery as one. The one acts like a switch adding delivery time to the base estimate."
+      },
+      "flow": [
+        {
+          "zh": "选基准组",
+          "en": "Choose baseline"
+        },
+        {
+          "zh": "编码类别",
+          "en": "Code categories"
+        },
+        {
+          "zh": "解释组间差",
+          "en": "Interpret group gap"
+        }
+      ]
+    },
+    {
+      "id": "holdout-error",
+      "group": "regression-practice",
+      "title": {
+        "zh": "测试集与预测误差",
+        "en": "Holdout testing and prediction error"
+      },
+      "goal": {
+        "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
+        "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+      },
+      "formula": {
+        "zh": "ARPE = (1/m) Σ |yᵢ−ŷᵢ|/|yᵢ|",
+        "en": "ARPE = (1/m) Σ |yᵢ−ŷᵢ|/|yᵢ|"
+      },
+      "body": [
+        {
+          "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
+          "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+        },
+        {
+          "zh": "对每个测试点，绝对误差除以实际值的绝对值，再取平均。实际为零时该比率无定义。",
+          "en": "Divide each absolute test error by the absolute actual value and average. A zero actual makes the ratio undefined."
+        },
+        {
+          "zh": "小组报告可依次展示业务问题、散点图、拟合和筛选、残差检查、样本外误差，最后解释如何使用预测。",
+          "en": "A team report can move from business question and scatterplots through fitting, selection, diagnostics and held-out error to the decision supported by the forecast."
+        }
+      ],
+      "symbols": [
+        {
+          "zh": "m：测试集观测数。",
+          "en": "m: number of test observations."
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "两天实际销量为100和50杯，预测90和60杯。求平均绝对相对预测误差。",
+          "en": "Two days sold 100 and 50 cups. Predictions were 90 and 60. Find average absolute relative prediction error."
+        },
+        "steps": [
+          {
+            "zh": "第一天差10杯，相对误差10/100=10%。",
+            "en": "Day one misses by 10 cups, or 10/100=10%."
+          },
+          {
+            "zh": "第二天也差10杯，相对误差10/50=20%。",
+            "en": "Day two also misses by 10 cups, or 10/50=20%."
+          },
+          {
+            "zh": "平均=(10%+20%)/2=15%。",
+            "en": "Average=(10%+20%)/2=15%."
+          },
+          {
+            "zh": "两天绝对误差一样，但第二天销量更小，同样误差占比更大。",
+            "en": "The two misses have equal size but the smaller second day gives a larger relative error."
+          }
+        ]
+      },
+      "pitfalls": [
+        {
+          "zh": "小组报告可依次展示业务问题、散点图、拟合和筛选、残差检查、样本外误差，最后解释如何使用预测。",
+          "en": "A team report can move from business question and scatterplots through fitting, selection, diagnostics and held-out error to the decision supported by the forecast."
+        }
+      ],
+      "prerequisites": [
+        "multiple-regression"
+      ],
+      "source": "lecture10-2026-1210.pdf",
+      "pages": [
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "lab": "regression",
+      "media": [
+        "fit-video"
+      ],
+      "questions": [
+        {
+          "id": "holdout-error-q1",
+          "type": "number",
+          "prompt": {
+            "zh": "实际80，预测100，绝对相对误差百分之多少？",
+            "en": "Actual 80, forecast 100. Give the absolute relative error in percent."
+          },
+          "answer": 25.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "20/80×100=25",
+            "en": "20/80×100=25"
+          },
+          "hint": {
+            "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
+            "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+          }
+        },
+        {
+          "id": "holdout-error-q2",
+          "type": "number",
+          "prompt": {
+            "zh": "三天误差率10%、20%、30%，平均百分之多少？",
+            "en": "Errors are 10%,20%,30%. Give their average in percent."
+          },
+          "answer": 20.0,
+          "tolerance": 0.001,
+          "why": {
+            "zh": "(10+20+30)/3=20",
+            "en": "(10+20+30)/3=20"
+          },
+          "hint": {
+            "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
+            "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+          }
+        }
+      ],
+      "scene": {
+        "zh": "店长用前八周订单估出一条线，把后两周小票封起来。公式定好才拆封，看看当时真拿它备货会差多少。",
+        "en": "A shopkeeper fits a line on eight weeks and seals the next two weeks of receipts. Once the equation is fixed she opens them to see how far her stock orders would have missed."
+      },
+      "flow": [
+        {
+          "zh": "留出测试集",
+          "en": "Hold out test data"
+        },
+        {
+          "zh": "算每笔相对误差",
+          "en": "Compute relative misses"
+        },
+        {
+          "zh": "取平均",
+          "en": "Average"
+        }
+      ]
     }
   ]
 }

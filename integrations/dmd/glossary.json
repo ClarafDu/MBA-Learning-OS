@@ -1480,6 +1480,126 @@
         "zh": "ln(ab)=ln a+ln b，乘法变加法。",
         "en": "ln(ab)=ln a+ln b turns a product into a sum."
       }
+    },
+    {
+      "id": "vif-term",
+      "group": "regression-practice",
+      "node": "vif",
+      "zh": "方差膨胀因子",
+      "en": "Variance inflation factor",
+      "symbol": "VIF",
+      "reading": {
+        "zh": "V-I-F",
+        "en": "V-I-F"
+      },
+      "meaning": {
+        "zh": "剩余比例 1−Rⱼ² 越小，可用来单独估计该系数的信息越少。",
+        "en": "A smaller unexplained fraction leaves less information for estimating its separate slope."
+      },
+      "memory": {
+        "zh": "用其他预测变量预测第 j 列，得到辅助回归的 Rⱼ²。",
+        "en": "Regress predictor j on the other predictors to obtain its auxiliary R²."
+      }
+    },
+    {
+      "id": "lasso-term",
+      "group": "regression-practice",
+      "node": "lasso",
+      "zh": "套索回归",
+      "en": "Lasso regression",
+      "symbol": "λ",
+      "reading": {
+        "zh": "lambda，兰姆达",
+        "en": "lambda"
+      },
+      "meaning": {
+        "zh": "LASSO给斜率绝对值之和加罚分，某些斜率会变成零；岭回归改罚平方和，通常保留各项。",
+        "en": "LASSO penalises absolute slopes and can set some to zero. Ridge penalises squared slopes and usually retains them."
+      },
+      "memory": {
+        "zh": "变量数超过样本数时，普通最小二乘无法唯一确定所有系数。",
+        "en": "When predictors outnumber observations, least squares cannot identify all coefficients uniquely."
+      }
+    },
+    {
+      "id": "residual-checks-term",
+      "group": "regression-practice",
+      "node": "residual-checks",
+      "zh": "异方差",
+      "en": "Heteroscedasticity",
+      "symbol": "Var(εᵢ)",
+      "reading": {
+        "zh": "variance of epsilon i",
+        "en": "variance of epsilon i"
+      },
+      "meaning": {
+        "zh": "按日期排列残差，连续多天同方向偏离值得检查自相关。",
+        "en": "Plot residuals by date. Runs of errors in one direction warrant checking autocorrelation."
+      },
+      "memory": {
+        "zh": "把残差对拟合值画图。漏斗形提示误差方差可能随规模变化，弯曲形提示均值关系可能没写对。",
+        "en": "Plot residuals against fitted values. A fan suggests changing variance and curvature suggests a misspecified mean."
+      }
+    },
+    {
+      "id": "prediction-interval-term",
+      "group": "regression-practice",
+      "node": "prediction-interval",
+      "zh": "单次预测区间",
+      "en": "Individual prediction interval",
+      "symbol": "PI",
+      "reading": {
+        "zh": "P-I",
+        "en": "P-I"
+      },
+      "meaning": {
+        "zh": "估计平均值的方差是 s²h，其中 h 取决于新输入的位置。",
+        "en": "Estimated variance for the fitted mean is s²h, with h determined by the new inputs."
+      },
+      "memory": {
+        "zh": "代入新顾客的输入值，得到平均响应和单次响应共同的点预测。",
+        "en": "Plug the new inputs into the fitted equation for the shared point prediction."
+      }
+    },
+    {
+      "id": "dummy-coding-term",
+      "group": "regression-practice",
+      "node": "dummy-coding",
+      "zh": "指示变量",
+      "en": "Indicator variable",
+      "symbol": "D",
+      "reading": {
+        "zh": "dee",
+        "en": "dee"
+      },
+      "meaning": {
+        "zh": "所有指示变量都为零的类别是基准组。",
+        "en": "The all-zero category is the reference group."
+      },
+      "memory": {
+        "zh": "有截距时，K个类别通常用K−1个指示变量表示。",
+        "en": "With an intercept, represent K categories by K−1 indicators."
+      }
+    },
+    {
+      "id": "holdout-error-term",
+      "group": "regression-practice",
+      "node": "holdout-error",
+      "zh": "平均绝对相对预测误差",
+      "en": "Average absolute relative prediction error",
+      "symbol": "ARPE",
+      "reading": {
+        "zh": "A-R-P-E",
+        "en": "A-R-P-E"
+      },
+      "meaning": {
+        "zh": "对每个测试点，绝对误差除以实际值的绝对值，再取平均。实际为零时该比率无定义。",
+        "en": "Divide each absolute test error by the absolute actual value and average. A zero actual makes the ratio undefined."
+      },
+      "memory": {
+        "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
+        "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+      }
     }
   ]
 }
