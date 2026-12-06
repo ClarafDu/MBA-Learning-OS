@@ -929,5 +929,29 @@
     "done": false,
     "timeConfirmed": false,
     "source": "00IMBA_Deadlines.xlsx 第 41 行"
+  },
+  {
+    "id": "dmd-homework-8",
+    "title": "数据、模型与决策 · 第 8 次作业",
+    "titleEn": "Data, Models & Decisions · Homework 8",
+    "course": "data-models-decisions",
+    "kind": "homework",
+    "start": "2026-12-17T23:59:00+08:00",
+    "end": "2026-12-18T00:00:00+08:00",
+    "created": "2026-12-10T00:00:00+08:00",
+    "visibility": "public",
+    "description": "",
+    "location": "",
+    "link": "",
+    "materialLink": "",
+    "submissionLink": "",
+    "submissionLabel": "",
+    "publicDetails": "完成 Croq’Pain 施工部门案例（教材第 299–306 页）。",
+    "publicDetailsEn": "Complete the Croq’Pain construction department case (textbook pp. 299–306).",
+    "detailsLink": "",
+    "reminder": 1440,
+    "done": false,
+    "timeConfirmed": false,
+    "source": "lecture10-2026-1210.pdf · p. 2"
   }
 ]
