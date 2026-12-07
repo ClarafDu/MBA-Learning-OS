@@ -64,11 +64,76 @@ function renderGlossary(){
   $('#glossary-empty').hidden=count>0;
  });
 }
+// Follow one credit sale from the journal to a reader's interpretation of the reports.
+const frameworkStages = [
+  {
+    title:['记录业务','Record transactions'],
+    question:['一笔业务怎样进入账簿？','How does a transaction enter the books?'],
+    idea:['先界定报告主体和业务，再用会计恒等式检查借贷分录。过账后的账户余额构成报表的起点。','Identify the reporting entity and event, check the double entry against the accounting equation, then post it to the ledger.'],
+    example:['假设企业赊销商品 100，商品成本 60。交货前先判断谁是客户、合同承诺是什么，以及客户何时取得控制权。','Suppose a firm sells goods on credit for 100. Their cost is 60. Identify the customer, the promise and when control transfers.'],
+    next:['确认时点决定哪一期记收入。','The recognition date determines which period records revenue.']
+  },
+  {
+    title:['确认经营成果','Recognise operations'],
+    question:['何时确认收入，同时结转哪些成本？','When is revenue earned and which costs go with it?'],
+    idea:['用履约和控制权转移判断收入，用存货流转和费用配比解释成本。预付、应计与赊销会改变利润和现金出现的先后顺序。','Use performance and transfer of control to recognise revenue. Inventory flows and expense matching explain costs. Prepayments, accruals and credit sales separate profit from cash timing.'],
+    example:['客户取得控制权时，借应收账款 100、贷收入 100；同时借销售成本 60、贷存货 60。这笔销售贡献毛利 40。','At transfer of control, debit receivables 100 and credit revenue 100. Debit cost of sales 60 and credit inventory 60. The sale earns gross profit of 40.'],
+    next:['未收的款和未耗用的资源留在资产负债表。','Uncollected amounts and unused resources remain on the balance sheet.']
+  },
+  {
+    title:['计量资产与义务','Measure balances'],
+    question:['期末哪些金额应留在账上？','What amounts should remain at period-end?'],
+    idea:['从资产成本出发，按使用期分摊折旧或摊销，再检查减值；对保修、利息和所得税分别判断当期费用与期末义务。','Allocate asset cost through depreciation or amortisation and assess impairment. For warranties, interest and tax, distinguish period expense from the closing obligation.'],
+    example:['假设本次销售附保证型保修，按经验预计维修成本 3。销售时借保修费用 3、贷保修负债 3。忽略其他费用与税，这笔交易贡献利润 37。','Assume an assurance warranty with estimated claims of 3. At sale, debit warranty expense 3 and credit a liability 3. Ignoring other expenses and tax, profit from the transaction is 37.'],
+    next:['账面余额的变化解释了利润和现金之间的差额。','Changes in these balances explain the difference between income and cash.']
+  },
+  {
+    title:['连接三张报表','Connect statements'],
+    question:['已经盈利，为什么还没有收到现金？','Why can a profitable sale generate no immediate cash?'],
+    idea:['用利润表解释本期业绩，用资产负债表找出应收、存货与应计义务的变化，再用现金流量表核对现金变动。','Read performance from the income statement, identify changes in receivables, inventory and accruals on the balance sheet, then reconcile cash flows.'],
+    example:['仅看销售日这笔交易，间接法经营现金流 = 利润 37 − 应收增加 100 + 存货减少 60 + 保修负债增加 3 = 0。以后收款 100 时才出现经营现金流入。','For the sale-date entries alone, indirect operating cash flow is 37 − 100 + 60 + 3 = 0. Collection later produces an operating cash inflow of 100.'],
+    next:['报表勾稽后，才能判断增长是否转化为现金。','Reconciled statements let you assess how growth converts into cash.']
+  },
+  {
+    title:['分析与决策','Analyse performance'],
+    question:['股东和债权人会从同一笔销售看到什么？','What do shareholders and creditors see in the same sale?'],
+    idea:['结合附注与管理层讨论，比较流动性、周转、利润率和杠杆；用杜邦分解追溯权益回报来自哪里。','Read the notes and management commentary alongside liquidity, turnover, margins and leverage. Use DuPont analysis to trace the drivers of equity returns.'],
+    example:['这笔销售赚取利润却形成应收款。判断赊销策略时，把利润率与回款天数一起看，再对照信用政策、历史趋势和同业。','This profitable sale creates a receivable. Assess the credit policy using both margins and collection days, then compare disclosures, trends and peers.'],
+    next:['回到原业务，检查结论依赖的确认和计量假设。','Return to the transaction and check the recognition and measurement assumptions behind the conclusion.']
+  }
+];
+
+function frameworkStage(node) {
+  if (node.lectureNumber <= 2) return 0;
+  if (node.lectureNumber === 3) return 3;
+  if (node.lectureNumber <= 6) return 1;
+  if (node.lectureNumber === 7 && /eps|l7-pe/.test(node.id)) return 4;
+  if (node.lectureNumber === 7 && /retained-earnings|oci/.test(node.id)) return 3;
+  if (node.lectureNumber <= 8) return 2;
+  if (node.lectureNumber === 9) return /goodwill|amortisation|digital/.test(node.id) ? 2 : 3;
+  return 4;
+}
+
+function renderFramework() {
+  const locale = lang === 'en' ? 1 : 0;
+  const panel = (stage, index) => {
+    const members = nodes.filter(node => frameworkStage(node) === index);
+    const branches = lectures.map(lecture => {
+      const lessons = members.filter(node => node.lectureId === lecture.id);
+      if (!lessons.length) return '';
+      return `<details class="framework-branch"><summary>Lecture ${lecture.number} · ${esc(lecture.title)} (${lessons.length})</summary><ul>${lessons.map(node => `<li><a href="${linkNode(node.id)}">${esc(node.title)} ↗</a></li>`).join('')}</ul></details>`;
+    }).join('');
+    return `<section id="framework-panel-${index}" class="framework-panel" ${index ? 'hidden' : ''}><h3>${stage.question[locale]}</h3><p>${stage.idea[locale]}</p><blockquote><strong>${locale ? 'Follow a credit sale' : '跟着一笔赊销走'}</strong><p>${stage.example[locale]}</p></blockquote><p class="framework-connection">→ ${stage.next[locale]}</p>${branches}</section>`;
+  };
+  return `<section class="course-framework"><h2>${locale ? 'Accounting framework' : '会计知识框架'}</h2><div class="framework-path">${frameworkStages.map((stage,i)=>`<button type="button" data-stage="${i}" aria-controls="framework-panel-${i}" aria-pressed="${i===0}">${stage.title[locale]}</button>`).join('<i aria-hidden="true">→</i>')}</div>${frameworkStages.map(panel).join('')}</section>`;
+}
+
 function renderMap(){
   const seen=nodes.filter(n=>statusOf(state,n)!=='unstarted').length;
   const passed=nodes.filter(n=>statusOf(state,n)==='passed').length;
   main.innerHTML=header('YOUR KNOWLEDGE, CONNECTED','把会计，学成一张地图。','从一笔业务出发，理解账户如何变化，再把财务报表连接起来。',`<a class="primary" href="${linkNode(nodeById.has(state.lastNode)?state.lastNode:nodes[0].id)}">${state.lastNode?'继续上次学习':'从基础开始'} <span aria-hidden="true">↗</span></a>`)
     +`<section class="overview" aria-label="学习概览"><div><span class="overview-number">${String(lectures.length).padStart(2,'0')}</span><span>现有课件章节</span></div><div><span class="overview-number">${nodes.length}</span><span>可进入的知识点</span></div><div><span class="overview-number">${seen}<small> / ${nodes.length}</small></span><span>已经开始探索</span></div><div><span class="overview-number">${passed}</span><span>通过本节自测</span></div><div class="overview-aside">不赶进度。<br>每次弄懂一点，随时接着学。</div></section>`
+    +renderFramework()
     +`<div class="map-intro"><div><h2>课程全貌 <span class="muted small">THE BIG PICTURE</span></h2><p class="muted">按讲次展开，也可以直接搜索你正在困惑的概念。</p></div><a class="text-link" href="#connections">查看知识之间的联系 ↗</a></div>`
     +`<div class="route-controls"><button class="secondary" data-action="scroll-lectures" data-id="previous" aria-label="${lang==='en'?'Previous lectures':'向左查看课程'}">←</button><button class="secondary" data-action="scroll-lectures" data-id="next" aria-label="${lang==='en'?'Next lectures':'向右查看课程'}">→</button></div>
       <div class="route-strip" role="region" aria-label="${lang==='en'?'Course overview':'课程全貌'}" tabindex="0">${lectures.map(l=>{
@@ -84,6 +149,15 @@ function renderMap(){
       return `<details class="lecture" id="${l.id}" ${i===0?'open':''}><summary><span class="lecture-index">${String(l.number).padStart(2,'0')}</span><div class="lecture-summary"><h2>${esc(l.title)}</h2><span>${esc(l.en)}</span></div><span class="lecture-meta">${group.length} 个知识点 <small>${done} 个通过自测</small></span><span class="chevron" aria-hidden="true">＋</span></summary><p class="lecture-description">${esc(l.description)}</p><div class="node-list">${group.map(n=>`<a class="node-row" href="${linkNode(n.id)}" data-node="${n.id}"><span class="node-dot ${statusOf(state,n)}" aria-hidden="true"></span><div><h3>${esc(n.title)}</h3><span class="node-en">${esc(n.en)}</span><p>${esc(n.summary)}</p></div><div class="node-row-end">${badges(n)}${noteCount(n.id)?`<span class="small muted">${noteCount(n.id)} 条记录</span>`:''}<span aria-hidden="true">↗</span></div></a>`).join('')}</div></details>`;
     }).join('')}</div><p id="map-empty" class="empty hidden">没有找到匹配的知识点。试试英文全称、缩写或更短的关键词。</p>`
     +`<section class="future"><div class="eyebrow">ROOM TO GROW</div><h2>课程继续，地图也会生长。</h2><p>以下方向来自第1讲课程安排，等待后续课件后继续整理。</p><div>${futureTopics.map(f=>`<span><b>${esc(f.title)}</b><small>${esc(f.en)}</small><em>待补课件</em></span>`).join('')}</div></section><p class="source-policy">${esc(tr(sourcePolicy,lang))}</p>`;
+  $('.framework-path').addEventListener('click', event => {
+    const choice = event.target.closest('button[data-stage]');
+    if (!choice) return;
+    for (const button of $('.framework-path').querySelectorAll('button')) {
+      const selected = button === choice;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
   $('#map-search').addEventListener('input',filterMap);$('#map-status').addEventListener('change',filterMap);
 }
 function filterMap(){
