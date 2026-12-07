@@ -114,6 +114,20 @@ function frameworkStage(node) {
   return 4;
 }
 
+function renderEquation() {
+  const t = (zh, en) => lang === 'en' ? en : zh;
+  const step = (title, body) => `<details class="framework-branch"><summary>${title}</summary><p>${body}</p></details>`;
+  return `<section class="course-framework" id="expanded-equation"><h2>${t('一张图读懂四张报表','How the four statements connect')}</h2>
+    <h3>${t('资产 = 负债 + 股东权益','Assets = Liabilities + Shareholders’ Equity')}</h3>
+    <p>${t('资产是公司控制的资源。等号右边解释这些资源由谁提供：债权人享有债权，扣除负债后剩余的权益属于股东。','Assets are resources the company controls. Creditors have claims against those resources. Equity is the shareholders’ residual interest after liabilities.')}</p>
+    <blockquote>${t('一家新公司收到股东投入的 100 元，又向银行借了 40 元。它完成了 50 元的服务，当场收款 20 元，其余赊账。随后付工资 12 元，宣告并支付股利 8 元。假设期初余额均为零，忽略所得税。先猜猜：期末现金和本期利润各是多少？','A new company receives 100 from shareholders and borrows 40. It earns 50 for services, collecting 20 now and billing the rest. It pays wages of 12 and declares and pays a dividend of 8. Opening balances are zero. Ignore taxes. Predict closing cash and profit.')}</blockquote>
+    ${step(t('① 利润表 · Income Statement','① Income Statement · How much did the company earn?'),t('本期净利润（Net Income）= 收入 50 − 工资费用 12 = 38。服务已完成，所以赊账的 30 也属于本期收入，同时形成应收账款。','Net income = revenue of 50 − wage expense of 12 = 38. The service is complete, so the unpaid 30 counts as revenue and creates accounts receivable.'))}
+    ${step(t('② 股东权益变动表 · Statement of Changes in Equity','② Statement of Changes in Equity · How much profit stayed?'),t('期末留存收益（Retained Earnings）= 期初 0 + 净利润 38 − 股利 8 = 30。股利是向股东分配利润。加上投入资本（Contributed Capital）100，期末股东权益为 130。图中只展开了本例涉及的两项权益。','Closing retained earnings = opening balance 0 + net income 38 − dividends 8 = 30. Dividends distribute profit to owners. Add contributed capital of 100 to get closing equity of 130. The diagram shows the two equity components used in this example.'))}
+    ${step(t('③ 现金流量表 · Statement of Cash Flows','③ Statement of Cash Flows · Where did cash come from?'),t('按美国准则分类：经营现金流 = 收款 20 − 付薪 12 = 8；投资现金流 = 0；筹资现金流 = 股东投入 100 + 借款 40 − 股利 8 = 132。期末现金 = 0 + 8 + 0 + 132 = 140。经营现金流比利润少 30，恰好是尚未收回的服务款。','Under US GAAP, operating cash flow is 20 − 12 = 8. Investing cash flow is zero. Financing cash flow is 100 + 40 − 8 = 132. Closing cash is 0 + 8 + 0 + 132 = 140. The 30 gap between profit and operating cash flow is the unpaid service bill.'))}
+    ${step(t('④ 资产负债表 · Balance Sheet','④ Balance Sheet · Does the equation balance?'),t('在期末这一天，资产 = 现金 140 + 应收账款 30 = 170。另一边，银行借款 40 + 投入资本 100 + 留存收益 30 = 170。前三张表解释一段期间发生了什么，这张表展示这些变化累积到期末的结果。','At period end, assets = cash 140 + receivables 30 = 170. On the other side, bank debt 40 + contributed capital 100 + retained earnings 30 = 170. The first three statements explain changes over a period. The balance sheet captures the resulting balances on one date.'))}
+    ${step(t('自测 · 下期收回那 30 元，哪张表会变？','Quick check · What changes when the customer pays the 30 next period?'),t('现金增加 30，应收账款减少 30，资产总额不变。下期经营现金流增加 30。这笔收款没有创造新的收入，因此下期净利润和留存收益均不受影响。','Cash rises by 30 and receivables fall by 30. Total assets stay constant. Next period’s operating cash flow rises by 30. Collection creates no new revenue, so it has no effect on net income or retained earnings.'))}</section>`;
+}
+
 function renderFramework() {
   const locale = lang === 'en' ? 1 : 0;
   const panel = (stage, index) => {
@@ -133,6 +147,7 @@ function renderMap(){
   const passed=nodes.filter(n=>statusOf(state,n)==='passed').length;
   main.innerHTML=header('YOUR KNOWLEDGE, CONNECTED','把会计，学成一张地图。','从一笔业务出发，理解账户如何变化，再把财务报表连接起来。',`<a class="primary" href="${linkNode(nodeById.has(state.lastNode)?state.lastNode:nodes[0].id)}">${state.lastNode?'继续上次学习':'从基础开始'} <span aria-hidden="true">↗</span></a>`)
     +`<section class="overview" aria-label="学习概览"><div><span class="overview-number">${String(lectures.length).padStart(2,'0')}</span><span>现有课件章节</span></div><div><span class="overview-number">${nodes.length}</span><span>可进入的知识点</span></div><div><span class="overview-number">${seen}<small> / ${nodes.length}</small></span><span>已经开始探索</span></div><div><span class="overview-number">${passed}</span><span>通过本节自测</span></div><div class="overview-aside">不赶进度。<br>每次弄懂一点，随时接着学。</div></section>`
+    +renderEquation()
     +renderFramework()
     +`<div class="map-intro"><div><h2>课程全貌 <span class="muted small">THE BIG PICTURE</span></h2><p class="muted">按讲次展开，也可以直接搜索你正在困惑的概念。</p></div><a class="text-link" href="#connections">查看知识之间的联系 ↗</a></div>`
     +`<div class="route-controls"><button class="secondary" data-action="scroll-lectures" data-id="previous" aria-label="${lang==='en'?'Previous lectures':'向左查看课程'}">←</button><button class="secondary" data-action="scroll-lectures" data-id="next" aria-label="${lang==='en'?'Next lectures':'向右查看课程'}">→</button></div>
