@@ -693,5 +693,69 @@
         "summaryEn": "Sort the data into profit adjustments, cash transactions in long-lived assets, and cash transactions with lenders and owners."
       }
     ]
+  },
+  {
+    "id": "l10",
+    "number": 10,
+    "title": "年报解读与财务比率分析",
+    "en": "Annual Reports and Financial Ratio Analysis",
+    "nodes": [
+      {
+        "id": "l10-notes",
+        "title": "附注与管理层讨论",
+        "en": "Footnotes and MD&A",
+        "summary": "附注是财务报表的一部分，解释会计政策、估计及报表项目明细。",
+        "summaryEn": "Notes form part of the financial statements and explain accounting policies, estimates and line-item detail."
+      },
+      {
+        "id": "l10-comparison",
+        "title": "怎样选择可比的比率",
+        "en": "Choosing comparable ratios",
+        "summary": "比率把不同规模企业的报表项目放在可比较的尺度上。",
+        "summaryEn": "Ratios put amounts from firms of different sizes on a comparable scale."
+      },
+      {
+        "id": "l10-liquidity",
+        "title": "短期偿债：流动与速动比率",
+        "en": "Current and quick ratios",
+        "summary": "流动比率 = 流动资产 ÷ 流动负债。速动比率只把课件定义的可迅速变现资产放入分子。",
+        "summaryEn": "Current ratio = current assets / current liabilities. The quick ratio restricts the numerator to readily realisable assets."
+      },
+      {
+        "id": "l10-cycle",
+        "title": "周转天数与现金转换周期",
+        "en": "Turnover days and the cash conversion cycle",
+        "summary": "现金转换周期 = 存货持有天数 + 应收款回收天数 − 应付款付款天数。",
+        "summaryEn": "Cash conversion cycle = inventory days + collection days − payable days."
+      },
+      {
+        "id": "l10-solvency",
+        "title": "杠杆与偿债覆盖率",
+        "en": "Leverage and debt coverage",
+        "summary": "负债／权益、负债／资产、资产／权益从不同角度反映资本结构。比较时先核对 debt 的定义。",
+        "summaryEn": "Debt/equity, debt/assets and assets/equity describe different aspects of financing. Verify what debt includes before comparing."
+      },
+      {
+        "id": "l10-margins",
+        "title": "毛利率、营业利润率与净利率",
+        "en": "Three levels of profit margin",
+        "summary": "三种利润率均以销售收入为分母。分子依次是毛利、营业利润、净利润。",
+        "summaryEn": "All three margins use sales as denominator, with gross profit, operating profit and net income as the respective numerators."
+      },
+      {
+        "id": "l10-dupont",
+        "title": "资产周转率与杜邦分解",
+        "en": "Asset turnover and DuPont analysis",
+        "summary": "资产周转率 = 销售收入 ÷ 总资产，表示每元资产创造多少收入。ROA 和 ROE 分别衡量资产和权益对应的回报。",
+        "summaryEn": "Asset turnover equals sales / assets, showing sales per unit of assets. ROA and ROE measure returns relative to assets and equity."
+      },
+      {
+        "id": "l10-returns",
+        "title": "ROIC、替代利润口径与案例判断",
+        "en": "ROIC, alternative earnings and case interpretation",
+        "summary": "课件先以净利润 ÷（权益 + 有息债务）计算 ROIC，再展示用税后经营利润 NOPAT 作分子的替代版本。",
+        "summaryEn": "The lecture first computes ROIC as net income / (equity + interest-bearing debt), then illustrates an alternative using NOPAT."
+      }
+    ]
   }
 ]

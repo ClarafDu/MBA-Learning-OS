@@ -80,11 +80,18 @@ const lecture9Terms = [
  ['Indirect method','间接法','working-capital','从净利润出发，调节非现金项目、非经营损益和经营性营运资金。','Reconcile profit to operating cash flow using noncash items, nonoperating gains or losses and operating working capital.'],
  ['Direct method','直接法','direct','按主要类别列出经营活动实际收现和付现。','Report major classes of operating cash receipts and payments.'],
 ].map(([en,zh,slug,meaning,meaningEn])=>({en,zh,nodeId:'l9-'+slug,meaning,meaningEn,group:'Lecture 9 · Cash flows'}));
-const termKeys = new Set([...lecture8Terms,...lecture9Terms].map(term => term.en.toLowerCase()));
+const lecture10Terms = [
+ ['Quick ratio','速动比率','liquidity','速动资产除以流动负债。','Quick assets divided by current liabilities.'],
+ ['Equity multiplier','权益乘数','dupont','总资产除以股东权益，是杜邦分解的杠杆因子。','Total assets divided by equity, the leverage factor in DuPont analysis.'],
+ ['Debt-service coverage ratio (DSCR)','偿债覆盖率','solvency','课件主例用 EBIT 除以利息与到期本金之和。','The main lecture example divides EBIT by interest plus principal due.'],
+ ['Net operating profit after tax (NOPAT)','税后经营利润','returns','课件按 EBIT 乘以一减税率估算。','The lecture estimates EBIT multiplied by one minus the tax rate.'],
+].map(([en,zh,slug,meaning,meaningEn])=>({en,zh,nodeId:'l10-'+slug,meaning,meaningEn,group:'Lecture 10 · Ratios'}));
+const termKeys = new Set([...lecture8Terms,...lecture9Terms,...lecture10Terms].map(term => term.en.toLowerCase()));
 
 export const glossary = [
  ...coreTerms,
  ...lecture8Terms,
+ ...lecture10Terms.filter(t=>!coreTerms.some(c=>c.en.toLowerCase()===t.en.toLowerCase())),
  ...lecture9Terms.filter(t=>!coreTerms.some(c=>c.en.toLowerCase()===t.en.toLowerCase())),
  ...expandedTerms.filter(([en]) => !termKeys.has(en.toLowerCase())).map(([en, zh, traditional, lectures, fromDictionary]) => ({
   en, zh, traditional, lectures, fromDictionary,
