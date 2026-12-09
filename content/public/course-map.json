@@ -590,7 +590,8 @@
     "status": "ready",
     "sources": [
       "Week 1 Short Version.pdf",
-      "Week 2 Short Version.pdf"
+      "Week 2 Short Version.pdf",
+      "Week 3 Short Version.pdf"
     ],
     "chapters": [
       {
@@ -658,6 +659,40 @@
             "summaryEn": "Motivation shapes the direction, intensity and persistence of effort. Performance also depends on ability and working conditions.",
             "caseZh": "课堂角色扮演中，两人各得 265 美元。若只按工时衡量投入，10 小时对应每小时 26.50 美元，8 小时对应每小时 33.13 美元。",
             "caseEn": "In the classroom role play, both earn $265. Based on time alone, 10 hours yields $26.50 per hour and 8 hours yields $33.13."
+          }
+        ]
+      },
+      {
+        "id": "ob-affect",
+        "titleZh": "情绪、心境与情绪劳动",
+        "titleEn": "Emotions, moods and emotional labor",
+        "source": "Week 3 Short Version.pdf · pp. 4–15",
+        "concepts": [
+          {
+            "id": "ob-affect-concept",
+            "titleZh": "情绪、心境与情绪劳动",
+            "titleEn": "Emotions, moods and emotional labor",
+            "summaryZh": "情绪常与具体事件有关。心境通常持续更久，诱因可能较难辨认。情绪劳动涉及管理对外表达。表层扮演调整表情或语气，深层扮演尝试调整内在感受。",
+            "summaryEn": "Emotions often concern specific events. Moods usually last longer and may have less identifiable triggers. Emotional labor involves managing expression. Surface acting changes outward display, while deep acting attempts to change what one feels.",
+            "caseZh": "比较客服人员维持礼貌语气和主动换位思考这两种做法。",
+            "caseEn": "Compare maintaining a courteous tone with actively taking the customer’s perspective."
+          }
+        ]
+      },
+      {
+        "id": "ob-affective-events",
+        "titleZh": "情感事件理论",
+        "titleEn": "Affective events theory",
+        "source": "Week 3 Short Version.pdf · pp. 16–18",
+        "concepts": [
+          {
+            "id": "ob-affective-events-concept",
+            "titleZh": "情感事件理论",
+            "titleEn": "Affective events theory",
+            "summaryZh": "工作事件会引发情绪反应，进而影响工作态度与行为。分析时先区分事件、对事件的解读和随后的行动。同一事件可引起不同反应。",
+            "summaryEn": "Workplace events trigger emotional reactions that can influence attitudes and behavior. Distinguish the event, its interpretation and the response. The same event may elicit different reactions.",
+            "caseZh": "课件让同学比较收到经理含义不明的会前消息后，自己的感受、解读和下一步行动。",
+            "caseEn": "A classroom exercise asks students to compare feelings, interpretations and next steps after an ambiguous message from a manager."
           }
         ]
       }
