@@ -128,14 +128,51 @@ function renderFramework() {
   return `<section class="course-framework"><h2>${locale ? 'Accounting framework' : '会计知识框架'}</h2><div class="framework-path">${frameworkStages.map((stage,i)=>`<button type="button" data-stage="${i}" aria-controls="framework-panel-${i}" aria-pressed="${i===0}">${stage.title[locale]}</button>`).join('<i aria-hidden="true">→</i>')}</div>${frameworkStages.map(panel).join('')}</section>`;
 }
 
+const starterSteps = [
+  ['l1-business-events','开维修店，哪些事要记账？','What does a repair shop record?','店主投入 1 万元。店里多了现金，这算收入吗？','An owner invests ¥10,000. Is this revenue?','这是股东投入。现金和股东权益各增加 1 万元，收入为零。','Cash and equity rise by ¥10,000. Revenue is zero.'],
+  ['l2-equation-entity','借来的钱属于谁？','What happens when the shop borrows?','银行再借给店里 2,000 元。现在的 12,000 元现金都属于股东吗？','The bank lends the shop ¥2,000. Do owners have a claim to all ¥12,000?','现金 12,000 = 负债 2,000 + 股东权益 10,000。借款有偿还义务。','Cash 12,000 = debt 2,000 + equity 10,000. The loan must be repaid.'],
+  ['l2-asset-accounts','买设备，资产变少了吗？','Does buying tools reduce assets?','拿 3,000 元现金买设备，店里的总资产还有多少？','The shop pays ¥3,000 for equipment. What are total assets now?','现金 9,000 + 设备 3,000 = 资产 12,000。只是资产的形式变了。','Cash 9,000 + equipment 3,000 = assets 12,000. Only the mix changed.'],
+  ['l2-debits-credits','买设备这笔账怎么写？','How do you record the purchase?','回看刚才的设备采购。设备和现金分别记在哪边？','For that same purchase, which account gets the debit?','借记设备 3,000，贷记现金 3,000。两者都是资产，增加记借方，减少记贷方。','Debit equipment 3,000 and credit cash 3,000. Debits increase assets and credits decrease them.'],
+  ['l2-revenue-expense-transactions','客户下月付，今天有收入吗？','When do you earn revenue?','修完车，客户确认欠款 800 元。店里今天收了多少钱，赚得多少收入？','The customer accepts a completed ¥800 repair and will pay next month. How much cash and revenue today?','今天收款 0 元，收入 800 元。借记应收账款 800，贷记服务收入 800。','Cash received is zero. Debit receivables 800 and credit service revenue 800.'],
+  ['l3-cash-profit','收回欠款，还会再赚一次吗？','Does collection create more profit?','下月客户付清 800 元。现金、应收账款和利润各怎么变？','Next month the customer pays ¥800. What happens to cash, receivables and profit?','现金增加 800，应收账款减少 800。上月已确认收入，本次收款对利润影响为零。','Cash rises by 800 and receivables fall by 800. The shop earned the revenue last month, so collection adds no profit.'],
+  ['l3-statements','怎样把这笔业务放回报表？','How do the statements fit together?','要查上月的收入、月末未收的款和本月收到的钱，分别看哪里？','Where do you find revenue, the unpaid bill and the later collection?','上月利润表看收入，月末资产负债表看应收账款，本月现金流量表看经营收款。利润通过留存收益影响股东权益。','Look at revenue on the income statement, receivables on the balance sheet and operating receipts on the cash flow statement. Profit feeds into retained earnings.']
+];
+const beginnerText = (zh,en) => lang==='en' ? en : zh;
+function starterHome(){
+  const t=beginnerText;
+  const passed=starterSteps.map(([id])=>statusOf(state,nodeById.get(id))==='passed');
+  const next=passed.indexOf(false);
+  const step=starterSteps[next];
+  const last=nodeById.get(state.lastNode);
+  return `<section class="starter"><div class="eyebrow">${t('零基础入门 · 一家维修店的账本','START HERE / A REPAIR SHOP')}</div>
+    <h1>${step?t(step[1],step[2]):t('入门自测全部通过','All starter checks passed')}</h1>
+    <p>${step?t(step[3],step[4]):t('接下来，跟着一笔交易读四张报表。','Now trace a transaction across four statements.')}</p>
+    <div class="starter-actions"><a class="primary" href="${step?linkNode(step[0]):new URL('./map/four-statements/',import.meta.url).href}">${step?t('学习第 '+(next+1)+' 步','Study step '+(next+1)):t('查看四表图解','Explore the statements')} →</a>
+    ${last&&last.id!==step?.[0]?`<a class="text-link" href="${linkNode(last.id)}">${t('上次学到','Resume')} · ${esc(last.title)}</a>`:''}
+    <button class="text-link" data-anchor="catalog">${t('按讲次找课','Browse lectures')} ↓</button></div>
+    <details><summary>${t('查看入门路线','Starter path')} · ${passed.filter(Boolean).length}/7 ${t('已通过自测','checks passed')}</summary>
+    ${starterSteps.map(([id,zh,en],i)=>`<a class="starter-row" href="${linkNode(id)}">${passed[i]?'✓':i+1}　${t(zh,en)} <small>Lecture ${nodeById.get(id).lectureNumber} ↗</small></a>`).join('')}</details></section>`;
+}
+function starterCase(id){
+  const i=starterSteps.findIndex(step=>step[0]===id);
+  if(i<0)return '';
+  const [,zh,en,q,eq,a,ea]=starterSteps[i],t=beginnerText;
+  return `<section class="starter starter-case"><div class="eyebrow">${t('维修店案例','REPAIR SHOP')} · ${i+1}/7</div><h2>${t(zh,en)}</h2><p>${t(q,eq)}</p><details><summary>${t('想好后，点开看原因','Reveal the reasoning')}</summary><p>${t(a,ea)}</p></details></section>`;
+}
+function starterNext(id){
+  const i=starterSteps.findIndex(step=>step[0]===id);
+  if(i<0)return '';
+  const next=starterSteps[i+1],t=beginnerText;
+  return `<p><a class="primary" href="${next?linkNode(next[0]):new URL('./map/four-statements/',import.meta.url).href}">${next?t('入门下一步 · '+next[1],'Next step · '+next[2]):t('看四张报表怎样连接','Explore the four statements')} →</a></p>`;
+}
+
 function renderMap(){
-  const seen=nodes.filter(n=>statusOf(state,n)!=='unstarted').length;
   const passed=nodes.filter(n=>statusOf(state,n)==='passed').length;
-  main.innerHTML=header('YOUR KNOWLEDGE, CONNECTED','把会计，学成一张地图。','从一笔业务出发，理解账户如何变化，再把财务报表连接起来。',`<a class="primary" href="${linkNode(nodeById.has(state.lastNode)?state.lastNode:nodes[0].id)}">${state.lastNode?'继续上次学习':'从基础开始'} <span aria-hidden="true">↗</span></a>`)
-    +`<section class="overview" aria-label="学习概览"><div><span class="overview-number">${String(lectures.length).padStart(2,'0')}</span><span>现有课件章节</span></div><div><span class="overview-number">${nodes.length}</span><span>可进入的知识点</span></div><div><span class="overview-number">${seen}<small> / ${nodes.length}</small></span><span>已经开始探索</span></div><div><span class="overview-number">${passed}</span><span>通过本节自测</span></div><div class="overview-aside">不赶进度。<br>每次弄懂一点，随时接着学。</div></section>`
+  const seen=nodes.filter(n=>statusOf(state,n)!=='unstarted').length;
+  main.innerHTML=starterHome()
     +`<p><a class="text-link" href="${new URL('./map/four-statements/',import.meta.url).href}">${lang==='en'?'Four statements in one diagram':'一张图读懂四张报表'} ↗</a></p>`
-    +renderFramework()
-    +`<div class="map-intro"><div><h2>课程全貌 <span class="muted small">THE BIG PICTURE</span></h2><p class="muted">按讲次展开，也可以直接搜索你正在困惑的概念。</p></div><a class="text-link" href="#connections">查看知识之间的联系 ↗</a></div>`
+    +`<details class="map-framework"><summary>${beginnerText('展开完整知识框架','Explore the full framework')}</summary>${renderFramework()}</details>`
+    +`<div class="map-intro" id="catalog"><div><h2>课程全貌 <span class="muted small">THE BIG PICTURE</span></h2><p class="muted">${lang==='en'?`${lectures.length} lectures · ${seen} of ${nodes.length} topics started · ${passed} passed`:`共 ${lectures.length} 讲 · 已开始 ${seen}/${nodes.length} 个知识点 · ${passed} 个已通过自测`}</p></div><a class="text-link" href="#connections">查看知识之间的联系 ↗</a></div>`
     +`<div class="route-controls"><button class="secondary" data-action="scroll-lectures" data-id="previous" aria-label="${lang==='en'?'Previous lectures':'向左查看课程'}">←</button><button class="secondary" data-action="scroll-lectures" data-id="next" aria-label="${lang==='en'?'Next lectures':'向右查看课程'}">→</button></div>
       <div class="route-strip" role="region" aria-label="${lang==='en'?'Course overview':'课程全貌'}" tabindex="0">${lectures.map(l=>{
        const lectureNodes=nodes.filter(n=>n.lectureId===l.id);
@@ -183,6 +220,8 @@ function renderLesson(id){
   const l=lectures.find(l=>l.id===n.lectureId),i=nodes.indexOf(n),score=nodeScore(state,n);
   main.innerHTML=`<a class="back-link" href="#map">← 返回完整知识地图</a>`
     +header(`LECTURE ${String(l.number).padStart(2,'0')} / ${esc(l.title)}`,esc(n.title),esc(n.en),`<button class="secondary" data-action="node-note" data-id="${id}">＋ 记笔记</button>`)
+    +starterCase(id)
+    +`<nav class="starter-actions lesson-shortcuts">${['understand','example','pitfalls','check'].map((key,i)=>`<button class="text-link" data-anchor="${key}">${(lang==='en'?['Concept','Example','Pitfalls','Quiz']:['学概念','看例子','辨易错','做自测'])[i]}</button>`).join('')}</nav>`
     +`<div class="lesson-layout"><article class="lesson-content"><div class="lesson-lead"><p>${esc(n.summary)}</p><div>${badges(n)}<span class="small muted">课件 PDF 第 ${n.pages.join('、')} 页</span></div></div>`
     +`<section id="understand"><div class="section-kicker">01 · UNDERSTAND</div><h2>先把意思讲清楚</h2>${n.explanation.map(p=>`<p>${esc(p)}</p>`).join('')}${n.rules.length?`<div class="rule-box"><h3>记住逻辑与适用条件</h3><ul>${n.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}</section>`
     +`<section id="example"><div class="section-kicker">02 · WORK IT THROUGH</div><h2>一起走通一个例子</h2><div class="example"><p class="scenario">${esc(n.example.scenario)}</p><ol>${n.example.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="conclusion">${esc(n.example.conclusion)}</p></div></section>`
@@ -190,6 +229,7 @@ function renderLesson(id){
     +`<section id="pitfalls"><div class="section-kicker">03 · NOTICE THE DIFFERENCE</div><h2>这些地方容易混淆</h2><ul class="pitfalls">${n.pitfalls.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`
     +`<section id="check"><div class="section-kicker">04 · CHECK YOUR UNDERSTANDING</div><h2>用英文，独立试一试</h2><p class="muted">自编练习 · ${n.questions.length} 题。先判断，再看解释；使用提示会单独记录。</p><div id="lesson-questions">${n.questions.map((q,j)=>questionHTML({...q,nodeId:id},j+1)).join('')}</div></section>`
     +`<div class="lesson-finish"><p>看过讲解，也可以保留疑问。</p><button class="secondary" data-action="mark-question" data-id="${id}">这里我还有疑问</button><button class="text-btn" data-action="mark-learning" data-id="${id}">标为学习中</button><span class="small muted" id="lesson-score">最近一次无提示答对 ${score.independent}/${score.total}</span></div>`
+    +starterNext(id)
     +`<div class="lesson-pager">${i>0?`<a href="${linkNode(nodes[i-1].id)}"><small>← 上一个知识点</small>${esc(nodes[i-1].title)}</a>`:'<span></span>'}${i<nodes.length-1?`<a href="${linkNode(nodes[i+1].id)}"><small>下一个知识点 →</small>${esc(nodes[i+1].title)}</a>`:'<a href="#map">返回知识地图 →</a>'}</div><p class="source-policy">教学依据：${esc(n.source)} · PDF 第 ${n.pages.join('、')} 页。讲解与题目为学习辅助整理；如与老师最新说明不同，以最新课件和说明为准。</p></article>`
     +`<aside class="lesson-aside"><div class="aside-card"><h3>这一节</h3><a href="#understand" data-anchor="understand">概念与逻辑</a><a href="#example" data-anchor="example">分步例子</a><a href="#pitfalls" data-anchor="pitfalls">易混淆点</a><a href="#check" data-anchor="check">英文自测</a></div>${n.prerequisites.length?`<div class="aside-card"><h3>先补这些基础</h3>${relationLinks(n.prerequisites)}</div>`:''}${n.related.length?`<div class="aside-card"><h3>把知识连起来</h3>${relationLinks(n.related)}</div>`:''}<div class="aside-card note-aside"><h3>我的记录 <span id="lesson-note-count">${noteCount(id)}</span></h3><button class="text-btn" data-action="node-note" data-id="${id}">＋ 写下理解或疑问</button><div id="lesson-notes">${lessonNotes(id)}</div></div></aside></div>`;
 }

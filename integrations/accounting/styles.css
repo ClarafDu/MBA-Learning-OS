@@ -23,3 +23,17 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);w
 .course-framework{margin:32px 0;padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .framework-path{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:16px 0}.framework-path button{border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:13px}.framework-path button[aria-pressed="true"]{background:var(--green);color:white}.framework-path i{color:var(--muted)}
 .framework-panel{border-top:1px solid var(--line);padding-top:18px}.framework-panel p{line-height:1.75;margin:6px 0}.framework-panel blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f5f5ed}.framework-connection{color:var(--green)}.framework-branch{border-top:1px solid var(--line);padding:8px 0}.framework-branch summary{cursor:pointer}.framework-branch ul{padding-left:22px}.framework-branch a{display:inline-block;padding:4px 0;color:var(--green);text-decoration:underline}
+
+.starter { background:var(--paper); border:1px solid var(--line); padding:clamp(18px,3vw,34px); border-radius:var(--radius) }
+.starter h1 {font-size:clamp(25px,3vw,38px);margin:10px 0;line-height:1.35}
+.starter p {font-size:17px;margin:10px 0 18px}
+.starter-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.starter details {margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.starter summary,.map-framework>summary {cursor:pointer;color:var(--green);font-weight:600}
+.starter-row {display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.starter-row small {white-space:nowrap;color:var(--muted)}
+.starter-row:hover {background:var(--pale)}
+.starter-case {background:var(--pale);padding:20px}
+.starter-case h2 {margin:6px 0}
+.lesson-shortcuts {margin:18px 0}
+#catalog {scroll-margin-top:100px}
