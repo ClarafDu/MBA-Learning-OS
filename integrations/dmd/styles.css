@@ -41,3 +41,73 @@
 .concept-flow li+li::before{content:'→';position:absolute;left:-1.55rem;top:50%;transform:translateY(-50%)}
 .worked-case+.worked-case{margin-top:2rem;border-top:1px solid var(--line)}
 @media(max-width:720px){.concept-flow ol{flex-direction:column;gap:1.65rem}.concept-flow li+li::before{content:'↓';left:1rem;top:-.85rem}}
+
+/* Guided study */
+.start-panel,.study-steps,.step-controls,.study-heading,.study-links,.video-resume,.lesson-crumb,.practice-end{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap
+}
+.start-panel{align-items:stretch;display:grid;grid-template-columns:1.2fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}
+.resume{background:radial-gradient(circle at 100% 0%,#337567,transparent 63%),var(--teal);color:white;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+.resume .eyebrow,.resume p{color:#deeee7;margin:0}
+.resume h1{font-size:clamp(26px,2.7vw,40px);line-height:1.48;margin:.5em 0}
+.resume a{color:#fff}
+.resume .primary{background:#fbf3dc;color:#154b50;border:0;font-weight:650}
+.resume .actions{margin-top:24px}
+.starter-list{padding:22px clamp(16px,2.5vw,36px)}
+.starter-list h2{margin:0 0 10px;font-size:20px}
+.starter-list ol{padding:0;list-style:none;margin:0}
+.starter-list li+li{border-top:1px solid var(--line)}
+.starter-list a{padding:11px 0;display:grid;align-items:center;gap:12px;grid-template-columns:28px 1fr auto;text-decoration:none;line-height:1.5;font-size:15px}
+.starter-list a:hover,.study-steps a:hover{background:#eef5ee}
+.step-dot,.study-steps span{background:var(--mint);color:var(--teal);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px;flex:none}
+.study-links{justify-content:flex-start;margin:16px 0 30px;gap:12px 24px;font-size:14px}
+.study-heading{margin:12px 0 22px}
+.study-heading h1{margin:0;font-size:clamp(26px,3vw,40px);flex:1 1 350px}
+.study-heading label,.lesson-crumb{font-size:14px;color:var(--muted)}
+.study-heading select{margin-left:8px;width:auto;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+.study-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;border-radius:14px;background:#e7ebe3}
+.study-steps a{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.45;padding:10px 2px;border-radius:10px;text-decoration:none;font-size:15px}
+.study-steps a[aria-current=step]{background:var(--teal);color:#fff;font-weight:650}
+.study-steps a[aria-current=step] span{background:#fff5d8}
+.guided .lesson-aside{margin-top:20px}
+.guided .lesson-aside h3{font-size:15px;margin:0 0 8px}
+.guided .lesson-aside a+h3{margin-top:20px}
+.guided .lesson-aside a{font-size:14px;padding:3px 0}
+.guided summary{cursor:pointer;color:var(--teal);font-weight:600}
+.guided .lesson-section{padding:clamp(20px,3vw,40px)}
+.guided h2{font-size:clamp(22px,2.1vw,30px)}
+.guided h2:focus{outline:none}
+.guided #scene p{font-size:18px;line-height:2}
+.guided #scene .scene-goal{font-size:15px;background:#edf4ee;color:var(--teal);padding:14px 18px;border-radius:10px;margin:22px 0 0}
+.guided #understand ul{padding-left:1.3em}
+.guided #understand li{margin-block:8px}
+.term-help{margin:20px 0;padding:16px 20px;background:#f6f4ea;border-radius:10px}
+.term-help h3{margin:0 0 5px;font-size:15px}
+.term-help details{padding:8px 0}
+.term-help details+details{border-top:1px solid var(--line)}
+.term-help p{margin:.5em 0}
+.guided .steps li span{min-width:0}
+.guided .steps li:last-child{color:var(--teal)}
+.worked-case>p{background:#f3f5ee;padding:16px;border-radius:10px}
+.reveal-controls{scroll-margin-bottom:120px}
+.guided .practice-count{color:var(--muted);font-size:15px}
+.step-controls{margin:18px 0}
+.video-resume{padding:18px 22px;background:var(--mint);border-radius:12px;margin-bottom:20px}
+.video-result .media-card{padding:0}
+.video-links{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:14px}
+@media(max-width:1050px){
+  .guided{display:flex;flex-direction:column;gap:0}
+  .guided .lesson-body,.guided .lesson-aside{width:100%}
+  .guided .lesson-aside{order:1;position:static;margin-top:0}
+  .start-panel{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .study-steps a{flex-direction:column;gap:4px;font-size:12px;overflow-wrap:anywhere}
+  .study-steps{gap:1px;padding:3px}
+  .study-steps span{width:23px;height:23px;font-size:12px}
+  .study-heading{gap:10px;margin:10px 0 16px}
+  .guided #scene p{font-size:16px}
+  .study-heading select{min-height:36px}
+  .guided .lesson-section{margin:14px 0}
+  .video-resume{gap:5px}
+}
