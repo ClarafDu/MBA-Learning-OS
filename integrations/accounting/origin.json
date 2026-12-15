@@ -12,6 +12,7 @@
     "manifest.webmanifest",
     "sw.js",
     "content/index.js",
+    "content/homework.js",
     "content/lecture-7.js",
     "content/lectures-1-2.js",
     "content/lectures-3-4.js",

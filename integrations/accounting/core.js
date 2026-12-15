@@ -33,8 +33,13 @@ export function mergeStates(a,b){
 export function latestAttempts(s){
   const result=new Map();for(const a of s.attempts){const old=result.get(a.questionId);if(!old||a.at>=old.at)result.set(a.questionId,a);}return result;
 }
+export function parseAmount(value){
+  const s=value.trim().replace('−','-');
+  if(!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(s))return NaN;
+  return Number(s.replaceAll(',',''));
+}
 export function addAttempt(s,q,nodeId,selected,hinted,at=Date.now(),id=uid()){
-  if(!Number.isInteger(selected)||selected<0||selected>=q.options.length) throw new Error('请先选择答案。');
+  if(!Number.isInteger(selected)||selected<0||selected>=(q.options?.length??2)) throw new Error('请先选择答案。');
   return {...s,attempts:[...s.attempts,{id,questionId:q.id,nodeId,selected,correct:selected===q.answer,hinted:Boolean(hinted),at,errorType:q.errorType||'概念混淆'}]};
 }
 export function reviewItems(s,questions,now=Date.now()){

@@ -1,3 +1,4 @@
+import {homework} from './homework.js';
 import {lectures10} from './lecture-10.js';
 import {lectures9} from './lecture-9.js';
 import {lectures12} from './lectures-1-2.js';
@@ -24,6 +25,11 @@ const foundations={
   'l7-interest-accrual':['l6-accruals','l1-bond-pricing']
 };
 for(const lecture of lectures)for(const node of lecture.nodes){
+  node.questions=homework[node.id].map((q,i)=>({
+    ...q,id:node.id+'-hw1-'+(i+1),answer:q.answer??1,
+    errorType:q.fields?'计算':q.model&&q.model.startsWith('Dr ')?'账户与借贷':'概念混淆'
+  }));
+  node.english.questions=node.questions;
   node.prerequisites=[...new Set([...node.prerequisites,...(foundations[node.id]||[])])];
 }
 const all=lectures.flatMap(l=>l.nodes);

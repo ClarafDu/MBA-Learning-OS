@@ -37,3 +37,17 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);w
 .starter-case h2 {margin:6px 0}
 .lesson-shortcuts {margin:18px 0}
 #catalog {scroll-margin-top:100px}
+
+/* Homework exhibits and answer sheets */
+.hw-meta{color:var(--green);font-size:13px;font-weight:600}
+.hw-exhibit,.hw-model{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+.hw-exhibit{padding:14px 18px;background:var(--bg);border-left:3px solid var(--gold);margin-bottom:16px;font-size:14px}
+.question-card textarea,.hw-field input{box-sizing:border-box;min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:white;font:inherit}
+.hw-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,32%) auto;gap:10px;align-items:center;font-size:14px;overflow-wrap:anywhere}
+.hw-field input{text-align:right;font-variant-numeric:tabular-nums}
+.hw-ok{color:var(--green)}.hw-no{color:var(--red)}
+.question-card .question-actions,.question-card .question-top{flex-wrap:wrap}
+@media(max-width:540px){.hw-field{grid-template-columns:1fr auto}.hw-field span{grid-column:1/-1}.hw-field input,.question-card textarea{font-size:16px}}
+.hw-start{margin:0 0 12px 24px}
+.question-card .feedback,.question-card .question-top>.text-btn{font-size:14px}
+.question-card .question-top>span{font-size:12px;color:#825c28;letter-spacing:.05em}

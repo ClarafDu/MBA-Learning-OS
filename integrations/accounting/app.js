@@ -1,3 +1,5 @@
+import {exhibits} from './content/homework.js';
+import {parseAmount} from './core.js';
 import {glossary,glossaryHTML,matchesTerm} from './content/glossary.js';
 import {STORAGE_KEY,emptyState,validState,mergeStates,esc,uid,statuses,statusOf,nodeScore,addAttempt,reviewItems,markdownNotes} from './core.js';
 import {lectures as rawLectures,nodes as rawNodes,futureTopics as rawFutureTopics,sourcePolicy} from './content/index.js';
@@ -11,7 +13,7 @@ const formatDate=at=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'zh-CN',{month:
 const confirm=message=>window.confirm(tr(message,lang));
 function localizeContent(){
  lectures=rawLectures.map(l=>({...l,title:lang==='en'?l.en:l.title,en:lang==='en'?'':l.en,description:lang==='en'?l.descriptionEn:l.description}));
- nodes=rawNodes.map(n=>{const e=n.english;return {...n,...(lang==='en'?{...e,title:n.en,en:'',questions:n.questions.map(q=>({...q,...e.questions.find(x=>x.id===q.id)}))}:{}),lectureId:n.lectureId,lectureNumber:n.lectureNumber,source:n.source};});
+ nodes=rawNodes.map(n=>{const e=n.english;return {...n,...(lang==='en'?{...e,title:n.en,en:'',questions:n.questions}:{}),lectureId:n.lectureId,lectureNumber:n.lectureNumber,source:n.source};});
  nodeById=new Map(nodes.map(n=>[n.id,n]));questions=nodes.flatMap(n=>n.questions.map(q=>({...q,nodeId:n.id})));questionById=new Map(questions.map(q=>[q.id,q]));
  futureTopics=rawFutureTopics.map(f=>({...f,title:lang==='en'?f.en:f.title,en:lang==='en'?'':f.en}));
 }
@@ -184,7 +186,7 @@ function renderMap(){
     +`<div class="map-tools"><label class="search-field"><span aria-hidden="true">⌕</span><input id="map-search" type="search" placeholder="搜索知识点、英文术语或缩写…" aria-label="搜索知识地图"></label><label class="sr-only" for="map-status">学习状态</label><select id="map-status"><option value="all">全部状态</option><option value="unstarted">未开始</option><option value="learning">学习中</option><option value="question">仍有疑问</option><option value="passed">已通过自测</option></select><button class="text-btn" data-action="expand-all">展开全部</button></div>`
     +`<div id="map-result-count" class="small muted" role="status">${nodes.length} 个知识点 · 每个节点都可打开学习</div><div class="lecture-list">${lectures.map((l,i)=>{
       const group=nodes.filter(n=>n.lectureId===l.id),done=group.filter(n=>statusOf(state,n)==='passed').length;
-      return `<details class="lecture" id="${l.id}" ${i===0?'open':''}><summary><span class="lecture-index">${String(l.number).padStart(2,'0')}</span><div class="lecture-summary"><h2>${esc(l.title)}</h2><span>${esc(l.en)}</span></div><span class="lecture-meta">${group.length} 个知识点 <small>${done} 个通过自测</small></span><span class="chevron" aria-hidden="true">＋</span></summary><p class="lecture-description">${esc(l.description)}</p><div class="node-list">${group.map(n=>`<a class="node-row" href="${linkNode(n.id)}" data-node="${n.id}"><span class="node-dot ${statusOf(state,n)}" aria-hidden="true"></span><div><h3>${esc(n.title)}</h3><span class="node-en">${esc(n.en)}</span><p>${esc(n.summary)}</p></div><div class="node-row-end">${badges(n)}${noteCount(n.id)?`<span class="small muted">${noteCount(n.id)} 条记录</span>`:''}<span aria-hidden="true">↗</span></div></a>`).join('')}</div></details>`;
+      return `<details class="lecture" id="${l.id}" ${i===0?'open':''}><summary><span class="lecture-index">${String(l.number).padStart(2,'0')}</span><div class="lecture-summary"><h2>${esc(l.title)}</h2><span>${esc(l.en)}</span></div><span class="lecture-meta">${group.length} 个知识点 <small>${done} 个通过自测</small></span><span class="chevron" aria-hidden="true">＋</span></summary><p class="lecture-description">${esc(l.description)}</p><button class="text-link hw-start" data-action="lecture-practice" data-id="${l.id}">${say('本讲作业仿练','Lecture practice')} · ${group.length*2} →</button><div class="node-list">${group.map(n=>`<a class="node-row" href="${linkNode(n.id)}" data-node="${n.id}"><span class="node-dot ${statusOf(state,n)}" aria-hidden="true"></span><div><h3>${esc(n.title)}</h3><span class="node-en">${esc(n.en)}</span><p>${esc(n.summary)}</p></div><div class="node-row-end">${badges(n)}${noteCount(n.id)?`<span class="small muted">${noteCount(n.id)} 条记录</span>`:''}<span aria-hidden="true">↗</span></div></a>`).join('')}</div></details>`;
     }).join('')}</div><p id="map-empty" class="empty hidden">没有找到匹配的知识点。试试英文全称、缩写或更短的关键词。</p>`
     +`<section class="future"><div class="eyebrow">ROOM TO GROW</div><h2>课程继续，地图也会生长。</h2><p>以下方向来自第1讲课程安排，等待后续课件后继续整理。</p><div>${futureTopics.map(f=>`<span><b>${esc(f.title)}</b><small>${esc(f.en)}</small><em>待补课件</em></span>`).join('')}</div></section><p class="source-policy">${esc(tr(sourcePolicy,lang))}</p>`;
   $('.framework-path').addEventListener('click', event => {
@@ -227,18 +229,54 @@ function renderLesson(id){
     +`<section id="example"><div class="section-kicker">02 · WORK IT THROUGH</div><h2>一起走通一个例子</h2><div class="example"><p class="scenario">${esc(n.example.scenario)}</p><ol>${n.example.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="conclusion">${esc(n.example.conclusion)}</p></div></section>`
     +labHTML(n.lab,lang)
     +`<section id="pitfalls"><div class="section-kicker">03 · NOTICE THE DIFFERENCE</div><h2>这些地方容易混淆</h2><ul class="pitfalls">${n.pitfalls.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`
-    +`<section id="check"><div class="section-kicker">04 · CHECK YOUR UNDERSTANDING</div><h2>用英文，独立试一试</h2><p class="muted">自编练习 · ${n.questions.length} 题。先判断，再看解释；使用提示会单独记录。</p><div id="lesson-questions">${n.questions.map((q,j)=>questionHTML({...q,nodeId:id},j+1)).join('')}</div></section>`
+    +`<section id="check"><div class="section-kicker">04 · HOMEWORK PRACTICE</div><h2>${say("作业题型练习","Homework practice")}</h2><p class="muted">${say('参照作业改编，非老师原题。提交后查看考点和解法。书面题按参考要点自评。','Original variants based on homework. Check the reasoning after you answer. Grade written work against the model.')}</p><div id="lesson-questions">${n.questions.map((q,j)=>questionHTML({...q,nodeId:id},j+1)).join('')}</div></section>`
     +`<div class="lesson-finish"><p>看过讲解，也可以保留疑问。</p><button class="secondary" data-action="mark-question" data-id="${id}">这里我还有疑问</button><button class="text-btn" data-action="mark-learning" data-id="${id}">标为学习中</button><span class="small muted" id="lesson-score">最近一次无提示答对 ${score.independent}/${score.total}</span></div>`
     +starterNext(id)
     +`<div class="lesson-pager">${i>0?`<a href="${linkNode(nodes[i-1].id)}"><small>← 上一个知识点</small>${esc(nodes[i-1].title)}</a>`:'<span></span>'}${i<nodes.length-1?`<a href="${linkNode(nodes[i+1].id)}"><small>下一个知识点 →</small>${esc(nodes[i+1].title)}</a>`:'<a href="#map">返回知识地图 →</a>'}</div><p class="source-policy">教学依据：${esc(n.source)} · PDF 第 ${n.pages.join('、')} 页。讲解与题目为学习辅助整理；如与老师最新说明不同，以最新课件和说明为准。</p></article>`
     +`<aside class="lesson-aside"><div class="aside-card"><h3>这一节</h3><a href="#understand" data-anchor="understand">概念与逻辑</a><a href="#example" data-anchor="example">分步例子</a><a href="#pitfalls" data-anchor="pitfalls">易混淆点</a><a href="#check" data-anchor="check">英文自测</a></div>${n.prerequisites.length?`<div class="aside-card"><h3>先补这些基础</h3>${relationLinks(n.prerequisites)}</div>`:''}${n.related.length?`<div class="aside-card"><h3>把知识连起来</h3>${relationLinks(n.related)}</div>`:''}<div class="aside-card note-aside"><h3>我的记录 <span id="lesson-note-count">${noteCount(id)}</span></h3><button class="text-btn" data-action="node-note" data-id="${id}">＋ 写下理解或疑问</button><div id="lesson-notes">${lessonNotes(id)}</div></div></aside></div>`;
 }
 function lessonNotes(id){const list=state.notes.filter(n=>!n.deleted&&n.nodeId===id).sort((a,b)=>b.updatedAt-a.updatedAt);return list.length?list.map(n=>`<button class="note-preview" data-action="edit-note" data-id="${n.id}"><span>${esc(n.kind)} · ${formatDate(n.updatedAt)}</span><p data-user-text>${esc(n.body.slice(0,180))}${n.body.length>180?'…':''}</p></button>`).join(''):'<p class="small muted">理解、问题、老师的补充，都可以留在这里。</p>';}
+const say=beginnerText;
 function questionHTML(q,number){
-  const d=drafts.get(q.id),submitted=d?.submitted;
-  return `<form class="question-card" data-question="${q.id}"><div class="question-top"><span>QUESTION ${String(number).padStart(2,'0')}</span><button type="button" class="text-btn" data-action="question-note" data-id="${q.id}">记疑问 ↗</button></div><h3 lang="en">${esc(q.prompt)}</h3><details class="translation"><summary>查看中文题意</summary><p>${esc(q.zh)}</p></details><fieldset ${submitted?'disabled':''}><legend class="sr-only">选择一个答案</legend>${q.options.map((o,i)=>`<label class="choice ${submitted?(i===q.answer?'correct':i===d.selected?'incorrect':''):''}"><input type="radio" name="answer" value="${i}" ${d?.selected===i?'checked':''}><span class="option-letter">${String.fromCharCode(65+i)}</span><span lang="en">${esc(o)}</span></label>`).join('')}</fieldset><div class="question-actions">${submitted?`<button type="button" class="secondary" data-action="retry-question" data-id="${q.id}">重新独立作答</button>`:`<button type="submit" class="primary">确认答案</button><button type="button" class="text-btn" data-action="hint" data-id="${q.id}">给我一点提示</button>`}</div>${d?.hinted?`<p class="hint">提示：${esc(q.hint)}</p>`:''}${submitted?`<div class="feedback ${d.selected===q.answer?'right':'wrong'}" role="status"><strong>${d.selected===q.answer?(d.hinted?'答对了 · 本次使用过提示':'答对了 · 无提示完成'):`这次选了 ${String.fromCharCode(65+d.selected)}，正确答案是 ${String.fromCharCode(65+q.answer)}`}</strong><ul>${q.explanations.map((e,i)=>`<li><b>${String.fromCharCode(65+i)}${i===q.answer?' ✓':''}</b> ${esc(e)}</li>`).join('')}</ul>${d.selected!==q.answer?`<label>这次主要卡在哪里？<select data-error-type="${d.attemptId}">${['概念混淆','英文理解','账户与借贷','确认时点','计算'].map(e=>`<option ${e===(state.attempts.find(a=>a.id===d.attemptId)?.errorType||q.errorType)?'selected':''}>${e}</option>`).join('')}</select></label>`:''}<p class="small">${d.selected!==q.answer||d.hinted?'已进入错题复习，可随时重做。':'已保存这次答题。原题答对不等同于陌生情境迁移。'}</p></div>`:''}</form>`;
+  const d=drafts.get(q.id)||{},done=d.submitted,right=d.selected===q.answer;
+  const [hw,part]=q.ref.replace('+','').split('.');
+  const ref=hw==='G'?'Group case · Exhibit '+part:hw==='1'?'HW 1 · Exhibit '+part:hw==='2'?'HW 2 · Day '+part:hw==='3'?'HW 3 · Step '+part:hw==='4'&&['A','B'].includes(part)?'HW 4 · Scenario '+part:'HW '+hw+' · '+part;
+  const concept=nodeById.get(q.nodeId);
+  const focus=say(q.focus,concept.title);
+  let inputs;
+  if(q.fields){
+    inputs=Object.entries(q.fields).map(([label,key],i)=>{
+      const value=d.values?.[i]??'';
+      const match=done&&parseAmount(value)===key;
+      return `<label class="hw-field"><span>${esc(label)}</span><input name="amount" required autocomplete="off" inputmode="text" value="${esc(value)}">${done?`<b class="${match?'hw-ok':'hw-no'}">${match?'✓':'✗'} ${key}</b>`:''}</label>`;
+    }).join('');
+  }else if(q.model){
+    inputs=`<textarea aria-label="Your answer" name="written" required rows="${q.caseId==='matching'?8:3}" maxlength="3000" placeholder="${say('先独立写下分录或理由，再对照参考答案自评','Write your entry or reasoning before checking the model answer')}">${esc(d.written)}</textarea>`;
+  }else{
+    inputs=q.options.map((o,i)=>`<label class="choice ${done?(i===q.answer?'correct':i===d.selected?'incorrect':''):''}"><input type="radio" name="answer" value="${i}" ${d.selected===i?'checked':''} required><span class="option-letter">${String.fromCharCode(65+i)}</span><span lang="en">${esc(o)}</span></label>`).join('');
+  }
+  const solution=done||d.revealed;
+  const type=q.fields?say('计算填空','Calculation'):q.model?say('书面作答 · 自评','Written · self-check'):q.options.length===2?say('判断','True / False'):say('单选','Best answer');
+  return `<form class="question-card" data-question="${q.id}">
+    <div class="question-top"><span>Q${number} · ${ref}</span><button type="button" class="text-btn" data-action="question-note" data-id="${q.id}">记疑问 ↗</button></div>
+    <p class="hw-meta">${type} · ${q.ref.endsWith('+')?say('题型迁移','Extension'):say('仿题','Practice variant')}</p>
+    ${q.caseId?`<div class="hw-exhibit" lang="en">${esc(exhibits[q.caseId])}</div>`:''}
+    <h3 lang="en">${esc(q.prompt)}</h3>
+    ${q.fields&&!done?`<p class="small muted">${say('填写数字，百分比填百分数（如 12.5），流出或减少用负号，除非题目要求正数。','Use numbers only. Enter 12.5 for 12.5%. Use a minus sign for signed outflows.')}</p>`:''}
+    <fieldset ${solution?'disabled':''}><legend class="sr-only">${type}</legend>${inputs}</fieldset>
+    ${d.hinted&&!solution?`<p class="hint">${esc(focus)} · ${esc(say(concept.en,concept.summary))}</p>`:''}
+    ${solution?`<div class="feedback ${done?(right?'right':'wrong'):''}" role="status">
+      ${done?`<strong>${right?(d.hinted?'答对了 · 本次使用过提示':'答对了 · 无提示完成'):say('再练一次 · 已加入错题复习','Try again · Added to review')}${q.options?' · '+String.fromCharCode(65+q.answer):''}</strong>`:''}
+      ${q.model?`<p class="hw-model" lang="en">${esc(q.model)}</p>`:''}
+      <p><b>${say('考点拆解','Skill tested')} · ${esc(focus)}</b></p><p>${esc(lang==='en'?q.en:q.zh)}</p>
+      ${done&&!right?`<label>这次主要卡在哪里？<select data-error-type="${d.attemptId}">${['概念混淆','英文理解','账户与借贷','确认时点','计算'].map(e=>`<option ${e===(state.attempts.find(a=>a.id===d.attemptId)?.errorType||q.errorType)?'selected':''}>${e}</option>`).join('')}</select></label>`:''}
+    </div>`:''}
+    <div class="question-actions">${done?`<button type="button" class="secondary" data-action="retry-question" data-id="${q.id}">重新独立作答</button>`:d.revealed?
+      `<button class="primary" name="grade" value="1">${say('要点全部符合','All points match')}</button><button class="secondary" name="grade" value="0">${say('有遗漏，加入错题','Missed a point · Review')}</button>`:
+      `<button class="primary" type="submit">${q.model?say('查看参考答案并自评','Compare and self-check'):'确认答案'}</button><button type="button" class="text-btn" data-action="hint" data-id="${q.id}">${say('提示考点','Show focus')}</button>`}</div>
+  </form>`;
 }
-function refreshQuestion(id){const el=document.querySelector(`[data-question="${id}"]`);if(!el)return;const number=[...document.querySelectorAll('[data-question]')].indexOf(el)+1;el.outerHTML=questionHTML(questionById.get(id),number);updateCounts();localizeUI();}
+function refreshQuestion(id){const el=document.querySelector(`[data-question="${id}"]`);if(!el)return;const number=practice?practice.index+1:[...document.querySelectorAll('[data-question]')].indexOf(el)+1;el.outerHTML=questionHTML(questionById.get(id),number);updateCounts();localizeUI();}
 function renderContinue(){
   const n=nodeById.get(state.lastNode)||nodes[0],reviews=reviewItems(state,questions),due=reviews.filter(r=>r.due),doubts=nodes.filter(n=>statusOf(state,n)==='question');
   main.innerHTML=header('PICK UP WHERE YOU LEFT OFF','随时回来，接着理解。','不需要每天打卡。查一个概念、学完一节，或先记下一个问题。')
@@ -250,7 +288,7 @@ function renderReview(){
   const items=reviewItems(state,questions),due=items.filter(r=>r.due),weak=items.filter(r=>r.needsWork);
   main.innerHTML=header('RECALL, REASON, RECONNECT','把错题，变成理解。','先独立重做，再回到概念。复习安排只是建议，随时可以开始。',`<button class="secondary" data-action="practice-setup">综合练习 ↗</button>`)
     +`<div class="review-summary"><span><b>${weak.length}</b> 道需要巩固</span><span><b>${due.length}</b> 道到期复测</span><span><b>${items.length-weak.length}</b> 道最近独立答对</span></div>`
-    +(items.length?`<div class="review-filters"><button class="chip active" data-action="filter-review" data-filter="all">全部</button><button class="chip" data-action="filter-review" data-filter="weak">待巩固</button><button class="chip" data-action="filter-review" data-filter="due">到期复测</button></div><div class="review-list">${items.map((r,i)=>`<article class="review-card" data-weak="${r.needsWork}" data-due="${r.due}"><div><span class="eyebrow">LECTURE ${nodeById.get(r.q.nodeId).lectureNumber} · ${esc(r.attempt.errorType)}</span><span class="status ${r.needsWork?'question':'passed'}">${r.needsWork?(r.attempt.correct?'提示后答对':'待巩固'):'最近独立答对'}</span></div><h3 lang="en">${esc(r.q.prompt)}</h3><p class="small muted">${r.due?'已到建议复测时间':`建议复测：${formatDate(r.dueAt)}`} · 上次 ${formatDate(r.attempt.at)}</p><div class="review-card-actions"><button class="secondary" data-action="review-question" data-id="${r.q.id}">独立重做</button><a class="text-link" href="${linkNode(r.q.nodeId)}">补概念：${esc(nodeById.get(r.q.nodeId).title)} →</a><button class="text-btn" data-action="review-variant" data-id="${r.q.id}">试一道同概念题</button></div></article>`).join('')}</div><p class="small muted">最近一次独立答对仍保留在复测清单。两道同概念题用于检查不同判断，不承诺都是严格等价的变式。</p>`:`<div class="empty-illustration" aria-hidden="true">↻</div><div class="empty"><h2>还没有需要复习的题。</h2><p>学习页中的错题和提示后答对的题，会自动进入这里。</p><a class="primary" href="#map">去知识地图</a></div>`);
+    +(items.length?`<div class="review-filters"><button class="chip active" data-action="filter-review" data-filter="all">全部</button><button class="chip" data-action="filter-review" data-filter="weak">待巩固</button><button class="chip" data-action="filter-review" data-filter="due">到期复测</button></div><div class="review-list">${items.map(r=>`<article class="review-card" data-weak="${r.needsWork}" data-due="${r.due}"><div><span class="eyebrow">LECTURE ${nodeById.get(r.q.nodeId).lectureNumber} · ${esc(r.attempt.errorType)}</span><span class="status ${r.needsWork?'question':'passed'}">${r.needsWork?(r.attempt.correct?'提示后答对':'待巩固'):'最近独立答对'}</span></div><h3 lang="en">${esc(r.q.prompt)}</h3><p class="small muted">${esc(say(r.q.focus,nodeById.get(r.q.nodeId).title))}</p><p class="small muted">${r.due?'已到建议复测时间':`建议复测：${formatDate(r.dueAt)}`} · 上次 ${formatDate(r.attempt.at)}</p><div class="review-card-actions"><button class="secondary" data-action="review-question" data-id="${r.q.id}">独立重做</button><a class="text-link" href="${linkNode(r.q.nodeId)}">补概念：${esc(nodeById.get(r.q.nodeId).title)} →</a><button class="text-btn" data-action="review-variant" data-id="${r.q.id}">试一道同概念题</button></div></article>`).join('')}</div><p class="small muted">最近一次独立答对仍保留在复测清单。两道同概念题用于检查不同判断，不承诺都是严格等价的变式。</p>`:`<div class="empty-illustration" aria-hidden="true">↻</div><div class="empty"><h2>还没有需要复习的题。</h2><p>学习页中的错题和提示后答对的题，会自动进入这里。</p><a class="primary" href="#map">去知识地图</a></div>`);
 }
 function renderNotes(){
   const list=state.notes.filter(n=>!n.deleted).sort((a,b)=>b.updatedAt-a.updatedAt);
@@ -265,9 +303,15 @@ function renderConnections(){
   main.innerHTML=header('CONNECT THE DOTS','一笔业务，多张报表。','从商业活动到报表判断，概念之间有一条连续的线。')+`<div class="connection-banner"><span>商业活动</span><b>→</b><span>确认与计量</span><b>→</b><span>账户与分录</span><b>→</b><span>财务报表</span><b>→</b><span>分析与决策</span></div><p class="muted">下面按课程顺序展示知识链。进入任一节点，右侧可继续查看先修与关联概念。</p><div class="connection-chains">${chains.map(c=>`<section class="panel"><div class="eyebrow">LECTURE 0${c.lecture.number}</div><h2>${esc(c.lecture.title)}</h2><div class="relation-list">${relationLinks(c.items.map(n=>n.id))}</div></section>`).join('')}</div><a class="text-link" href="#map">← 回到完整知识地图</a>`;
 }
 function renderPracticeSetup(){
-  main.innerHTML=header('CHOOSE YOUR SCOPE','用一组题，把知识连起来。','仅含本站自编题，依据现有课件整理。考试范围还会随老师进度增加。')+`<form id="practice-setup" class="panel setup-panel"><h2>选择练习范围</h2><div class="lecture-checkboxes">${lectures.map(l=>`<label><input type="checkbox" name="lecture" value="${l.id}" checked><span>Lecture ${l.number} · ${esc(l.title)}</span></label>`).join('')}</div><div class="two-fields"><label>题数<select name="count"><option value="10">10题</option><option value="20">20题</option><option value="30">30题</option></select></label><label>作答方式<select name="mode"><option value="learn">逐题反馈</option><option value="exam">全英文测验，交卷后解析</option></select></label></div><button type="submit" class="primary">开始这一组 →</button><p class="small muted">测验记录作答用时，不设置强制倒计时。中途离开会结束本组；已提交的单题记录仍保留。</p></form>`;
+  main.innerHTML=header('CHOOSE YOUR SCOPE','用一组题，把知识连起来。',say('按 Homework 1–5 和小组案例的题型改编。题号标明参考位置，题型迁移表示该考点未在对应题中直接出现。','Original variants based on Homework 1–5 and the group case. Extensions apply a format to a different concept.'))+`<form id="practice-setup" class="panel setup-panel"><h2>选择练习范围</h2><div class="lecture-checkboxes">${lectures.map(l=>`<label><input type="checkbox" name="lecture" value="${l.id}" checked><span>Lecture ${l.number} · ${esc(l.title)}</span></label>`).join('')}</div><div class="two-fields"><label>题数<select name="count"><option value="10">10题</option><option value="20">20题</option><option value="30">30题</option></select></label><label>作答方式<select name="mode"><option value="learn">逐题反馈</option><option value="exam">全英文测验，交卷后解析</option></select></label></div><button type="submit" class="primary">开始这一组 →</button><p class="small muted">${say('逐题反馈包含计算与书面题。全英文测验只抽单选和判断，题数以所选范围内的可用题为限。','Practice includes calculations and written responses. Exam mode draws available multiple-choice and true/false items only.')}</p></form>`;
 }
 function shuffled(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startPractice(qs,mode='learn'){
+  qs.forEach(q=>drafts.delete(q.id));
+  practice={qs,index:0,answers:[],mode,started:Date.now()};
+  if(location.hash==='#practice'){renderPracticeQuestion();window.scrollTo(0,0);localizeUI();}
+  else location.hash='practice';
+}
 function renderPracticeQuestion(){
   const p=practice,q=p.qs[p.index];
   if(p.mode==='learn'){
@@ -354,10 +398,13 @@ document.addEventListener('click',event=>{
   else if(action==='export-md')download('会计-我的笔记.md',markdownNotes(state,nodes,lang),'text/markdown;charset=utf-8');
   else if(action==='export-recovery')download('会计-原始恢复副本.txt',invalidOriginal||'','text/plain');
   else if(action==='filter-review'){document.querySelectorAll('[data-filter]').forEach(e=>e.classList.toggle('active',e===b));for(const card of document.querySelectorAll('.review-card'))card.hidden=b.dataset.filter==='weak'?card.dataset.weak!=='true':b.dataset.filter==='due'?card.dataset.due!=='true':false;}
+  else if(action==='lecture-practice'){
+    startPractice(questions.filter(q=>nodeById.get(q.nodeId).lectureId===id));
+  }
   else if(action==='review-question'||action==='review-variant'){
     const q=questionById.get(id),target=action==='review-question'?q:shuffled(questions.filter(x=>x.nodeId===q.nodeId&&x.id!==id))[0];
     if(!target){notify('这个概念暂时没有另一道题，请回到讲解换个角度检查。');return;}
-    drafts.delete(target.id);practice={qs:[target],index:0,mode:'learn',answers:[],started:Date.now()};if(location.hash==='#practice')renderPracticeQuestion();else location.hash='practice';
+    startPractice([target]);
   }
   else if(action==='practice-setup'){practice=null;location.hash='practice';if(location.hash==='#practice')renderPracticeSetup();}
   else if(action==='practice-next'){
@@ -374,12 +421,34 @@ document.addEventListener('change',event=>{
   if(el.dataset.errorType){state.attempts=state.attempts.map(a=>a.id===el.dataset.errorType?{...a,errorType:el.value}:a);persist();}
   if(el.closest('[data-lab]')&&el.matches('[data-lab-param]'))updateLab(el.closest('[data-lab]'));
 });
+document.addEventListener('input',event=>{
+  const form=event.target.closest('[data-question]');
+  if(!form)return;
+  const id=form.dataset.question,data=new FormData(form);
+  drafts.set(id,{...drafts.get(id),written:data.get('written'),values:data.getAll('amount')});
+});
 document.addEventListener('input',event=>{if(event.target.closest('[data-lab]')&&event.target.matches('[data-lab-param]'))updateLab(event.target.closest('[data-lab]'));});
 document.addEventListener('submit',event=>{
   const form=event.target;
-  if(form.matches('[data-question]')){event.preventDefault();const q=questionById.get(form.dataset.question),d=drafts.get(q.id)||{};if(d.submitted)return;if(d.selected===undefined){notify('请先选择一个答案。');return;}state=addAttempt(state,q,q.nodeId,d.selected,d.hinted);const attemptId=state.attempts.at(-1).id;drafts.set(q.id,{...d,submitted:true,attemptId});persist();refreshQuestion(q.id);const n=currentNode();if(n&&$('#lesson-score')){const s=nodeScore(state,n);$('#lesson-score').textContent=`最近一次无提示答对 ${s.independent}/${s.total}`;$('.lesson-lead .status').outerHTML=badges(n);localizeUI();}return;}
+  if(form.matches('[data-question]')){event.preventDefault();const q=questionById.get(form.dataset.question),d=drafts.get(q.id)||{};if(d.submitted)return;
+    if(q.fields){
+      d.values=new FormData(form).getAll('amount');
+      const values=d.values.map(parseAmount);
+      if(!values.every(Number.isFinite)){notify(say('请逐空填写有效数字','Enter a valid number in each field'));return;}
+      d.selected=Number(Object.values(q.fields).every((v,i)=>v===values[i]));
+    }
+    if(q.model){
+      if(!d.revealed){
+        const written=form.elements.written.value.trim();
+        if(!written){notify(say('先写下你的答案','Write an answer first'));return;}
+        drafts.set(q.id,{...d,written,revealed:true});refreshQuestion(q.id);return;
+      }
+      if(!event.submitter?.name)return;
+      d.selected=Number(event.submitter.value);
+    }
+    if(d.selected===undefined){notify('请先选择一个答案。');return;}state=addAttempt(state,q,q.nodeId,d.selected,d.hinted);const attemptId=state.attempts.at(-1).id;drafts.set(q.id,{...d,submitted:true,attemptId});persist();refreshQuestion(q.id);const n=currentNode();if(n&&$('#lesson-score')){const s=nodeScore(state,n);$('#lesson-score').textContent=`最近一次无提示答对 ${s.independent}/${s.total}`;$('.lesson-lead .status').outerHTML=badges(n);localizeUI();}return;}
   if(form.getAttribute('id')==='note-form'){event.preventDefault();if(saveNote())closeNote();return;}
-  if(form.getAttribute('id')==='practice-setup'){event.preventDefault();const data=new FormData(form),selected=data.getAll('lecture'),pool=questions.filter(q=>selected.includes(nodeById.get(q.nodeId).lectureId));if(!pool.length){notify('至少选择一讲。');return;}const qs=shuffled(pool).slice(0,Number(data.get('count')));qs.forEach(q=>drafts.delete(q.id));practice={qs,index:0,answers:[],mode:data.get('mode'),started:Date.now()};renderPracticeQuestion();window.scrollTo(0,0);localizeUI();return;}
+  if(form.getAttribute('id')==='practice-setup'){event.preventDefault();const data=new FormData(form),selected=data.getAll('lecture'),pool=questions.filter(q=>(data.get('mode')!=='exam'||q.options)&&selected.includes(nodeById.get(q.nodeId).lectureId));if(!pool.length){notify('至少选择一讲。');return;}const qs=shuffled(pool).slice(0,Number(data.get('count')));startPractice(qs,data.get('mode'));return;}
   if(form.getAttribute('id')==='exam-answer'){event.preventDefault();practice.answers[practice.index]=Number(new FormData(form).get('answer'));if(practice.index===practice.qs.length-1)finishPractice();else{practice.index++;renderPracticeQuestion();window.scrollTo(0,0);}localizeUI();}
 });
 $('#note-form').addEventListener('input',()=>{clearTimeout(noteTimer);noteTimer=setTimeout(saveNote,400);$('#note-autosave').textContent='正在保存…';});
