@@ -8,7 +8,7 @@ export async function buildDmd({outputDir,basePath='',siteOrigin='https://claraf
  const data=JSON.parse(await readFile(join(from,'content.json'),'utf8')),media=JSON.parse(await readFile(join(from,'media.json'),'utf8'));
  const derivations=JSON.parse(await readFile(join(from,'derivations.json'),'utf8'));
  await mkdir(to,{recursive:true});
- for(const name of ['app.js','lesson.js','math.js','state.js','labs.js','styles.css','content.json','media.json','glossary.json','derivations.json','derivations.js','icon.svg'])await copyFile(join(from,name),join(to,name));
+ for(const name of ['app.js','lesson.js','math.js','state.js','labs.js','styles.css','content.json','homework.json','media.json','glossary.json','derivations.json','derivations.js','icon.svg'])await copyFile(join(from,name),join(to,name));
  const raw=(await readFile(join(from,'index.html'),'utf8')).replace(/((?:href|src)=")\.\//g,(_,prefix)=>prefix+root).replace('data-route="" href="'+root+'"','data-route="" href="'+root+'"');
  const nodeUrl=id=>root+'learn/'+id+'/';
  const map=`<header><h1>DMD · 数 / Math</h1><p>零基础中英双语学习室 / A bilingual learning studio from the foundations.</p><p>Enable JavaScript for experiments, practice, language switching and private local notes.</p></header>${data.groups.map(g=>`<section><h2>${esc(g.title.zh)} · ${esc(g.title.en)}</h2><ul>${data.nodes.filter(n=>n.group===g.id).map(n=>`<li><a href="${nodeUrl(n.id)}">${esc(n.title.zh)} · ${esc(n.title.en)}</a></li>`).join('')}</ul></section>`).join('')}`;
