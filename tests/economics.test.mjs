@@ -61,3 +61,19 @@ test('export provides reloadable bilingual concept and case URLs with canonical 
  const page=await readFile(join(out,'economics/cases/cafe-demand/index.html'),'utf8');assert.ok(page.includes('Corner café'));assert.ok(page.includes('750'));const notes=await readFile(join(out,'economics/notes/index.html'),'utf8');assert.ok(notes.includes('noindex,follow'));
  }finally{await rm(out,{recursive:true,force:true});}
 });
+
+test('class notes follow the eleven recordings with four bilingual checkpoints each',async()=>{
+ const classes=JSON.parse(await readFile(new URL('../integrations/economics/classes.json',import.meta.url)));
+ assert.deepEqual(classes.map(c=>c.date),'09-08 09-15 09-22 10-13 10-20 10-27 11-03 11-24 12-01 12-08 12-15'.split(' ').map(d=>'2026-'+d));
+ bilingual(classes);
+ for(const c of classes){
+  assert.equal(c.sections.length,4);
+  let last=-1;
+  for(const s of c.sections){
+   assert.ok(data.nodes.some(n=>n.id===s.node));
+   const seconds=s.time.split(':').reduce((sum,n)=>60*sum+Number(n),0);
+   assert.ok(seconds>last);
+   last=seconds;
+  }
+ }
+});

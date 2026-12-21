@@ -21,3 +21,31 @@
 
 /* Soft blue reading surfaces with a gold currency mark and restrained amber accents. */
 .primary,.button{background:#edc387;border-color:#d6ae72;color:#364658}.button.secondary{background:transparent;border-color:#d3ae78;color:#805225}.sidebar nav a[aria-current=page]{background:#f7e5c9;color:#69461f}.sidebar nav a:hover:not([aria-current=page]){background:#dce8f3}.logo,.topbar .mobile-brand .logo{background:#f6faff;color:#b18a32;border:1px solid #d1dfeb;font-family:Georgia,serif;font-size:37px;font-weight:600}.currency-mark{color:#ad842c;font-family:Georgia,serif;font-weight:600}.tree-root>.currency-mark{background:#e1ecf6;border:1px solid #d1dfeb}.brand{color:var(--ink)}.hero-art{box-shadow:0 14px 30px #4060800c;border:1px solid #d1e0ed}.art-caption{border-color:#b8cdde;color:#405d76}.lab-result{background:#dbe9f5;color:#2e4860;border:1px solid #bdd2e4}.formula{background:#edf4fa}.lab-note{color:#536b7e}.tree-branches{border-left-color:#c3d5e6}.tree-leaf::before{border-top-color:#c3d5e6}.journey-steps>a{background:#f4f8fc;border-top-color:#c5d8e9}.pitfall{background:#fcf3e3}.badge{color:#694c27}.hint{background:#fbf0dc}.nash{background:#f6e6ca}
+
+/* Dated class notes */
+.class-strip{margin-bottom:32px;min-width:0}
+.class-heading,.class-tools,.class-card span,.class-tools label{display:flex;align-items:center;gap:8px}
+.class-heading{margin-bottom:14px}
+.class-heading h2{margin:0 auto 0 0;font-size:23px}
+.class-heading a,.class-card{color:var(--ink);text-decoration:none}
+.class-heading small,.class-card small{font:500 12px var(--sans);color:var(--muted)}
+.class-heading button{padding:0;width:38px;height:38px;border-radius:50%;font-size:18px}
+.class-heading button:disabled{opacity:.4;cursor:default}
+.class-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c1d4e5 transparent;padding:2px 0 9px;overscroll-behavior-x:contain}
+.class-card{flex:0 0 calc((100% - 60px)/5.5);min-width:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:15px;background:var(--white);display:flex;flex-direction:column;padding:16px 13px;gap:7px}
+.class-card:hover,.class-card:focus-visible{border-color:#719ab8;outline-offset:-3px}
+.class-card[aria-current]{background:#fff7e9;border-color:#d6ad64}
+.class-card time{font:500 25px var(--serif);color:var(--teal)}
+.class-card b{font:600 14px/1.45 var(--sans);overflow-wrap:anywhere;margin-bottom:auto}
+.class-card span{padding-top:9px;font:500 12px var(--sans);color:#446883}
+.class-card progress{accent-color:#557f9e;min-width:0;flex:1;height:7px;border:none;border-radius:9px;overflow:hidden;background:#dee9f3}
+.class-card progress::-webkit-progress-bar{background:#dee9f3}
+.class-card progress::-webkit-progress-value{background:#557f9e}
+.class-body{max-width:860px;margin:auto}
+.class-tools{justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.class-tools label{cursor:pointer;padding:10px 0}
+.class-tools input{width:18px;height:18px;accent-color:#476984}
+@media(max-width:999px){.class-card{flex-basis:calc((100% - 36px)/3.5)}}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){.sidebar nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:610px){.class-card{flex-basis:calc((100% - 24px)/2.5);padding:13px 10px}}
+@media(max-width:365px){.class-card{flex-basis:calc((100% - 12px)/1.5)}.sidebar nav{gap:0}.sidebar nav a{font-size:9px}}

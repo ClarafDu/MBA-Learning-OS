@@ -1,0 +1,673 @@
+[
+  {
+    "date": "2026-09-08",
+    "title": {
+      "zh": "管理者的选择",
+      "en": "Managerial choices"
+    },
+    "question": {
+      "zh": "读 MBA 值不值得，账上要算进哪些东西？",
+      "en": "What belongs in the cost of an MBA?"
+    },
+    "sections": [
+      {
+        "time": "39:48",
+        "node": "economic-system",
+        "title": {
+          "zh": "先把目标写清楚",
+          "en": "Specify the objective"
+        },
+        "body": {
+          "zh": "同样一笔预算，追求销量和追求利润可能选出不同方案。先写下谁在决策、能改变什么，再列出资金、时间和信息约束。讨论环境变化时，明确是哪条约束松动了。",
+          "en": "A sales target and a profit target can yield different choices on the same budget. Identify the decision maker, available actions and constraints. Which limit on money, time or information has changed?"
+        }
+      },
+      {
+        "time": "01:18:00",
+        "node": "opportunity-sunk",
+        "title": {
+          "zh": "给时间标价",
+          "en": "Put a value on time"
+        },
+        "body": {
+          "zh": "读书要付学费，还占用了原本可以工作或经营项目的时间。列出可行的替代方案，取其中净收益最高的一项。工作和创业若不能同时进行，就不能把两份收入都算成损失。",
+          "en": "Tuition is explicit. Study time also displaces paid work or a venture. Count the best feasible alternative net of its costs. Adding two mutually exclusive incomes overstates the sacrifice."
+        }
+      },
+      {
+        "time": "01:24:52",
+        "node": "signaling-reputation",
+        "title": {
+          "zh": "学历传递了什么？",
+          "en": "What does a degree signal?"
+        },
+        "body": {
+          "zh": "招聘方很难事先看出能力。学历既可能提升技能，也可能让已有的能力更容易被看见。检验信号是否可信，要问不同类型的人取得它是否同样容易。",
+          "en": "A degree can build skills and reveal existing ability to employers. To judge its credibility, ask whether people of different abilities find it equally easy to earn."
+        }
+      },
+      {
+        "time": "01:45:34",
+        "node": "incentive-contracts",
+        "title": {
+          "zh": "把激励接回市场",
+          "en": "Connect incentives to markets"
+        },
+        "body": {
+          "zh": "绩效指标会改变员工的行为。若只按成交量奖励，销售员就有动力降价。把视角拉到市场，买方愿买的数量和卖方愿卖的数量相等才是均衡，一家公司的销量目标无法单独决定成交价。",
+          "en": "Volume bonuses can encourage discounting. At market level, equilibrium requires quantities demanded and supplied to match. One firm’s sales target alone cannot set the clearing price."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-09-15",
+    "title": {
+      "zh": "需求与弹性",
+      "en": "Demand and elasticity"
+    },
+    "question": {
+      "zh": "降价后多卖的部分，能补回原来每件少收的钱吗？",
+      "en": "Will extra sales cover the discount on existing sales?"
+    },
+    "sections": [
+      {
+        "time": "20:23",
+        "node": "demand",
+        "title": {
+          "zh": "沿供应链倒推",
+          "en": "Trace derived demand"
+        },
+        "body": {
+          "zh": "从最终消费者往上游看，零售商进货取决于预期销量，批发商又根据零售订单备货。估计终端市场规模时，把各层订单相加会重复计算同一件商品。",
+          "en": "Retail orders depend on expected consumer purchases. Wholesalers respond to those orders. Adding both stages to final sales counts the same item more than once."
+        }
+      },
+      {
+        "time": "46:24",
+        "node": "related-demand",
+        "title": {
+          "zh": "上海住房需求怎么画？",
+          "en": "Plot housing demand in Shanghai"
+        },
+        "body": {
+          "zh": "固定收入、人口和其他城市的房价，改变本地房价，得到同一条曲线上的不同点。若就业机会吸引更多人口迁入，原价下愿买的数量也变了，需要重画曲线。",
+          "en": "Hold income, population and prices elsewhere fixed as the local price varies. That traces one curve. Inward migration can change purchases at every given price, shifting the curve."
+        }
+      },
+      {
+        "time": "01:31:51",
+        "node": "elasticity",
+        "title": {
+          "zh": "用百分比比较反应",
+          "en": "Compare percentage changes"
+        },
+        "body": {
+          "zh": "需求价格弹性等于需求量变化率除以自身价格变化率。小幅降价时，若弹性绝对值大于 1，数量的百分比增幅更大，总收入随之增加。线性需求斜率固定，弹性仍随位置变化。",
+          "en": "Own-price elasticity divides the percentage quantity change by the percentage price change. For a small price cut, magnitude above one raises revenue. Elasticity varies even on a straight demand curve."
+        }
+      },
+      {
+        "time": "02:06:54",
+        "node": "elasticity-pricing",
+        "title": {
+          "zh": "收入最高时还要降价吗？",
+          "en": "Where does revenue peak?"
+        },
+        "body": {
+          "zh": "把价格乘以需求量得到总收入。沿光滑需求曲线，内部收入峰值处边际收入为零。若每多卖一件还需付成本，继续追求销量可能挤压利润。换成其他商品的价格做分母，就在研究交叉弹性。",
+          "en": "Multiply price by quantity. At a smooth interior revenue peak, marginal revenue is zero. Additional units with positive cost can erode profit. Changing the denominator to another good’s percentage price change measures cross elasticity."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-09-22",
+    "title": {
+      "zh": "供需与市场协调",
+      "en": "Market coordination"
+    },
+    "question": {
+      "zh": "各部门减排成本不同，统一分配任务会浪费多少钱？",
+      "en": "What does a uniform emissions target cost when divisions differ?"
+    },
+    "sections": [
+      {
+        "time": "16:30",
+        "node": "supply",
+        "title": {
+          "zh": "供给要看时间跨度",
+          "en": "Specify the supply horizon"
+        },
+        "body": {
+          "zh": "价格上涨能否带来增产，取决于设备、原料和人员能否快速调整。短期产能卡住时，需求增加主要推高价格。产能可以扩张后，同样的冲击会带来更大的数量反应。",
+          "en": "Capacity, staffing and inputs limit the response to a price rise. A demand increase mostly raises price when capacity binds. With time to expand, quantity can respond more."
+        }
+      },
+      {
+        "time": "01:02:32",
+        "node": "market-shocks",
+        "title": {
+          "zh": "同时画出两种冲击",
+          "en": "Separate simultaneous shocks"
+        },
+        "body": {
+          "zh": "需求增加使均衡价量同升，原料涨价使供给收缩、价格升而数量降。两件事同时发生，价格方向明确，成交量要看两条曲线各移动多少。",
+          "en": "Stronger demand raises price and quantity. Higher input costs shift supply inward, raising price and lowering quantity. Together they raise price, while the quantity effect depends on relative shifts."
+        }
+      },
+      {
+        "time": "01:35:07",
+        "node": "equilibrium",
+        "title": {
+          "zh": "短缺如何传递信息？",
+          "en": "What does a shortage tell us?"
+        },
+        "body": {
+          "zh": "在当前价格分别读出需求量和供给量，前者较大时差额就是短缺。若价格可以调整，涨价会抑制部分需求，也可能吸引额外供给。观察成交量时还要考虑缺货的人。",
+          "en": "Read both quantities at the quoted price. Excess demand measures the shortage. Flexible prices can curb purchases and attract supply. Recorded sales omit customers who went home empty-handed."
+        }
+      },
+      {
+        "time": "02:12:47",
+        "node": "market-coordination",
+        "title": {
+          "zh": "企业内部也能交易配额",
+          "en": "Trade permits within a firm"
+        },
+        "body": {
+          "zh": "总部先限定排放总量。减排便宜的部门多减一单位，卖出省下的配额。减排昂贵的部门愿意买。只要成交价介于两方边际减排成本之间，双方都受益，且总量上限不变。",
+          "en": "Headquarters caps emissions. A low-cost division abates one extra unit and sells the freed permit. At a price between the two marginal abatement costs, both divisions gain under the same cap."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-10-13",
+    "title": {
+      "zh": "成本与规模",
+      "en": "Costs and scale"
+    },
+    "question": {
+      "zh": "数字产品复制成本很低，为什么企业仍要关心规模？",
+      "en": "Why does scale matter when a digital copy costs almost nothing?"
+    },
+    "sections": [
+      {
+        "time": "22:20",
+        "node": "principal-agent",
+        "title": {
+          "zh": "谁来监督监督者？",
+          "en": "Who monitors the monitor?"
+        },
+        "body": {
+          "zh": "团队产出能看到，个人努力难分辨，监督也会耗费资源。先支付约定报酬，剩下的收益归谁，谁就更有动力发现浪费。让监督者分享剩余也意味着让他承担一部分风险。",
+          "en": "Individual effort is hard to isolate in team output. Monitoring takes resources. Whoever keeps the residual after contracted payments has a reason to detect waste and also bears risk."
+        }
+      },
+      {
+        "time": "37:21",
+        "node": "cost-curves",
+        "title": {
+          "zh": "平均与边际分开算",
+          "en": "Separate average and marginal cost"
+        },
+        "body": {
+          "zh": "总成本由固定成本和可变成本构成，除以产量得到平均成本。再多做一件增加的成本是边际成本。新增一件的成本低于当前平均值，就会把平均值拉低。",
+          "en": "Divide fixed plus variable cost by output for average cost. The extra cost of the next unit is marginal cost. An incremental unit below the current average pulls that average down."
+        }
+      },
+      {
+        "time": "43:19",
+        "node": "scale-scope",
+        "title": {
+          "zh": "数字产品的第一份和下一份",
+          "en": "The first copy and the next"
+        },
+        "body": {
+          "zh": "开发投入集中在第一版，新增用户主要增加复制、算力和服务成本。用户越多，每人分摊的开发费越少。若 AI 推理用量随用户增长，不能直接假定边际成本为零。",
+          "en": "Development is front-loaded. Extra users add copying, computing and support costs. Scale spreads development spending, but inference usage can keep marginal cost positive."
+        }
+      },
+      {
+        "time": "01:15:29",
+        "node": "scale-scope",
+        "title": {
+          "zh": "识别三种降本机制",
+          "en": "Distinguish three cost effects"
+        },
+        "body": {
+          "zh": "同期多生产同一种产品，看规模经济。两个项目共用师资或设施，比较联合成本与分别运营的成本，看范围经济。产量不变但团队因累积经验做得更快，才是学习效应的线索。",
+          "en": "Scale compares output levels in a period. Scope compares joint provision using shared staff or facilities with separate operations. Faster work at unchanged volume after gaining experience suggests learning."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-10-20",
+    "title": {
+      "zh": "剩余与税负",
+      "en": "Surplus and taxes"
+    },
+    "question": {
+      "zh": "进口商交税，消费者和生产者各承担多少？",
+      "en": "When importers remit a tax, who bears the cost?"
+    },
+    "sections": [
+      {
+        "time": "34:55",
+        "node": "surplus",
+        "title": {
+          "zh": "一笔交易创造多少价值？",
+          "en": "Measure gains from trade"
+        },
+        "body": {
+          "zh": "买方愿付上限减成交价是消费者剩余，成交价减卖方边际成本是这一单位的生产者剩余。相加时成交价抵消。计算企业利润还要从生产者剩余中扣除固定成本。",
+          "en": "Buyer value minus price gives consumer surplus. Price minus marginal cost gives producer surplus on that unit. Price cancels in the sum. Deduct fixed costs from total producer surplus for profit."
+        }
+      },
+      {
+        "time": "48:35",
+        "node": "taxes-controls",
+        "title": {
+          "zh": "把税楔画出来",
+          "en": "Draw the tax wedge"
+        },
+        "body": {
+          "zh": "用进出口讨论中的从量税做简化。买方支付价减去卖方净收价等于单位税。把两者分别与税前价格比较才能看出各方负担。税收收入等于单位税乘税后成交量。",
+          "en": "In a simplified per-unit trade tax, the buyer price exceeds the seller receipt by the tax. Compare each with the initial price for incidence. Multiply tax by post-tax sales for revenue."
+        }
+      },
+      {
+        "time": "01:09:30",
+        "node": "taxes-controls",
+        "title": {
+          "zh": "谁更难离开市场？",
+          "en": "Who has fewer alternatives?"
+        },
+        "body": {
+          "zh": "标准竞争模型中，弹性较小的一方更难调整数量，承担更多税负。若改用低于均衡价的租金上限，需求量超过供给量，找房时间和排队也会成为租客的成本。",
+          "en": "In a competitive model the less elastic side bears more tax. A rent ceiling below equilibrium instead creates excess demand. Search and waiting then become costs for renters."
+        }
+      },
+      {
+        "time": "01:30:13",
+        "node": "opportunity-sunk",
+        "title": {
+          "zh": "餐馆赚钱，还要继续吗？",
+          "en": "Should a profitable restaurant stay open?"
+        },
+        "body": {
+          "zh": "沿用课堂比较，自己经营一年账面赚 20 万，若同一时间受雇可净赚 40 万，其他条件相同，经济利润就是 −20 万。下一年是否继续，要比较未来可改变的收支，已经无法追回的投入不应左右选择。",
+          "en": "With 200,000 in accounting profit and a forgone net salary of 400,000, economic profit is −200,000, all else equal. Next year’s choice depends on avoidable future costs and benefits. Irrecoverable spending drops out."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-10-27",
+    "title": {
+      "zh": "拍卖与垄断定价",
+      "en": "Auctions and monopoly"
+    },
+    "question": {
+      "zh": "剧场还有空座，为什么不直接把所有票降价？",
+      "en": "Why keep full-price tickets when seats are empty?"
+    },
+    "sections": [
+      {
+        "time": "15:20",
+        "node": "bundling",
+        "title": {
+          "zh": "空座与套票",
+          "en": "Empty seats and packages"
+        },
+        "body": {
+          "zh": "演出开始后空座价值消失，但统一降价会让原本愿付全价的人也少付。可以把余票与另一场演出打包，先估算新增购买，再扣掉原有单票收入被替代的部分。",
+          "en": "An empty seat expires at curtain time. A blanket discount also reduces payments from full-price buyers. A package with another show may attract new buyers. Deduct displaced single-ticket sales."
+        }
+      },
+      {
+        "time": "28:54",
+        "node": "game-elements",
+        "title": {
+          "zh": "密封报价要看支付规则",
+          "en": "Read the auction rules"
+        },
+        "body": {
+          "zh": "第一价格拍卖中，赢家付自己的报价，出价更高会增加胜算，也压缩中标后的收益。独立私人估值的标准第二价格拍卖中，赢家付次高价，按真实估值报价是弱占优策略。",
+          "en": "A first-price winner pays their bid, trading a higher chance of winning against a smaller margin. In a standard private-value second-price auction, the winner pays the runner-up bid and truthful bidding is weakly dominant."
+        }
+      },
+      {
+        "time": "45:55",
+        "node": "market-coordination",
+        "title": {
+          "zh": "匹配为何会稳定？",
+          "en": "What makes a match stable?"
+        },
+        "body": {
+          "zh": "双方都有偏好时，检查是否有一对人都愿意离开当前安排、改与对方配对。只要有这样一对，结果就不稳定。稳定性并不保证每个人都拿到第一志愿。",
+          "en": "Look for two people who would both prefer each other to their current matches. Such a blocking pair defeats stability. Even a stable outcome can leave someone without their first choice."
+        }
+      },
+      {
+        "time": "01:19:00",
+        "node": "monopoly",
+        "title": {
+          "zh": "先求数量，再找价格",
+          "en": "Choose quantity before price"
+        },
+        "body": {
+          "zh": "统一定价下，多卖一件通常要给原有顾客一起降价，因此边际收入低于售价。先在边际收入等于边际成本处找候选产量，检查容量和停产选项，再回到需求曲线读售价。",
+          "en": "With uniform pricing, selling another unit can require discounting existing units. Marginal revenue then lies below price. Find the MR = MC candidate, check capacity and shutdown, then read price from demand."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "title": {
+      "zh": "分档与自选择",
+      "en": "Pricing menus"
+    },
+    "question": {
+      "zh": "作者和出版社为什么可能选出不同的书价？",
+      "en": "Why might an author and publisher prefer different prices?"
+    },
+    "sections": [
+      {
+        "time": "21:00",
+        "node": "monopoly",
+        "title": {
+          "zh": "版税改变目标",
+          "en": "Royalties change objectives"
+        },
+        "body": {
+          "zh": "若作者按销售收入固定比例分成，作者偏好的销量使收入最大，内部解满足 MR = 0。出版社还要承担印刷和配送成本。边际成本为正时，同一需求下出版社往往更倾向于少卖、提高单价。",
+          "en": "An author paid a constant share of sales prefers maximum revenue, with MR = 0 at an interior solution. A publisher also pays for printing and delivery. Positive marginal cost typically favors fewer copies at a higher price."
+        }
+      },
+      {
+        "time": "40:07",
+        "node": "elasticity-pricing",
+        "title": {
+          "zh": "从弹性读加价率",
+          "en": "Read the markup from elasticity"
+        },
+        "body": {
+          "zh": "统一定价、需求可微且利润最大点在内部时，(P − MC)/P = 1/|ε|。若需求弹性绝对值为 4，加价占售价 25%。注意分母是售价，不能直接给成本乘 1.25。",
+          "en": "At a smooth interior uniform-price optimum, (P − MC)/P = 1/|ε|. Magnitude four implies a margin of 25% of price. Multiplying cost by 1.25 uses the wrong denominator."
+        }
+      },
+      {
+        "time": "01:07:38",
+        "node": "two-part",
+        "title": {
+          "zh": "入会和使用是两次选择",
+          "en": "Joining and using"
+        },
+        "body": {
+          "zh": "会员先比较预计消费剩余和会费，再按单次价格决定使用量。同质顾客、可提取全部剩余时，按边际成本收使用费能扩大交易。顾客差异大时，过高会费会挡住轻度用户。",
+          "en": "Members compare expected surplus with the fee and choose usage at the unit price. Identical buyers and full surplus extraction favor marginal-cost usage pricing. A high fee can exclude light users when tastes differ."
+        }
+      },
+      {
+        "time": "01:47:31",
+        "node": "self-selection",
+        "title": {
+          "zh": "机票限制在筛选谁？",
+          "en": "Who chooses a restricted fare?"
+        },
+        "body": {
+          "zh": "能核实身份时可按群体定价。看不见出行目的时，用退改条件让旅客自己选。对每类旅客都要算两张票的净收益，并与不买比较。商务客若也转买便宜票，高价档就会被分流。",
+          "en": "Observable groups allow direct segmentation. Hidden travel needs call for a menu of change rules. Compare each type’s surplus across both tickets and no purchase. Business travelers switching down cannibalize premium sales."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "title": {
+      "zh": "AI 成本与平台",
+      "en": "AI costs and platforms"
+    },
+    "question": {
+      "zh": "工作流快了一倍，能据此把部门预算减半吗？",
+      "en": "Does doubling workflow speed justify halving the budget?"
+    },
+    "sections": [
+      {
+        "time": "00:37",
+        "node": "cost-curves",
+        "title": {
+          "zh": "雀巢讨论中的成本口径",
+          "en": "The Nestlé cost discussion"
+        },
+        "body": {
+          "zh": "课堂展示把营销内容制作拆成数据平台、模型投入与逐次制作。用全年总成本除以通过审核的成品数，才能比较每件成品成本。局部流程节时，还需核对返工、审核和系统费用。",
+          "en": "The presentation separated platform and model investment from per-item marketing production. Compare annual cost per approved item. Faster processing alone leaves rework, review and system costs unmeasured."
+        }
+      },
+      {
+        "time": "14:56",
+        "node": "scale-scope",
+        "title": {
+          "zh": "量化研究与生产降本",
+          "en": "Research and production costs"
+        },
+        "body": {
+          "zh": "量化团队能更快测试策略，研究成本下降，但竞争者也能使用类似工具。制造场景则要看材料在总成本中的比重。若材料占四成、用量少一成，其他不变时总成本仅降 4%，还要扣除新增技术开支。",
+          "en": "Faster strategy testing lowers research costs, yet rivals can adopt similar tools. In manufacturing, a 10% input saving on a 40% cost share cuts total cost by 4% before new technology expenses."
+        }
+      },
+      {
+        "time": "01:29:51",
+        "node": "self-selection",
+        "title": {
+          "zh": "900 和 400 的票价菜单",
+          "en": "A 900 and 400 fare menu"
+        },
+        "body": {
+          "zh": "自由票 900，受限票 400。旅客只有在灵活性多值至少 500 时才愿意为升级付费，还得能从买票中获益。若高价客下沉，可试算把自由票降到 700，或只保留高价档，逐一比较总贡献。",
+          "en": "At 900 flexible and 400 restricted, upgrading requires at least 500 in extra flexibility value and participation must still pay. If premium buyers trade down, compare total contribution at 700 flexible or with premium only."
+        }
+      },
+      {
+        "time": "01:46:57",
+        "node": "platforms",
+        "title": {
+          "zh": "从捆绑销售到双边平台",
+          "en": "From bundles to platforms"
+        },
+        "body": {
+          "zh": "混合捆绑允许单买和打包买，逐人比较各选项的净收益。平台还要算跨边影响，例如更多消费者能吸引更多商户。补贴一侧是否划算，要把另一侧新增的收入与补贴成本放在一起算。",
+          "en": "Mixed bundling offers individual items alongside a package. Compare each buyer’s net benefits. Platforms add cross-side effects. Extra shoppers attract merchants, so weigh incremental merchant revenue against shopper subsidies."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": {
+      "zh": "博弈与囚徒困境",
+      "en": "Strategic choices"
+    },
+    "question": {
+      "zh": "两个人都做出对自己最好的选择，为什么结果会更差？",
+      "en": "How can individually optimal actions leave both players worse off?"
+    },
+    "sections": [
+      {
+        "time": "18:58",
+        "node": "game-elements",
+        "title": {
+          "zh": "把机票问题写成博弈",
+          "en": "Turn fares into a game"
+        },
+        "body": {
+          "zh": "航空公司先设计票价和限制，旅客知道自己的类型并选择。列出参与者、各自知道的信息、行动顺序和收益。再分别检查旅客愿不愿买、会不会选择为另一类人设计的票。",
+          "en": "The airline sets fares and rules. Travelers know their type and choose. Specify players, information, timing and payoffs. Check participation and whether either type prefers the other offer."
+        }
+      },
+      {
+        "time": "34:26",
+        "node": "signaling-reputation",
+        "title": {
+          "zh": "信号和筛选的区别",
+          "en": "Signaling versus screening"
+        },
+        "body": {
+          "zh": "求职者主动展示学历，是知情方发信号。航空公司提供不同限制的票，是不知情方设计筛选机制。判断一道题属于哪类，先找谁拥有私人信息，再找谁先行动。",
+          "en": "An informed applicant presents a degree as a signal. An uninformed airline offers restrictions to screen passengers. Identify who knows the hidden characteristic and who makes the first move."
+        }
+      },
+      {
+        "time": "01:34:27",
+        "node": "dominance",
+        "title": {
+          "zh": "逐列、逐行找最佳回应",
+          "en": "Mark best responses"
+        },
+        "body": {
+          "zh": "囚徒困境里，固定另一人的选择，比较自己坦白和沉默的后果。若表里写的是刑期，数字越小越好。无论对方怎么选都更愿坦白，双方坦白就构成占优策略均衡。",
+          "en": "Hold the other prisoner’s action fixed and compare confession with silence. Prefer smaller numbers if entries are jail terms. If each strictly prefers confession in both contingencies, mutual confession is a dominant-strategy equilibrium."
+        }
+      },
+      {
+        "time": "02:16:26",
+        "node": "nash",
+        "title": {
+          "zh": "从冲突转向协调",
+          "en": "Move from conflict to coordination"
+        },
+        "body": {
+          "zh": "两人都想一起活动，却各有偏好的地点。若约在一起优于分开，两个相聚方案都可能是纳什均衡。逐格检查有无一方愿单独改选。均衡可能有多个，也未必让双方都最满意。",
+          "en": "Two people prefer meeting to going alone but favor different venues. Both coordinated outcomes can be Nash equilibria. Check each cell for profitable unilateral moves. Equilibrium need not be unique or ideal for both."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": {
+      "zh": "承诺与重复博弈",
+      "en": "Commitment and repetition"
+    },
+    "question": {
+      "zh": "对手说你一进场就打价格战，这句话可信吗？",
+      "en": "Will a rival really start a price war after entry?"
+    },
+    "sections": [
+      {
+        "time": "25:34",
+        "node": "sequential",
+        "title": {
+          "zh": "沃尔玛与 Target 的进入树",
+          "en": "Walmart and Target entry tree"
+        },
+        "body": {
+          "zh": "先画进入或退出，再画进入后对手强硬或温和回应的分支。从末端比较对手自己的收益，把最佳回应对应的收益带回入口。即使最终没有进入，也要说明假如进入会发生什么。",
+          "en": "Draw entry or staying out, followed by aggressive or accommodating responses. Compare the incumbent’s own payoffs first. Carry the chosen branch back to the entrant, specifying behavior even after an unrealized entry."
+        }
+      },
+      {
+        "time": "01:20:39",
+        "node": "commitment",
+        "title": {
+          "zh": "提前扩产怎样改变判断？",
+          "en": "How capacity changes a threat"
+        },
+        "body": {
+          "zh": "口头威胁不改变进入后的利润。可观察、难撤销的产能投入若降低扩产成本，就可能让强硬回应成为事后最优。先重算进入后的收益，再看阻止进入所保住的利润能否覆盖投入。",
+          "en": "Words alone leave payoffs unchanged. Observable irreversible capacity may make an aggressive response optimal by lowering incremental costs. Recompute continuation payoffs and deduct investment from any deterrence benefit."
+        }
+      },
+      {
+        "time": "01:42:46",
+        "node": "bargaining",
+        "title": {
+          "zh": "罢工与谈判筹码",
+          "en": "Strikes and bargaining power"
+        },
+        "body": {
+          "zh": "谈判破裂时每方能得到什么，决定可接受的底线。罢工期间企业损失产出，员工损失工资。比较双方等待的代价，才能判断谁更急于达成协议。",
+          "en": "Disagreement payoffs set acceptance thresholds. A strike costs the employer output and workers wages. Compare the costs of delay to identify who has greater urgency to settle."
+        }
+      },
+      {
+        "time": "02:19:32",
+        "node": "repeated",
+        "title": {
+          "zh": "未来能否约束今天？",
+          "en": "Can tomorrow discipline today?"
+        },
+        "body": {
+          "zh": "有限次囚徒困境若终点已知且单期均衡唯一，可从最后一期倒推。若关系可能长期持续，永久触发策略在首次背叛后持续惩罚。每期合作得 C、背叛当期得 D、惩罚得 P，合作需要 C/(1−δ) ≥ D + δP/(1−δ)。",
+          "en": "With a known final round and unique stage equilibrium, reason backward. Under grim trigger, defection leads to permanent punishment. With cooperation C, deviation D, punishment P and discount factor δ, compare C/(1−δ) with D + δP/(1−δ)."
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "title": {
+      "zh": "寡头竞争与定价",
+      "en": "Oligopoly and pricing"
+    },
+    "question": {
+      "zh": "同样两家企业，先定数量和同时报价格会有什么差别？",
+      "en": "How does moving first on output compare with simultaneous pricing?"
+    },
+    "sections": [
+      {
+        "time": "01:07:58",
+        "node": "cournot",
+        "title": {
+          "zh": "古诺模型，两家同时选产量",
+          "en": "Cournot quantity choices"
+        },
+        "body": {
+          "zh": "课堂算例中 P = 30 − q₁ − q₂，单位成本为 6。固定对手产量，企业 1 的利润是 (24 − q₁ − q₂)q₁。对 q₁ 求导得 24 − 2q₁ − q₂，令其为零得到内部反应函数 q₁ = 12 − q₂/2。对称联立得各产 8，价格 14。",
+          "en": "With P = 30 − q₁ − q₂ and unit cost 6, firm one earns (24 − q₁ − q₂)q₁. Setting its derivative 24 − 2q₁ − q₂ to zero gives q₁ = 12 − q₂/2 inside the feasible range. Symmetry gives 8 each and price 14."
+        }
+      },
+      {
+        "time": "01:20:45",
+        "node": "stackelberg",
+        "title": {
+          "zh": "先行动要预判跟随者",
+          "en": "Anticipate the follower"
+        },
+        "body": {
+          "zh": "把跟随者的 q₂ = 12 − q₁/2 代回领先者利润，得到 (12 − q₁/2)q₁。导数 12 − q₁ 为零时，领先者产 12，跟随者产 6，价格 12。领先者利润从同时行动的 64 提高到 72。",
+          "en": "Substitute the follower’s q₂ = 12 − q₁/2 into leader profit to get (12 − q₁/2)q₁. Its derivative 12 − q₁ vanishes at 12. The follower produces 6, price is 12 and leader profit rises from 64 to 72."
+        }
+      },
+      {
+        "time": "01:57:33",
+        "node": "bertrand",
+        "title": {
+          "zh": "换成报价，均衡就变了",
+          "en": "Switch to price competition"
+        },
+        "body": {
+          "zh": "同质产品、相同恒定边际成本且两家均能满足全部需求时，略微压价可以抢走市场，标准伯特兰均衡价格降到 6。讨论 AI 定价时，要区分一次报价和反复观察、快速跟价的环境。",
+          "en": "With identical goods, equal constant marginal cost and enough capacity at either firm to serve all demand, undercutting drives the standard Bertrand price to 6. Algorithms that monitor and respond repeatedly change the timing assumption."
+        }
+      },
+      {
+        "time": "02:04:00",
+        "node": "bertrand",
+        "title": {
+          "zh": "双倍退差价的反直觉结果",
+          "en": "The double-refund puzzle"
+        },
+        "body": {
+          "zh": "甲标 36，乙标 37。若乙按承诺退两倍差价，顾客在乙实际只付 37 − 2 × (37 − 36) = 35。甲降价反而让乙的实际价格更低。比较时要看退款能否兑现，以及顾客申请退款的成本。",
+          "en": "A posts 36 and B posts 37. If B refunds twice the gap, its effective price is 37 − 2 × (37 − 36) = 35. A cut at A can lower B’s effective price even further. Check eligibility and claim costs."
+        }
+      }
+    ]
+  }
+]
