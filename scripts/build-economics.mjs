@@ -6,7 +6,7 @@ export async function buildEconomics({outputDir,basePath='',siteOrigin='https://
  const data=JSON.parse(await readFile(join(from,'content.json'),'utf8')),cases=JSON.parse(await readFile(join(from,'cases.json'),'utf8')).cases;
  const classes=JSON.parse(await readFile(join(from,'classes.json'),'utf8'));
  await mkdir(to,{recursive:true});
- for(const name of ['app.js','math.js','state.js','labs.js','styles.css','content.json','cases.json','classes.json','icon.svg'])await copyFile(join(from,name),join(to,name));
+ for(const name of ['app.js','math.js','state.js','labs.js','styles.css','content.json','cases.json','classes.json','topics.json','icon.svg'])await copyFile(join(from,name),join(to,name));
  const raw=(await readFile(join(from,'index.html'),'utf8')).replace(/((?:href|src)=")\.\//g,(_,prefix)=>prefix+root);
  const link=(route,title)=>`<a href="${root+route}/">${esc(title)}</a>`;
  const map=`<header><h1>💲 经济学 · Economics</h1><p>4 modules · ${data.nodes.length} bilingual concepts · ${cases.length} decision cases · ${data.nodes.length*2} questions</p><p>知识树、场景决策与互动模型 / Knowledge tree, decisions and interactive models.</p>${link('classes','课堂笔记 / Classes')} · ${link('cases','知识可视 / Visuals')} · ${link('labs','互动模型 / Models')}</header><div id="knowledge-map">${data.groups.map(g=>`<section><h2>${esc(g.title.zh)} · ${esc(g.title.en)}</h2><ul>${data.nodes.filter(n=>n.group===g.id).map(n=>`<li>${link('learn/'+n.id,n.title.zh+' · '+n.title.en)}</li>`).join('')}</ul></section>`).join('')}</div>`;

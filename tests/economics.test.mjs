@@ -77,3 +77,16 @@ test('class notes follow the eleven recordings with four bilingual checkpoints e
   }
  }
 });
+
+test('lecture map links to lessons and stays within deck or syllabus bounds',async()=>{
+ const topics=JSON.parse(await readFile(new URL('../integrations/economics/topics.json',import.meta.url)));
+ bilingual(topics);
+ assert.equal(topics.length,9);
+ topics.forEach((t,i)=>{
+  assert.ok(t.items.length);
+  for(const item of t.items){
+   assert.ok(data.nodes.some(n=>n.id===item.node));
+   for(const p of item.ref.split('–'))assert.ok(+p>0&&+p<=[30,24,35,25,50,21,35,14,14][i]);
+  }
+ });
+});

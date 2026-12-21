@@ -1,0 +1,479 @@
+[
+  {
+    "title": {
+      "zh": "管理决策",
+      "en": "Managerial decisions"
+    },
+    "sessions": "1",
+    "items": [
+      {
+        "ref": "6–15",
+        "node": "demand",
+        "title": {
+          "zh": "iPhone 定价",
+          "en": "Pricing the iPhone"
+        },
+        "body": {
+          "zh": "比较不同市场的售价前，先区分消费者的支付意愿、当地税费和渠道成本。单看价差，无法判断哪边利润更高。",
+          "en": "Compare willingness to pay, taxes and distribution costs across markets. A price gap alone cannot reveal margins."
+        }
+      },
+      {
+        "ref": "16–22",
+        "node": "economic-system",
+        "title": {
+          "zh": "第四条渔船要不要出海？",
+          "en": "Launch a fourth boat?"
+        },
+        "body": {
+          "zh": "前三条船的平均利润反映过去。第四条船是否出海，取决于新增渔获收入能否覆盖新增租金、工资和燃油费。",
+          "en": "Compare extra catch revenue with extra rent, wages and fuel. Average profit on the first three boats describes past operations."
+        }
+      },
+      {
+        "ref": "23–30",
+        "node": "market-coordination",
+        "title": {
+          "zh": "企业边界与市场结构",
+          "en": "Firm boundaries and market structure"
+        },
+        "body": {
+          "zh": "自制要付内部协调成本，外购要付搜寻和履约成本。再看交易双方有多少替代对象，判断谁更能影响价格。",
+          "en": "Compare internal coordination with search and contracting costs. Count alternatives on both sides to assess pricing power."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "需求",
+      "en": "Demand"
+    },
+    "sessions": "2",
+    "items": [
+      {
+        "ref": "2–8",
+        "node": "demand",
+        "title": {
+          "zh": "个人需求与支付意愿",
+          "en": "Individual demand and willingness to pay"
+        },
+        "body": {
+          "zh": "以手机套餐为例，固定收入和替代套餐价格，逐档提高单价，记录用户愿买多少。反过来读曲线，就能找到多用一单位的最高愿付价。",
+          "en": "Hold income and competing plans fixed. Vary the usage price and record purchases. Read the inverse curve for marginal willingness to pay."
+        }
+      },
+      {
+        "ref": "10–18",
+        "node": "related-demand",
+        "title": {
+          "zh": "收入与相关商品",
+          "en": "Income and related goods"
+        },
+        "body": {
+          "zh": "收入升高时，正常品需求增加，劣等品需求减少。替代品涨价通常推高本品需求，互补品涨价则通常压低本品需求。",
+          "en": "Higher income raises demand for normal goods and reduces it for inferior goods. A dearer substitute tends to lift demand, a dearer complement to reduce it."
+        }
+      },
+      {
+        "ref": "20–21",
+        "node": "surplus",
+        "title": {
+          "zh": "买方剩余",
+          "en": "Buyer surplus"
+        },
+        "body": {
+          "zh": "若前三单位分别愿付 12、9、6 元，单价为 8 元，只买前两件，剩余为 (12−8)+(9−8)=5 元。",
+          "en": "At values of 12, 9 and 6 and a price of 8, buy two units. Surplus is (12−8)+(9−8)=5."
+        }
+      },
+      {
+        "ref": "23–24",
+        "node": "demand",
+        "title": {
+          "zh": "市场需求的水平加总",
+          "en": "Horizontal aggregation"
+        },
+        "body": {
+          "zh": "同一价格下把各人的购买量相加。某位顾客的最高愿付价低于市价时，计入零，市场曲线可能因此出现折点。",
+          "en": "Sum quantities at a common price. A buyer below their participation threshold contributes zero, creating a possible kink."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "弹性与预测",
+      "en": "Elasticity and forecasting"
+    },
+    "sessions": "3–4",
+    "items": [
+      {
+        "ref": "2–14",
+        "node": "elasticity",
+        "title": {
+          "zh": "提价与总收入",
+          "en": "Price increases and revenue"
+        },
+        "body": {
+          "zh": "报纸提价后，若销量下降比例很小，收入仍可能增加。小幅提价时，以自身价格弹性绝对值 1 为收入变化的分界。",
+          "en": "A newspaper can gain revenue despite lower circulation. For a small price rise, unit own-price elasticity separates revenue gains from losses."
+        }
+      },
+      {
+        "ref": "16–22",
+        "node": "related-demand",
+        "title": {
+          "zh": "销量预测与交叉弹性",
+          "en": "Forecasts and cross elasticity"
+        },
+        "body": {
+          "zh": "若交叉弹性为 0.6，对手涨价 5%，其他条件不变，本品销量预计增加约 3%。预测前先核对变化的是谁的价格。",
+          "en": "With cross elasticity 0.6, a rival’s 5% increase predicts roughly 3% more sales, all else equal. Identify whose price changed."
+        }
+      },
+      {
+        "ref": "23–27",
+        "node": "elasticity",
+        "title": {
+          "zh": "广告弹性",
+          "en": "Advertising elasticity"
+        },
+        "body": {
+          "zh": "广告弹性 = 需求量变化率 ÷ 广告支出变化率。预算增加 10%，销量因此增加 2%，弹性为 0.2。盈利还要看每件贡献。",
+          "en": "Divide the percentage quantity response by the percentage spending change. A 10% budget rise causing 2% extra volume implies 0.2. Profit also depends on unit contribution."
+        }
+      },
+      {
+        "ref": "29–35",
+        "node": "elasticity",
+        "title": {
+          "zh": "调整时间",
+          "en": "Adjustment time"
+        },
+        "body": {
+          "zh": "短期内顾客可能只能少用，长期还能换设备或供应商。用一周销量预测全年需求前，先检查替代方案何时可用。",
+          "en": "Customers can reduce usage now and switch equipment or suppliers later. Check when alternatives become available before extrapolating weekly sales."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "供给",
+      "en": "Supply"
+    },
+    "sessions": "4–5",
+    "items": [
+      {
+        "ref": "3–11",
+        "node": "cost-curves",
+        "title": {
+          "zh": "短期成本曲线",
+          "en": "Short-run cost curves"
+        },
+        "body": {
+          "zh": "固定成本由更多产品分摊，平均固定成本下降。边际成本低于平均可变成本时，多生产一件会拉低平均可变成本。",
+          "en": "Output spreads fixed costs. When marginal cost lies below average variable cost, another unit pulls that average down."
+        }
+      },
+      {
+        "ref": "13–15",
+        "node": "supply",
+        "title": {
+          "zh": "短期停产点",
+          "en": "Short-run shutdown"
+        },
+        "body": {
+          "zh": "价格接受者若无法避免固定支出，市价低于最低平均可变成本时应停产。若售价 9、平均可变成本 7、平均总成本 11，每件仍可分摊 2 元固定支出。",
+          "en": "With unavoidable fixed costs, shut down below minimum AVC. At price 9, AVC 7 and average total cost 11, each sale still covers 2 of fixed cost."
+        }
+      },
+      {
+        "ref": "17–19",
+        "node": "cost-curves",
+        "title": {
+          "zh": "长期产能选择",
+          "en": "Long-run capacity"
+        },
+        "body": {
+          "zh": "长期可以重选厂房和设备。对同一目标产量，比较不同厂型的平均总成本，选成本最低的可行配置。",
+          "en": "In the long run, compare plant sizes at the same target output and select the feasible configuration with lowest average total cost."
+        }
+      },
+      {
+        "ref": "21–25",
+        "node": "surplus",
+        "title": {
+          "zh": "卖方剩余与市场供给",
+          "en": "Seller surplus and market supply"
+        },
+        "body": {
+          "zh": "竞争市场中，同价加总各企业供给量。短期生产者剩余等于收入减可变成本，再扣固定成本才得到利润。",
+          "en": "Sum firms’ quantities at one price. Short-run producer surplus equals revenue less variable cost. Subtract fixed cost for profit."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "成本与企业规模",
+      "en": "Costs and firm size"
+    },
+    "sessions": "6–7",
+    "items": [
+      {
+        "ref": "7–11",
+        "node": "opportunity-sunk",
+        "title": {
+          "zh": "机会成本",
+          "en": "Opportunity cost"
+        },
+        "body": {
+          "zh": "自有店铺可出租时，自己开店放弃的净租金也要计入成本。多个互斥用途只取最佳可行替代方案。",
+          "en": "Using a shop you own sacrifices net rent. Count the best feasible alternative among mutually exclusive uses."
+        }
+      },
+      {
+        "ref": "13–20",
+        "node": "opportunity-sunk",
+        "title": {
+          "zh": "沉没成本与电影票",
+          "en": "Sunk costs and cinema tickets"
+        },
+        "body": {
+          "zh": "不可退的票款已无法收回。是否看完电影取决于余下时间的乐趣和替代用途。若票可转卖，放弃的转售价仍相关。",
+          "en": "A nonrefundable payment is gone. Compare remaining enjoyment with alternative uses of time. A resale opportunity still matters."
+        }
+      },
+      {
+        "ref": "22–31",
+        "node": "scale-scope",
+        "title": {
+          "zh": "油轮与规模经济",
+          "en": "Tankers and economies of scale"
+        },
+        "body": {
+          "zh": "比较不同吨位油轮的单位运输成本时，要固定航程并核对装载率。大船装不满，设计运力带来的成本优势可能消失。",
+          "en": "Compare cost per tonne at a common distance and check utilization. Empty capacity can erase a larger tanker’s advantage."
+        }
+      },
+      {
+        "ref": "33–39",
+        "node": "scale-scope",
+        "title": {
+          "zh": "范围经济与横向整合",
+          "en": "Scope and horizontal integration"
+        },
+        "body": {
+          "zh": "若两类产品共用渠道后的总成本小于分别运营的成本之和，就有范围经济。整合新增的管理费用也要算入。",
+          "en": "Scope economies arise when joint cost falls below separate costs combined. Include extra management costs when assessing shared distribution."
+        }
+      },
+      {
+        "ref": "41–49",
+        "node": "scale-scope",
+        "title": {
+          "zh": "经验曲线",
+          "en": "Experience curve"
+        },
+        "body": {
+          "zh": "经验曲线看累计产量。若学习率按每翻倍成本保留 80% 定义，初始单位成本 100，连续翻倍两次后为 64。",
+          "en": "Track cumulative production. At an 80% progress ratio, unit cost falls from 100 to 80 and then 64 after two doublings."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "市场均衡与效率",
+      "en": "Equilibrium and efficiency"
+    },
+    "sessions": "8",
+    "items": [
+      {
+        "ref": "3–5",
+        "node": "equilibrium",
+        "title": {
+          "zh": "短缺与过剩",
+          "en": "Shortage and surplus"
+        },
+        "body": {
+          "zh": "固定当前价格，比较需求量与供给量。需求量较大是短缺，供给量较大是过剩，两者相等才出清。",
+          "en": "At the quoted price, excess demand means shortage, excess supply means surplus and equality clears the market."
+        }
+      },
+      {
+        "ref": "7–14",
+        "node": "market-shocks",
+        "title": {
+          "zh": "情人节的玫瑰与贺卡",
+          "en": "Valentine roses and cards"
+        },
+        "body": {
+          "zh": "两者需求同时增加。玫瑰短期难增产，贺卡可较快补印。需求冲击相近时，供给越缺乏弹性，价格涨幅通常越大。",
+          "en": "Demand rises for both. Roses take time to grow while cards can be reprinted. With comparable shocks, less elastic supply usually produces a larger price rise."
+        }
+      },
+      {
+        "ref": "16–20",
+        "node": "taxes-controls",
+        "title": {
+          "zh": "市场效率与税楔",
+          "en": "Efficiency and the tax wedge"
+        },
+        "body": {
+          "zh": "单位税拉开买价与卖价。原本买方估值高于卖方成本的部分交易消失。没有外部性时，这些未实现的交易收益形成无谓损失。",
+          "en": "A unit tax separates buyer and seller prices. Without externalities, lost gains from trades whose value exceeded cost create deadweight loss."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "市场势力",
+      "en": "Market power"
+    },
+    "sessions": "9–10",
+    "items": [
+      {
+        "ref": "2–11",
+        "node": "monopoly",
+        "title": {
+          "zh": "卖方垄断与买方垄断",
+          "en": "Monopoly and monopsony"
+        },
+        "body": {
+          "zh": "卖方垄断看顾客能否换供应商，买方垄断看供应商能否换客户。专利、规模优势和准入限制都可能削弱替代选择。",
+          "en": "For monopoly, ask whether customers can switch suppliers. For monopsony, ask whether suppliers can switch buyers. Patents, scale and entry rules can limit alternatives."
+        }
+      },
+      {
+        "ref": "13–22",
+        "node": "monopoly",
+        "title": {
+          "zh": "经营规模与边际收入",
+          "en": "Operating scale and marginal revenue"
+        },
+        "body": {
+          "zh": "统一定价下，增销可能要求所有单位降价。先令 MR = MC 找内部候选产量，再从需求曲线读价格，最后检查容量和停产选项。",
+          "en": "Uniform pricing can require discounts on existing sales. Find the interior MR = MC candidate, read price from demand and check capacity and shutdown."
+        }
+      },
+      {
+        "ref": "24–26",
+        "node": "elasticity-pricing",
+        "title": {
+          "zh": "广告带来的增量贡献",
+          "en": "Incremental advertising contribution"
+        },
+        "body": {
+          "zh": "每件贡献 30 元，广告费增加 3,000 元，至少需额外卖出 100 件才能回本。要剔除本来就会发生的销量。",
+          "en": "At 30 contribution per unit, an extra 3,000 in spending needs 100 incremental sales to break even. Exclude purchases that would happen anyway."
+        }
+      },
+      {
+        "ref": "28–35",
+        "node": "repeated",
+        "title": {
+          "zh": "卡特尔为何不稳定？",
+          "en": "Why cartels can unravel"
+        },
+        "body": {
+          "zh": "共同限产可能抬高价格，但单个成员有增加销量的诱因。比较短期偏离收益和未来损失，再看闲置产能与新进入者的影响。",
+          "en": "Output restrictions may raise prices, yet individual members can benefit from extra sales. Compare immediate gains with future losses and consider spare capacity and entry."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "定价策略",
+      "en": "Pricing policy"
+    },
+    "sessions": "11–12",
+    "items": [
+      {
+        "ref": "11",
+        "node": "monopoly",
+        "title": {
+          "zh": "统一定价与完全价格歧视",
+          "en": "Uniform and perfect discrimination"
+        },
+        "body": {
+          "zh": "统一价下部分买家保留剩余。若卖方知道每单位最高愿付价并能防止转售，就可以逐单位定价获取这部分剩余。",
+          "en": "Uniform prices leave some buyer surplus. A seller who knows each unit’s value and prevents resale can capture that surplus with individualized prices."
+        }
+      },
+      {
+        "ref": "12",
+        "node": "segmentation",
+        "title": {
+          "zh": "直接分组",
+          "en": "Direct segmentation"
+        },
+        "body": {
+          "zh": "身份可以验证时，分别估算各组需求与价格弹性，再检查低价组能否向高价组转售。",
+          "en": "With verifiable identities, estimate each group’s elasticity and check for resale between groups."
+        }
+      },
+      {
+        "ref": "12",
+        "node": "self-selection",
+        "title": {
+          "zh": "间接筛选",
+          "en": "Indirect segmentation"
+        },
+        "body": {
+          "zh": "身份难以观察时设计菜单，逐类比较各方案净收益，确认顾客愿意购买且选择预期档位。",
+          "en": "When types are hidden, compare net benefits across offers to check participation and self-selection."
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "策略思维",
+      "en": "Strategic thinking"
+    },
+    "sessions": "13–14",
+    "items": [
+      {
+        "ref": "13",
+        "node": "nash",
+        "title": {
+          "zh": "纳什均衡与混合策略",
+          "en": "Nash and mixed strategies"
+        },
+        "body": {
+          "zh": "先标出双方最佳回应的交点。若双方都在两种行动间随机选择，分别求让对方无差异的概率。",
+          "en": "Find mutual best responses. If both players randomize over two actions, solve for probabilities that leave the other player indifferent."
+        }
+      },
+      {
+        "ref": "14",
+        "node": "sequential",
+        "title": {
+          "zh": "行动顺序与协调",
+          "en": "Timing and coordination"
+        },
+        "body": {
+          "zh": "先区分同时行动和可观察的先后行动。后者从末端倒推，检查先行者能否引导双方协调到某个均衡。",
+          "en": "Separate simultaneous choices from observable sequential moves. Work backward to see if the first mover can coordinate play on one equilibrium."
+        }
+      },
+      {
+        "ref": "14",
+        "node": "commitment",
+        "title": {
+          "zh": "策略性承诺",
+          "en": "Strategic commitments"
+        },
+        "body": {
+          "zh": "检验承诺是否可观察、难撤销，并且改变了未来的最佳回应。",
+          "en": "Check whether a commitment is observable, hard to reverse and changes future best responses."
+        }
+      }
+    ]
+  }
+]
