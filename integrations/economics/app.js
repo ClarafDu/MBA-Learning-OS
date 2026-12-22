@@ -56,7 +56,7 @@ function bindStrip(){
  prev.onclick=()=>shift(-1);
  next.onclick=()=>shift(1);
  row.onscroll=update;
- const active=row.querySelector('[aria-current]');
+ const active=row.querySelector('[aria-current],[aria-pressed=true]');
  if(active)row.scrollLeft=active.offsetLeft-row.firstElementChild.offsetLeft;
  window.onresize=update;
  update();
@@ -81,6 +81,21 @@ function classPage(c){
  };
 }
 let mapMode='topics';
+let selectedTopic='t0';
+function topicStrip(){
+ return `<section class="class-strip" aria-label="${I('课件大纲','Course outline')}">
+ <div class="class-heading"><h2>${I('课件大纲','Course outline')} <small>${I('左滑查看更多','Swipe for more')}</small></h2>
+ <button id="earlier" aria-label="${I('上一专题','Earlier topics')}">←</button>
+ <button id="later" aria-label="${I('下一专题','Later topics')}">→</button></div>
+ <div class="class-row">${topics.map((t,i)=>{
+  const ids=[...new Set(t.items.map(item=>item.node))];
+  const progress=Math.round(100*ids.filter(id=>status(byId.get(id))==='checked').length/ids.length);
+  return `<button class="class-card topic-card" data-select="t${i}" aria-pressed="${selectedTopic==='t'+i}">
+  <small>0${i+1} · ${I('第 '+t.sessions+' 课','Sessions '+t.sessions)}</small>
+  <b>${esc(T(t.title))}</b><small>${t.items.length} ${I('个复习要点','study points')}</small>
+  <span><progress aria-label="${I('已自测比例','Self-checked')}" max="100" value="${progress}"></progress><strong>${progress}%</strong></span></button>`;
+ }).join('')}</div></section>`;
+}
 function topicTree(){
  return topics.map((t,i)=>{
   const label=I('大纲第 '+t.sessions+' 课','Sessions '+t.sessions);
@@ -97,19 +112,40 @@ function map(){
  const last=byId.get(state.last),count=nodes.filter(n=>status(n)!=='unstarted').length;
  $('#main').innerHTML=`<section class="hero"><div><p class="eyebrow">YOUR ECONOMICS DECISION STUDIO</p><h1>${I('每个商业选择，<br>都有背后的经济逻辑。','Every business choice<br>has an economic logic.')}</h1><p>${I('把供需、定价、竞争和激励连起来。从知识树理解模型，也从真实问题的案例改编与熟悉场景开始思考。','Connect markets, pricing, competition and incentives. Follow the knowledge tree, or start with adapted course cases and familiar business scenarios.')}</p><div class="actions"><a class="primary" href="${url('learn/'+(last?.id||'economic-system'))}" data-route="learn/${last?.id||'economic-system'}">${last?I('继续：','Continue: ')+esc(T(last.title)):I('从课程全貌开始','Start with the big picture')} →</a><a class="button secondary" href="${url('cases')}" data-route="cases">${I('先做一个商业判断','Make a business decision')} ↗</a></div></div>${art()}</section>
  <div class="stats"><div><strong>4</strong><span>${I('课程模块','course modules')}</span></div><div><strong>${nodes.length}</strong><span>${I('双语知识点','bilingual concepts')}</span></div><div><strong>${cases.length}</strong><span>${I('决策案例','decision cases')}</span></div><div><strong>${questions.length}</strong><span>${I('配套练习','practice questions')}</span></div></div>
- ${classStrip()}
- <section id="knowledge-map"><div class="tree-root"><span class="currency-mark" aria-label="Dollar">$</span><h2>${I('经济学知识树','Economics knowledge tree')}</h2><p>${I('按 7 份专题课件和教学大纲复习，或切换到原有 4 个模块。学习状态跟随关联知识点。','Explore seven decks and the syllabus or switch to four modules. Status follows each linked concept.')}</p>
+ <section id="knowledge-map"><div class="tree-root"><span class="currency-mark" aria-label="Dollar">$</span><h2>${I('经济学知识树','Economics knowledge tree')}</h2><p>${I('按 7 份专题课件和教学大纲复习，或切换到原有 4 个模块。进度按关联知识点中已标记「已自测」的比例计算。','Explore seven decks and the syllabus or switch to four modules. Progress shows the share of linked concepts marked self-checked.')}</p>
  <div class="actions" style="justify-content:center">${[['topics','课件与大纲','Lectures'],['modules','四大模块','Modules']].map(([id,z,e])=>`<button data-mode="${id}" aria-pressed="${mapMode===id}" class="${mapMode===id?'primary':''}">${I(z,e)}</button>`).join('')}</div></div>
+ ${topical?topicStrip():''}
  <div class="toolbar"><label class="sr-only" for="search">${I('搜索知识树','Search the tree')}</label><input id="search" type="search" placeholder="${I('搜索概念、英文术语、公式…','Search concepts, English terms or formulas…')}"><label class="sr-only" for="group-filter">${I('模块','Module')}</label><select id="group-filter"><option value="">${topical?I('全部专题','All topics'):I('全部模块','All modules')}</option>${branches.map((g,i)=>`<option value="${topical?'t'+i:g.id}">${esc(T(g.title))}</option>`).join('')}</select><label class="sr-only" for="status-filter">${I('状态','Status')}</label><select id="status-filter"><option value="">${I('全部状态','All statuses')}</option>${['unstarted','learning','question','checked'].map(v=>`<option value="${v}">${statusText(v)}</option>`).join('')}</select></div><p id="map-count" class="meta" role="status"></p>
  ${topical?topicTree():groups.map((g,j)=>`<details class="tree-module" data-group="${g.id}" open><summary><span class="number">0${j+1}</span><span><b>${esc(T(g.title))}</b><small>${esc(T(g.label))}</small></span><span class="badge">${nodes.filter(n=>n.group===g.id).length}</span></summary><div class="tree-branches">${nodes.filter(n=>n.group===g.id).map((n,i)=>`<article class="tree-leaf" data-node="${n.id}"><span class="index">${j+1}.${i+1}</span><div><a class="leaf-title" href="${url('learn/'+n.id)}" data-route="learn/${n.id}">${esc(T(n.title))} ↗</a><p>${esc(T(n.goal))}</p><div class="leaf-meta"><span class="badge">${statusText(status(n))}</span><span>${I('先修：','Builds on: ')}${n.prerequisites.map(id=>esc(T(byId.get(id)?.title))).join(' · ')||I('从这里开始','Start here')}</span></div></div></article>`).join('')}</div></details>`).join('')}
  <p id="no-results" class="empty" hidden>${I('没有匹配的知识点。','No matching concepts.')}</p></section><section class="panel"><h2>${I('按自己的节奏连接知识。','Connect ideas at your own pace.')}</h2><p>${I(`已开始 ${count}/${nodes.length} 个知识点。状态由你标记，案例判断与少量练习不等于全面掌握。`,`You have started ${count}/${nodes.length} concepts. Status is self-reported; case decisions and a few exercises do not establish comprehensive mastery.`)}</p><div class="actions"><a class="button" href="${url('practice')}" data-route="practice">${I('综合练习','Mixed practice')}</a><a href="${url('about')}" data-route="about">${I('查看来源与备份','Sources & backup')} →</a></div></section>`;
- bindStrip();
+ if(topical){
+  $('#group-filter').value=selectedTopic;
+  bindStrip();
+ }
  document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{
   mapMode=btn.dataset.mode;
   map();
   $('#knowledge-map').scrollIntoView();
  });
  const filter=()=>{const term=$('#search').value.toLowerCase().trim(),g=$('#group-filter').value,s=$('#status-filter').value;let total=0;document.querySelectorAll('[data-node]').forEach(card=>{const n=byId.get(card.dataset.node),item=topics[card.dataset.topic]?.items[card.dataset.item],ok=(!g||card.closest('[data-group]').dataset.group===g)&&(!s||status(n)===s)&&JSON.stringify([n.title,n.goal,n.formula,n.symbols,item]).toLowerCase().includes(term);card.hidden=!ok;if(ok)total++;});document.querySelectorAll('[data-group]').forEach(section=>{section.hidden=![...section.querySelectorAll('[data-node]')].some(c=>!c.hidden);if(term||g||s)section.open=true;});$('#map-count').textContent=topical?I(`${total} 个复习要点`,`${total} study points`):I(`${total} 个知识点`,`${total} concepts`);$('#no-results').hidden=total>0;};
+ if(topical){
+  const group=$('#group-filter');
+  const choose=value=>{
+   selectedTopic=group.value=value;
+   for(const btn of document.querySelectorAll('[data-select]')){
+    const selected=btn.dataset.select===value;
+    btn.setAttribute('aria-pressed',String(selected));
+    if(selected)btn.scrollIntoView({block:'nearest',inline:'nearest'});
+   }
+   filter();
+  };
+  for(const btn of document.querySelectorAll('[data-select]'))btn.onclick=()=>{
+   $('#search').value=$('#status-filter').value='';
+   choose(btn.dataset.select);
+  };
+  group.onchange=()=>choose(group.value);
+  $('#search').oninput=()=>choose('');
+ }
  for(const id of ['search','group-filter','status-filter'])$('#'+id).addEventListener('input',filter);filter();
 }
 function question(q,index){const d=drafts.get(q.id)||{};const correct=evaluate(q,d.value);return `<form class="question" data-question="${q.id}"><div class="eyebrow">${I('练习','QUESTION')} ${index+1} · ${q.type==='number'?I('数值计算','CALCULATE'):I('理解与判断','REASON')}</div><h3>${esc(T(q.prompt))}</h3>${q.type==='choice'?`<fieldset ${d.submitted?'disabled':''}><legend class="sr-only">${I('选择一个答案','Choose an answer')}</legend>${q.options.map((o,j)=>`<label><input type="radio" name="answer" value="${j}" ${String(d.value)===String(j)?'checked':''} required><span>${String.fromCharCode(65+j)} · ${esc(T(o))}</span></label>`).join('')}</fieldset>`:`<label class="sr-only" for="answer-${q.id}">${I('数值答案','Numeric answer')}</label><input id="answer-${q.id}" type="number" name="answer" step="any" inputmode="decimal" value="${esc(d.value??'')}" ${d.submitted?'disabled':''} required><p class="meta">${I('按题目单位填写；百分数、小数与带符号弹性依题意区分。允许末位舍入误差。','Use the requested units; distinguish percentages, decimals and signed elasticity. Small rounding tolerance applies.')}</p>`}<div class="actions">${d.submitted?`<button type="button" data-action="retry" data-id="${q.id}">${I('重新独立作答','Try independently again')}</button>`:`<button class="primary" type="submit">${I('确认答案','Check answer')}</button><button class="text-button" type="button" data-action="hint" data-id="${q.id}">${I('给我提示','Give me a hint')}${d.level?' '+d.level+'/3':''}</button>`}<button class="text-button" type="button" data-action="question-note" data-id="${q.id}">${I('记下疑问','Note a question')}</button></div>${d.level?`<div class="hint"><b>${I('提示','Hint')} ${d.level}/3</b><p>${esc(d.level===1?T(q.hint):d.level===2?T(byId.get(q.node)?.formula)||T(q.hint):T(q.why))}</p></div>`:''}${d.submitted?`<div class="feedback ${correct?'':'wrong'}" role="status"><strong>${correct?(d.level?I('答对了 · 使用过提示','Correct · with a hint'):I('答对了 · 独立完成','Correct · independently')):I('这次还没答对，看看思路。','Not quite yet. Follow the reasoning.')}</strong><p>${I('正确答案','Answer')}: ${q.type==='choice'?String.fromCharCode(65+q.answer)+' · '+esc(T(q.options[q.answer])):q.answer}</p><p>${esc(T(q.why))}</p><p class="meta">${!correct||d.level?I('已加入复习。先补概念，再换一道题检验。','Added to review. Revisit the concept, then try another question.'):I('已保存本次作答。原题答对不等于陌生情境也能独立完成。','Attempt saved. Success here does not establish transfer to unfamiliar problems.')}</p>${!correct?`<label>${I('这次卡在哪里？','Where did you get stuck?')}<select data-error="${d.attemptId}">${[['concept','概念或符号','Concept or notation'],['model','模型或条件','Model or assumptions'],['calculation','数学计算','Calculation'],['english','英文题意','English wording'],['interpretation','结果解释','Interpretation']].map(([v,z,e])=>`<option value="${v}">${I(z,e)}</option>`).join('')}</select></label>`:''}</div>`:''}</form>`;}
