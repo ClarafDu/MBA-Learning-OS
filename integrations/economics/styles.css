@@ -52,3 +52,7 @@
 .topic-card{text-align:left;white-space:normal}
 .topic-card[aria-pressed=true]{background:#fff7e9;border-color:#c39139}
 .topic-card b{font-size:16px}
+.demo-links{margin-top:16px;font-size:14px}
+.demo-links summary{cursor:pointer;color:var(--teal)}
+.demo-links a,.return-lesson{display:block;margin:12px 0}
+#case-lab,#lab-stage{scroll-margin-top:100px}
