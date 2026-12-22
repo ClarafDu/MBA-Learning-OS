@@ -62,9 +62,9 @@ test('export provides reloadable bilingual concept and case URLs with canonical 
  }finally{await rm(out,{recursive:true,force:true});}
 });
 
-test('class notes follow the eleven recordings with four bilingual checkpoints each',async()=>{
+test('class notes follow the twelve recordings with four bilingual checkpoints each',async()=>{
  const classes=JSON.parse(await readFile(new URL('../integrations/economics/classes.json',import.meta.url)));
- assert.deepEqual(classes.map(c=>c.date),'09-08 09-15 09-22 10-13 10-20 10-27 11-03 11-24 12-01 12-08 12-15'.split(' ').map(d=>'2026-'+d));
+ assert.deepEqual(classes.map(c=>c.date),'09-08 09-15 09-22 10-13 10-20 10-27 11-03 11-24 12-01 12-08 12-15 12-22'.split(' ').map(d=>'2026-'+d));
  bilingual(classes);
  for(const c of classes){
   assert.equal(c.sections.length,4);

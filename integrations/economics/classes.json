@@ -669,5 +669,66 @@
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "title": {
+      "zh": "定位与拍卖",
+      "en": "Positioning and auctions"
+    },
+    "question": {
+      "zh": "为什么两家店会挤在同一个路口，两个竞拍者却可能都愿意报出自己的真实估值？",
+      "en": "Why might two shops cluster at one intersection and two bidders each bid their true value?"
+    },
+    "sections": [
+      {
+        "time": "09:46",
+        "node": "differentiation-location",
+        "title": {
+          "zh": "霍特林模型：两家店为什么靠在一起？",
+          "en": "Hotelling’s model and clustering"
+        },
+        "body": {
+          "zh": "从航空公司同航线比价，换到一条长街上的两家店。假设顾客均匀分布、两店同价，大家就近购买。两店位于 20 和 80 时，分界点是 50。左店移到 40，分界点变成 60，份额从 50% 增到 60%。右店也有向中间移的动力。若两家还能降价抢客，靠得太近会压低利润，拉开距离或做产品差异化就可能更有利。",
+          "en": "Consider two equally priced stores on a street from 0 to 100. Uniformly distributed shoppers choose the nearer store. At 20 and 80 the boundary is 50. Moving the left store to 40 shifts it to 60, raising its share from 50% to 60%. The rival also wants to move inward. When prices can change, proximity may intensify price competition and make differentiation attractive."
+        }
+      },
+      {
+        "time": "55:10",
+        "node": "attrition",
+        "title": {
+          "zh": "外卖补贴战：谁更能等？",
+          "en": "Food delivery and the war of attrition"
+        },
+        "body": {
+          "zh": "课堂小组用京东、美团和淘宝闪购讨论补贴竞争。对手继续发券时，单方面停发可能丢订单，跟进又会侵蚀利润。把竞争看成消耗战，要比较每多坚持一轮的净成本和对手退出后的预期收益。配送密度可能降低单均成本，跨平台引流也可能带来额外收益。若补贴一停用户就离开，今天的订单增长还能值多少钱？",
+          "en": "The class compared JD, Meituan and Taobao Instant Commerce. Stopping coupons risks losing orders, while matching them cuts margins. Compare the net cost of another round with the expected benefit if a rival exits. Delivery density may lower unit cost and cross-platform traffic may add value. How valuable are new orders if users leave as soon as subsidies end?"
+        }
+      },
+      {
+        "time": "01:40:49",
+        "node": "repeated",
+        "title": {
+          "zh": "拍卖行佣金：合谋为什么会瓦解？",
+          "en": "Auction commissions and fragile collusion"
+        },
+        "body": {
+          "zh": "佳士得与苏富比的案例中，拍卖行向委托人收取佣金。两家维持高佣金时，一家私下打折就可能抢到拍品。设每期维持协议得 C，单次偏离得 D，此后每期得 P。若 D > C > P，永久惩罚下，维持协议需要 δ ≥ (D−C)/(D−P)。课堂还讨论了主动举报可获减免的情形，这会增加抢先披露的吸引力，改变原来的收益比较。",
+          "en": "In the Christie’s and Sotheby’s case, a private commission discount could win a valuable consignment. Let C be the recurring payoff from adherence, D the one-time deviation payoff and P the subsequent punishment payoff. For D > C > P, grim trigger requires δ ≥ (D−C)/(D−P). The class discussed how leniency for reporting can create an additional incentive to disclose first."
+        }
+      },
+      {
+        "time": "02:19:37",
+        "node": "dominance",
+        "title": {
+          "zh": "二价密封拍卖：为什么可以报真价？",
+          "en": "Why bid truthfully in a second-price auction?"
+        },
+        "body": {
+          "zh": "在标准私人估值模型中，最高报价者获胜，支付对手最高报价。用一个简化例子检验。你估值 100，对手最高报 80，报 100 能赚 20，压到 70 就错失交易。若对手最高报 110，报 100 落败，抬到 120 反而亏 10。自己的报价决定是否越过门槛，因此如实报价是弱占优策略。若另设底价，成交门槛取底价与对手最高报价中的较高者。",
+          "en": "With private values, the highest bidder wins and pays the highest rival bid. Suppose your value is 100. Against 80, bidding 100 earns 20 while bidding 70 loses the sale. Against 110, bidding 100 loses safely while bidding 120 costs you 10 in surplus. Your bid determines whether you cross the threshold, so truthful bidding is weakly dominant. With a reserve, the threshold is the higher of the reserve and the highest rival bid."
+        }
+      }
+    ]
   }
 ]
