@@ -1219,6 +1219,446 @@
         "zh": "总平方和减去回归平方和得到残差平方和。残差自由度还要扣掉截距和每个斜率。",
         "en": "Subtract regression SS from total SS. For residual degrees of freedom, deduct the intercept and each fitted slope from the sample size."
       }
+    },
+    "logistic-17": {
+      "name": {
+        "zh": "线性得分",
+        "en": "Linear score"
+      },
+      "hint": {
+        "zh": "输入值乘系数后加截距。",
+        "en": "Multiply inputs by slopes and add the intercept."
+      }
+    },
+    "logistic-18": {
+      "name": {
+        "zh": "概率转换",
+        "en": "Probability conversion"
+      },
+      "hint": {
+        "zh": "先按本问的顾客身份算 η，再代入 1/(1+exp(−η))。",
+        "en": "Score the customer specified in this part before applying the logistic function."
+      }
+    },
+    "logistic-20": {
+      "name": {
+        "zh": "线性得分",
+        "en": "Linear score"
+      },
+      "hint": {
+        "zh": "输入值乘系数后加截距。",
+        "en": "Multiply inputs by slopes and add the intercept."
+      }
+    },
+    "logistic-21": {
+      "name": {
+        "zh": "概率转换",
+        "en": "Probability conversion"
+      },
+      "hint": {
+        "zh": "先按本问的顾客身份算 η，再代入 1/(1+exp(−η))。",
+        "en": "Score the customer specified in this part before applying the logistic function."
+      }
+    },
+    "odds-ratio-17": {
+      "name": {
+        "zh": "变换系数",
+        "en": "Transforming a coefficient"
+      },
+      "hint": {
+        "zh": "胜算比取指数，检验统计量则用系数除以标准误。",
+        "en": "Exponentiate for an odds ratio or divide by SE for a Wald statistic."
+      }
+    },
+    "odds-ratio-18": {
+      "name": {
+        "zh": "概率与区间",
+        "en": "Probability and intervals"
+      },
+      "hint": {
+        "zh": "由胜算求概率用 odds/(1+odds)。系数区间用 b±1.96SE。",
+        "en": "Convert odds to probability with odds/(1+odds). Use b±1.96SE for coefficient bounds."
+      }
+    },
+    "odds-ratio-20": {
+      "name": {
+        "zh": "变换系数",
+        "en": "Transforming a coefficient"
+      },
+      "hint": {
+        "zh": "胜算比取指数，检验统计量则用系数除以标准误。",
+        "en": "Exponentiate for an odds ratio or divide by SE for a Wald statistic."
+      }
+    },
+    "odds-ratio-21": {
+      "name": {
+        "zh": "概率与区间",
+        "en": "Probability and intervals"
+      },
+      "hint": {
+        "zh": "由胜算求概率用 odds/(1+odds)。系数区间用 b±1.96SE。",
+        "en": "Convert odds to probability with odds/(1+odds). Use b±1.96SE for coefficient bounds."
+      }
+    },
+    "time-series-17": {
+      "name": {
+        "zh": "计算预测",
+        "en": "Forecasting"
+      },
+      "hint": {
+        "zh": "先确认用等权平均还是按 α 修正旧预测。",
+        "en": "Check whether to average equally or update using alpha."
+      }
+    },
+    "time-series-18": {
+      "name": {
+        "zh": "更新预测",
+        "en": "Updating a forecast"
+      },
+      "hint": {
+        "zh": "只保留窗口内的数据，平滑时从上一问预测出发。",
+        "en": "Use only the requested window. For smoothing carry forward the previous forecast."
+      }
+    },
+    "time-series-20": {
+      "name": {
+        "zh": "计算预测",
+        "en": "Forecasting"
+      },
+      "hint": {
+        "zh": "先确认用等权平均还是按 α 修正旧预测。",
+        "en": "Check whether to average equally or update using alpha."
+      }
+    },
+    "time-series-21": {
+      "name": {
+        "zh": "更新预测",
+        "en": "Updating a forecast"
+      },
+      "hint": {
+        "zh": "只保留窗口内的数据，平滑时从上一问预测出发。",
+        "en": "Use only the requested window. For smoothing carry forward the previous forecast."
+      }
+    },
+    "linear-program-17": {
+      "name": {
+        "zh": "识别数量",
+        "en": "Identifying quantities"
+      },
+      "hint": {
+        "zh": "先算每种产品的贡献或耗用量，再检查资源余额。",
+        "en": "Calculate contributions or resource use by product before checking the balance."
+      }
+    },
+    "linear-program-18": {
+      "name": {
+        "zh": "代入方案",
+        "en": "Evaluating a plan"
+      },
+      "hint": {
+        "zh": "按每种产品的数量乘对应单价或用量，核对单位。",
+        "en": "Multiply each quantity by the corresponding rate and check units."
+      }
+    },
+    "linear-program-20": {
+      "name": {
+        "zh": "识别数量",
+        "en": "Identifying quantities"
+      },
+      "hint": {
+        "zh": "先算每种产品的贡献或耗用量，再检查资源余额。",
+        "en": "Calculate contributions or resource use by product before checking the balance."
+      }
+    },
+    "linear-program-21": {
+      "name": {
+        "zh": "代入方案",
+        "en": "Evaluating a plan"
+      },
+      "hint": {
+        "zh": "按每种产品的数量乘对应单价或用量，核对单位。",
+        "en": "Multiply each quantity by the corresponding rate and check units."
+      }
+    },
+    "feasible-region-17": {
+      "name": {
+        "zh": "求顶点",
+        "en": "Finding a vertex"
+      },
+      "hint": {
+        "zh": "将两条有效边界联立，并核对非负条件。",
+        "en": "Solve the two active boundaries together and check nonnegativity."
+      }
+    },
+    "feasible-region-18": {
+      "name": {
+        "zh": "验证最优值",
+        "en": "Verifying optimality"
+      },
+      "hint": {
+        "zh": "把顶点代入目标函数，与其他可行顶点比较。",
+        "en": "Evaluate the objective at the corner and compare with other feasible vertices."
+      }
+    },
+    "feasible-region-20": {
+      "name": {
+        "zh": "求顶点",
+        "en": "Finding a vertex"
+      },
+      "hint": {
+        "zh": "将两条有效边界联立，并核对非负条件。",
+        "en": "Solve the two active boundaries together and check nonnegativity."
+      }
+    },
+    "feasible-region-21": {
+      "name": {
+        "zh": "验证最优值",
+        "en": "Verifying optimality"
+      },
+      "hint": {
+        "zh": "把顶点代入目标函数，与其他可行顶点比较。",
+        "en": "Evaluate the objective at the corner and compare with other feasible vertices."
+      }
+    },
+    "shadow-price-17": {
+      "name": {
+        "zh": "约束余量",
+        "en": "Capacity limits"
+      },
+      "hint": {
+        "zh": "有效区间从当前上限向两侧延伸。松弛量是上限与用量的差。",
+        "en": "Extend the current limit by its allowances. Slack is unused capacity."
+      }
+    },
+    "shadow-price-18": {
+      "name": {
+        "zh": "资源增量",
+        "en": "Marginal resource value"
+      },
+      "hint": {
+        "zh": "未用尽的资源先消耗余量。额外购买时从收益中扣掉费用。",
+        "en": "Use spare capacity first. Deduct the purchase cost from any extra profit."
+      }
+    },
+    "shadow-price-20": {
+      "name": {
+        "zh": "约束余量",
+        "en": "Capacity limits"
+      },
+      "hint": {
+        "zh": "有效区间从当前上限向两侧延伸。松弛量是上限与用量的差。",
+        "en": "Extend the current limit by its allowances. Slack is unused capacity."
+      }
+    },
+    "shadow-price-21": {
+      "name": {
+        "zh": "资源增量",
+        "en": "Marginal resource value"
+      },
+      "hint": {
+        "zh": "未用尽的资源先消耗余量。额外购买时从收益中扣掉费用。",
+        "en": "Use spare capacity first. Deduct the purchase cost from any extra profit."
+      }
+    },
+    "review-decision-17": {
+      "name": {
+        "zh": "期望值",
+        "en": "Expected value"
+      },
+      "hint": {
+        "zh": "加权时损失记负。二项计数的期望为 np。",
+        "en": "Weight losses negatively. A binomial count has mean np."
+      }
+    },
+    "review-decision-18": {
+      "name": {
+        "zh": "比较与波动",
+        "en": "Comparison and dispersion"
+      },
+      "hint": {
+        "zh": "比较方案用期望差。二项方差用 np(1−p)。",
+        "en": "Compare expected payoffs by subtraction. Binomial variance is np(1−p)."
+      }
+    },
+    "review-decision-20": {
+      "name": {
+        "zh": "期望值",
+        "en": "Expected value"
+      },
+      "hint": {
+        "zh": "加权时损失记负。二项计数的期望为 np。",
+        "en": "Weight losses negatively. A binomial count has mean np."
+      }
+    },
+    "review-decision-21": {
+      "name": {
+        "zh": "比较与波动",
+        "en": "Comparison and dispersion"
+      },
+      "hint": {
+        "zh": "比较方案用期望差。二项方差用 np(1−p)。",
+        "en": "Compare expected payoffs by subtraction. Binomial variance is np(1−p)."
+      }
+    },
+    "review-inference-17": {
+      "name": {
+        "zh": "标准误与检验",
+        "en": "SE and testing"
+      },
+      "hint": {
+        "zh": "标准差除以根号 n 得到均值的标准误，t 检验还需要 n−1 个自由度。",
+        "en": "Divide SD by the square root of n. A one-sample t test uses n−1 degrees of freedom."
+      }
+    },
+    "review-inference-18": {
+      "name": {
+        "zh": "误差界",
+        "en": "Margin of error"
+      },
+      "hint": {
+        "zh": "临界值乘标准误是半宽，再按要求求端点。",
+        "en": "Multiply the critical value by SE for the half-width, then form endpoints if requested."
+      }
+    },
+    "review-inference-20": {
+      "name": {
+        "zh": "标准误与检验",
+        "en": "SE and testing"
+      },
+      "hint": {
+        "zh": "标准差除以根号 n 得到均值的标准误，t 检验还需要 n−1 个自由度。",
+        "en": "Divide SD by the square root of n. A one-sample t test uses n−1 degrees of freedom."
+      }
+    },
+    "review-inference-21": {
+      "name": {
+        "zh": "误差界",
+        "en": "Margin of error"
+      },
+      "hint": {
+        "zh": "临界值乘标准误是半宽，再按要求求端点。",
+        "en": "Multiply the critical value by SE for the half-width, then form endpoints if requested."
+      }
+    },
+    "review-anova-17": {
+      "name": {
+        "zh": "读取回归输出",
+        "en": "Reading regression output"
+      },
+      "hint": {
+        "zh": "残差均方用 SSE 除以残差自由度。系数 t 值用估计值除以本行标准误。",
+        "en": "Divide SSE by residual df for MSE. For t divide the estimate by its SE."
+      }
+    },
+    "review-anova-18": {
+      "name": {
+        "zh": "整体与单项",
+        "en": "Joint and individual inference"
+      },
+      "hint": {
+        "zh": "F 是两个均方的比。单项区间用系数加减临界值乘标准误。",
+        "en": "F is a ratio of mean squares. A coefficient interval uses the estimate plus or minus the critical value times SE."
+      }
+    },
+    "review-anova-20": {
+      "name": {
+        "zh": "读取回归输出",
+        "en": "Reading regression output"
+      },
+      "hint": {
+        "zh": "残差均方用 SSE 除以残差自由度。系数 t 值用估计值除以本行标准误。",
+        "en": "Divide SSE by residual df for MSE. For t divide the estimate by its SE."
+      }
+    },
+    "review-anova-21": {
+      "name": {
+        "zh": "整体与单项",
+        "en": "Joint and individual inference"
+      },
+      "hint": {
+        "zh": "F 是两个均方的比。单项区间用系数加减临界值乘标准误。",
+        "en": "F is a ratio of mean squares. A coefficient interval uses the estimate plus or minus the critical value times SE."
+      }
+    },
+    "reverse-logit-17": {
+      "name": {
+        "zh": "概率转胜算",
+        "en": "From probability to odds"
+      },
+      "hint": {
+        "zh": "先算 p/(1−p)，题目问对数时再取 ln。",
+        "en": "Compute p/(1−p), then take ln if log odds are requested."
+      }
+    },
+    "reverse-logit-18": {
+      "name": {
+        "zh": "解线性方程",
+        "en": "Solve for the input"
+      },
+      "hint": {
+        "zh": "对数胜算减截距后除以斜率。负斜率会改变不等号方向。",
+        "en": "Subtract the intercept from log odds and divide by the slope. Reverse inequalities for a negative slope."
+      }
+    },
+    "reverse-logit-20": {
+      "name": {
+        "zh": "概率转胜算",
+        "en": "From probability to odds"
+      },
+      "hint": {
+        "zh": "先算 p/(1−p)，题目问对数时再取 ln。",
+        "en": "Compute p/(1−p), then take ln if log odds are requested."
+      }
+    },
+    "reverse-logit-21": {
+      "name": {
+        "zh": "解线性方程",
+        "en": "Solve for the input"
+      },
+      "hint": {
+        "zh": "对数胜算减截距后除以斜率。负斜率会改变不等号方向。",
+        "en": "Subtract the intercept from log odds and divide by the slope. Reverse inequalities for a negative slope."
+      }
+    },
+    "review-solver-17": {
+      "name": {
+        "zh": "资源报告",
+        "en": "Capacity report"
+      },
+      "hint": {
+        "zh": "上限减用量得余量。允许范围内的毛收益增量等于影子价格乘新增量。",
+        "en": "Subtract use from the cap for slack. In range, multiply the shadow price by extra units for gross improvement."
+      }
+    },
+    "review-solver-18": {
+      "name": {
+        "zh": "调整计划",
+        "en": "Adjusting the plan"
+      },
+      "hint": {
+        "zh": "重新核对剩余容量或从毛增益扣除购买成本。",
+        "en": "Recheck spare capacity or deduct the purchase cost from gross gains."
+      }
+    },
+    "review-solver-20": {
+      "name": {
+        "zh": "资源报告",
+        "en": "Capacity report"
+      },
+      "hint": {
+        "zh": "上限减用量得余量。允许范围内的毛收益增量等于影子价格乘新增量。",
+        "en": "Subtract use from the cap for slack. In range, multiply the shadow price by extra units for gross improvement."
+      }
+    },
+    "review-solver-21": {
+      "name": {
+        "zh": "调整计划",
+        "en": "Adjusting the plan"
+      },
+      "hint": {
+        "zh": "重新核对剩余容量或从毛增益扣除购买成本。",
+        "en": "Recheck spare capacity or deduct the purchase cost from gross gains."
+      }
     }
   },
   "exercises": {
@@ -6936,6 +7376,894 @@
             "work": {
               "zh": "不同意。一次高估和一次低估刚好抵消，每周仍差50千元，平均绝对百分比误差约66.67%。",
               "en": "No. Opposite errors cancel. Each forecast misses by 50 thousand and MAPE is about 66.67%."
+            }
+          }
+        ]
+      }
+    ],
+    "logistic": [
+      {
+        "id": "hw-logistic-1",
+        "source": "Lecture 11 · pp. 9–37",
+        "extension": true,
+        "prompt": {
+          "zh": "门店预测续费，η=−2+0.5x，x 为到店次数。顾客来过4次。",
+          "en": "A shop models renewal as η=−2+0.5x. A customer made four visits."
+        },
+        "parts": [
+          {
+            "skill": "logistic-17",
+            "prompt": {
+              "zh": "求得分。",
+              "en": "Find the score."
+            },
+            "answer": [
+              0
+            ],
+            "work": {
+              "zh": "−2+0.5×4=0",
+              "en": "−2+0.5×4=0"
+            }
+          },
+          {
+            "skill": "logistic-18",
+            "prompt": {
+              "zh": "求续费概率。",
+              "en": "Find the renewal probability."
+            },
+            "answer": [
+              0.5
+            ],
+            "work": {
+              "zh": "1/(1+exp(0))=0.5",
+              "en": "1/(1+exp(0))=0.5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-logistic-2",
+        "source": "Lecture 11 · pp. 9–37",
+        "extension": true,
+        "prompt": {
+          "zh": "持卡 D=1，无卡 D=0。领券得分 η=−1+2D。",
+          "en": "Coupon score η=−1+2D where D=1 for members and 0 otherwise."
+        },
+        "parts": [
+          {
+            "skill": "logistic-20",
+            "prompt": {
+              "zh": "求持卡人的得分。",
+              "en": "Score a member."
+            },
+            "answer": [
+              1
+            ],
+            "work": {
+              "zh": "−1+2×1=1",
+              "en": "−1+2×1=1"
+            }
+          },
+          {
+            "skill": "logistic-21",
+            "prompt": {
+              "zh": "求无卡者领券概率。",
+              "en": "Find the nonmember probability."
+            },
+            "answer": [
+              0.26894142
+            ],
+            "work": {
+              "zh": "1/(1+exp(1))",
+              "en": "1/(1+exp(1))"
+            }
+          }
+        ]
+      }
+    ],
+    "odds-ratio": [
+      {
+        "id": "hw-odds-ratio-1",
+        "source": "Lecture 11 · pp. 24–35",
+        "extension": true,
+        "prompt": {
+          "zh": "电商会员的复购系数为 ln(2)，无会员时复购率为20%。其他条件相同。",
+          "en": "Membership has coefficient ln(2). Nonmembers repeat at 20%. Hold other factors fixed."
+        },
+        "parts": [
+          {
+            "skill": "odds-ratio-17",
+            "prompt": {
+              "zh": "求会员胜算比。",
+              "en": "Find the odds ratio."
+            },
+            "answer": [
+              2
+            ],
+            "work": {
+              "zh": "exp(ln 2)=2",
+              "en": "exp(ln 2)=2"
+            }
+          },
+          {
+            "skill": "odds-ratio-18",
+            "prompt": {
+              "zh": "求会员复购概率。",
+              "en": "Find member probability."
+            },
+            "answer": [
+              0.33333333
+            ],
+            "work": {
+              "zh": "0.2/0.8×2=0.5 ⇒ 0.5/1.5=1/3",
+              "en": "0.2/0.8×2=0.5 ⇒ 0.5/1.5=1/3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-odds-ratio-2",
+        "source": "Lecture 11 · pp. 24–35",
+        "extension": true,
+        "prompt": {
+          "zh": "某广告系数0.6，标准误0.2。",
+          "en": "An ad coefficient is 0.6 with SE 0.2."
+        },
+        "parts": [
+          {
+            "skill": "odds-ratio-20",
+            "prompt": {
+              "zh": "计算零值检验的 z。",
+              "en": "Compute z against zero."
+            },
+            "answer": [
+              3
+            ],
+            "work": {
+              "zh": "0.6/0.2=3",
+              "en": "0.6/0.2=3"
+            }
+          },
+          {
+            "skill": "odds-ratio-21",
+            "prompt": {
+              "zh": "求系数95%区间下、上限。",
+              "en": "Find both 95% coefficient bounds."
+            },
+            "answer": [
+              0.208,
+              0.992
+            ],
+            "work": {
+              "zh": "0.6±1.96×0.2",
+              "en": "0.6±1.96×0.2"
+            }
+          }
+        ]
+      }
+    ],
+    "time-series": [
+      {
+        "id": "hw-time-series-1",
+        "source": "Lecture 11 · pp. 42–50",
+        "extension": true,
+        "prompt": {
+          "zh": "咖啡店近三天销量为60、90、120杯。",
+          "en": "A café sold 60, 90 and 120 cups in the last three days."
+        },
+        "parts": [
+          {
+            "skill": "time-series-17",
+            "prompt": {
+              "zh": "求明天的三日移动平均预测。",
+              "en": "Forecast with three days."
+            },
+            "answer": [
+              90
+            ],
+            "work": {
+              "zh": "270/3=90",
+              "en": "270/3=90"
+            }
+          },
+          {
+            "skill": "time-series-18",
+            "prompt": {
+              "zh": "改用两日窗口，重新计算。",
+              "en": "Repeat with two days."
+            },
+            "answer": [
+              105
+            ],
+            "work": {
+              "zh": "(90+120)/2=105",
+              "en": "(90+120)/2=105"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-time-series-2",
+        "source": "Lecture 11 · pp. 42–50",
+        "extension": true,
+        "prompt": {
+          "zh": "配送站本期预测200单，实际160单，α=0.25。",
+          "en": "A depot expected 200 orders and received 160. Use α=0.25."
+        },
+        "parts": [
+          {
+            "skill": "time-series-20",
+            "prompt": {
+              "zh": "求下期预测。",
+              "en": "Forecast next period."
+            },
+            "answer": [
+              190
+            ],
+            "work": {
+              "zh": "200+0.25×(160−200)",
+              "en": "200+0.25×(160−200)"
+            }
+          },
+          {
+            "skill": "time-series-21",
+            "prompt": {
+              "zh": "若下期实际230单，再向前预测一期。",
+              "en": "If 230 arrive next period, forecast once more."
+            },
+            "answer": [
+              200
+            ],
+            "work": {
+              "zh": "190+0.25×(230−190)",
+              "en": "190+0.25×(230−190)"
+            }
+          }
+        ]
+      }
+    ],
+    "linear-program": [
+      {
+        "id": "hw-linear-program-1",
+        "source": "Lecture 12 · pp. 4–20",
+        "extension": true,
+        "prompt": {
+          "zh": "礼盒 A、B 每盒贡献30、20元，各用2、1米彩带。计划做8盒 A、10盒 B，备有30米。",
+          "en": "Boxes A and B earn 30 and 20 yuan and require 2 and 1 metres of ribbon. Plan 8 A and 10 B with 30 metres available."
+        },
+        "parts": [
+          {
+            "skill": "linear-program-17",
+            "prompt": {
+              "zh": "求总贡献。",
+              "en": "Calculate total contribution."
+            },
+            "answer": [
+              440
+            ],
+            "work": {
+              "zh": "30×8+20×10",
+              "en": "30×8+20×10"
+            }
+          },
+          {
+            "skill": "linear-program-18",
+            "prompt": {
+              "zh": "剩几米彩带？",
+              "en": "Find spare ribbon in metres."
+            },
+            "answer": [
+              4
+            ],
+            "work": {
+              "zh": "30−(2×8+10)",
+              "en": "30−(2×8+10)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-linear-program-2",
+        "source": "Lecture 12 · pp. 4–20",
+        "extension": true,
+        "prompt": {
+          "zh": "两款饮料每升利润6和5元，用果汁0.4和0.2升。果汁共10升，第二款固定生产20升，其他资源充足。",
+          "en": "Two drinks earn 6 and 5 yuan per litre and use 0.4 and 0.2 litres of juice. With 10 litres of juice, fix drink B at 20 litres. No other limits apply."
+        },
+        "parts": [
+          {
+            "skill": "linear-program-20",
+            "prompt": {
+              "zh": "第一款最多生产几升？",
+              "en": "Find maximum litres of A."
+            },
+            "answer": [
+              15
+            ],
+            "work": {
+              "zh": "(10−0.2×20)/0.4",
+              "en": "(10−0.2×20)/0.4"
+            }
+          },
+          {
+            "skill": "linear-program-21",
+            "prompt": {
+              "zh": "此时总利润是多少元？",
+              "en": "Compute profit in yuan."
+            },
+            "answer": [
+              190
+            ],
+            "work": {
+              "zh": "6×15+5×20",
+              "en": "6×15+5×20"
+            }
+          }
+        ]
+      }
+    ],
+    "feasible-region": [
+      {
+        "id": "hw-feasible-region-1",
+        "source": "Lecture 12 · pp. 21–35",
+        "extension": true,
+        "prompt": {
+          "zh": "工坊最大化 3x+2y，限制 x+y≤8、x≤5、x,y≥0。",
+          "en": "A workshop maximises 3x+2y with x+y≤8, x≤5 and nonnegative outputs."
+        },
+        "parts": [
+          {
+            "skill": "feasible-region-17",
+            "prompt": {
+              "zh": "依次填最优 x、y。",
+              "en": "Give optimal x and y."
+            },
+            "answer": [
+              5,
+              3
+            ],
+            "work": {
+              "zh": "Z=2(x+y)+x≤16+5 ⇒ x=5, y=3",
+              "en": "Z=2(x+y)+x≤16+5 ⇒ x=5, y=3"
+            }
+          },
+          {
+            "skill": "feasible-region-18",
+            "prompt": {
+              "zh": "求最大利润。",
+              "en": "Find maximum profit."
+            },
+            "answer": [
+              21
+            ],
+            "work": {
+              "zh": "3×5+2×3",
+              "en": "3×5+2×3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-feasible-region-2",
+        "source": "Lecture 12 · pp. 21–35",
+        "extension": true,
+        "prompt": {
+          "zh": "车间最大化 5x+4y，限制 2x+y≤14、x+y≤9，产量非负。",
+          "en": "Maximise 5x+4y under 2x+y≤14 and x+y≤9 with nonnegative production."
+        },
+        "parts": [
+          {
+            "skill": "feasible-region-20",
+            "prompt": {
+              "zh": "求两条约束边界交点 x、y。",
+              "en": "Find the crossing x and y."
+            },
+            "answer": [
+              5,
+              4
+            ],
+            "work": {
+              "zh": "x=14−9=5, y=9−5=4",
+              "en": "x=14−9=5, y=9−5=4"
+            }
+          },
+          {
+            "skill": "feasible-region-21",
+            "prompt": {
+              "zh": "求最优目标值。",
+              "en": "Find the optimum."
+            },
+            "answer": [
+              41
+            ],
+            "work": {
+              "zh": "Z=(2x+y)+3(x+y)≤14+27=41",
+              "en": "Z=(2x+y)+3(x+y)≤14+27=41"
+            }
+          }
+        ]
+      }
+    ],
+    "shadow-price": [
+      {
+        "id": "hw-shadow-price-1",
+        "source": "Lecture 12 · pp. 36–65",
+        "extension": true,
+        "prompt": {
+          "zh": "工厂工时上限100，影子价格12元，允许增加8、减少5。拟多买6小时，每小时9元。",
+          "en": "Hours are capped at 100 with a shadow price of 12 yuan, allowable increase 8 and decrease 5. Buy six hours at 9 each."
+        },
+        "parts": [
+          {
+            "skill": "shadow-price-17",
+            "prompt": {
+              "zh": "求有效范围的两端。",
+              "en": "Give both endpoints."
+            },
+            "answer": [
+              95,
+              108
+            ],
+            "work": {
+              "zh": "100−5, 100+8",
+              "en": "100−5, 100+8"
+            }
+          },
+          {
+            "skill": "shadow-price-18",
+            "prompt": {
+              "zh": "求净利润增量。",
+              "en": "Find net gain."
+            },
+            "answer": [
+              18
+            ],
+            "work": {
+              "zh": "(12−9)×6",
+              "en": "(12−9)×6"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-shadow-price-2",
+        "source": "Lecture 12 · pp. 36–65",
+        "extension": true,
+        "prompt": {
+          "zh": "仓库限量80，最优方案使用72。其他条件不变。",
+          "en": "A warehouse holds 80 units and the optimum uses 72. All else stays fixed."
+        },
+        "parts": [
+          {
+            "skill": "shadow-price-20",
+            "prompt": {
+              "zh": "松弛量是多少？",
+              "en": "Find slack."
+            },
+            "answer": [
+              8
+            ],
+            "work": {
+              "zh": "80−72",
+              "en": "80−72"
+            }
+          },
+          {
+            "skill": "shadow-price-21",
+            "prompt": {
+              "zh": "若上限降至75，最优利润变化多少？",
+              "en": "Find the profit change at a cap of 75."
+            },
+            "answer": [
+              0
+            ],
+            "work": {
+              "zh": "72≤75 ⇒ ΔZ=0",
+              "en": "72≤75 ⇒ ΔZ=0"
+            }
+          }
+        ]
+      }
+    ],
+    "review-decision": [
+      {
+        "id": "hw-review-decision-1",
+        "source": "Lecture 13 · pp. 4–11",
+        "extension": true,
+        "prompt": {
+          "zh": "商户投标，四成赢得800元，落标损失100元。也可直接接200元订单。",
+          "en": "A bid yields 800 with probability 0.4 and loses 100 otherwise. A sure order pays 200."
+        },
+        "parts": [
+          {
+            "skill": "review-decision-17",
+            "prompt": {
+              "zh": "求投标期望净收益。",
+              "en": "Find expected bid payoff."
+            },
+            "answer": [
+              260
+            ],
+            "work": {
+              "zh": "0.4×800−0.6×100",
+              "en": "0.4×800−0.6×100"
+            }
+          },
+          {
+            "skill": "review-decision-18",
+            "prompt": {
+              "zh": "投标比固定单多多少期望收入？",
+              "en": "Find the expected advantage."
+            },
+            "answer": [
+              60
+            ],
+            "work": {
+              "zh": "260−200",
+              "en": "260−200"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-review-decision-2",
+        "source": "Lecture 13 · pp. 4–11",
+        "extension": true,
+        "prompt": {
+          "zh": "独立访问20人，每人购买概率0.3。",
+          "en": "Each of 20 independent prospects buys with probability 0.3."
+        },
+        "parts": [
+          {
+            "skill": "review-decision-20",
+            "prompt": {
+              "zh": "购买人数的均值是多少？",
+              "en": "Find the mean count."
+            },
+            "answer": [
+              6
+            ],
+            "work": {
+              "zh": "20×0.3",
+              "en": "20×0.3"
+            }
+          },
+          {
+            "skill": "review-decision-21",
+            "prompt": {
+              "zh": "购买人数的方差是多少？",
+              "en": "Find the variance."
+            },
+            "answer": [
+              4.2
+            ],
+            "work": {
+              "zh": "20×0.3×0.7",
+              "en": "20×0.3×0.7"
+            }
+          }
+        ]
+      }
+    ],
+    "review-inference": [
+      {
+        "id": "hw-review-inference-1",
+        "source": "Lecture 13 · pp. 11–20",
+        "extension": true,
+        "prompt": {
+          "zh": "随机独立抽100袋，均值502克，已知总体标准差10克。取95%临界值1.96。",
+          "en": "100 independent bags average 502 g with known SD 10. Use 1.96 for 95%."
+        },
+        "parts": [
+          {
+            "skill": "review-inference-17",
+            "prompt": {
+              "zh": "求标准误。",
+              "en": "Find SE."
+            },
+            "answer": [
+              1
+            ],
+            "work": {
+              "zh": "10/√100",
+              "en": "10/√100"
+            }
+          },
+          {
+            "skill": "review-inference-18",
+            "prompt": {
+              "zh": "求均值区间两端。",
+              "en": "Give mean interval bounds."
+            },
+            "answer": [
+              500.04,
+              503.96
+            ],
+            "work": {
+              "zh": "502±1.96×1",
+              "en": "502±1.96×1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-review-inference-2",
+        "source": "Lecture 13 · pp. 11–20",
+        "extension": true,
+        "prompt": {
+          "zh": "正态总体独立随机抽16件，均值28，样本标准差4，双侧检验均值为30。",
+          "en": "A normal sample of 16 has mean 28 and sample SD 4. Test a mean of 30 two-sided."
+        },
+        "parts": [
+          {
+            "skill": "review-inference-20",
+            "prompt": {
+              "zh": "求 t 和自由度。",
+              "en": "Give t and degrees of freedom."
+            },
+            "answer": [
+              -2,
+              15
+            ],
+            "work": {
+              "zh": "(28−30)/(4/4)=−2, df=15",
+              "en": "(28−30)/(4/4)=−2, df=15"
+            }
+          },
+          {
+            "skill": "review-inference-21",
+            "prompt": {
+              "zh": "取临界值2.131，求95%区间半宽。",
+              "en": "Use 2.131 for the 95% margin."
+            },
+            "answer": [
+              2.131
+            ],
+            "work": {
+              "zh": "2.131×4/√16",
+              "en": "2.131×4/√16"
+            }
+          }
+        ]
+      }
+    ],
+    "review-anova": [
+      {
+        "id": "hw-review-anova-1",
+        "source": "Lecture 13 · pp. 25–36",
+        "extension": true,
+        "prompt": {
+          "zh": "门店回归含截距，n=33，k=2，SSR=300，SSE=150。",
+          "en": "A store model with intercept has n=33, k=2, SSR=300 and SSE=150."
+        },
+        "parts": [
+          {
+            "skill": "review-anova-17",
+            "prompt": {
+              "zh": "求残差自由度与均方。",
+              "en": "Find residual df and MS."
+            },
+            "answer": [
+              30,
+              5
+            ],
+            "work": {
+              "zh": "33−2−1=30, 150/30=5",
+              "en": "33−2−1=30, 150/30=5"
+            }
+          },
+          {
+            "skill": "review-anova-18",
+            "prompt": {
+              "zh": "求整体 F。",
+              "en": "Find overall F."
+            },
+            "answer": [
+              30
+            ],
+            "work": {
+              "zh": "(300/2)/5",
+              "en": "(300/2)/5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-review-anova-2",
+        "source": "Lecture 13 · pp. 25–36",
+        "extension": true,
+        "prompt": {
+          "zh": "某回归广告系数为−3，标准误1，95%双侧临界值2.1。",
+          "en": "An advertising slope is −3 with SE 1 and 95% critical value 2.1."
+        },
+        "parts": [
+          {
+            "skill": "review-anova-20",
+            "prompt": {
+              "zh": "求检验系数为零的 t。",
+              "en": "Find t against zero."
+            },
+            "answer": [
+              -3
+            ],
+            "work": {
+              "zh": "−3/1",
+              "en": "−3/1"
+            }
+          },
+          {
+            "skill": "review-anova-21",
+            "prompt": {
+              "zh": "给出区间下限和上限。",
+              "en": "Find both interval bounds."
+            },
+            "answer": [
+              -5.1,
+              -0.9
+            ],
+            "work": {
+              "zh": "−3±2.1",
+              "en": "−3±2.1"
+            }
+          }
+        ]
+      }
+    ],
+    "reverse-logit": [
+      {
+        "id": "hw-reverse-logit-1",
+        "source": "Lecture 13 · pp. 38–46",
+        "extension": true,
+        "prompt": {
+          "zh": "续约模型 η=−3+0.6x，目标概率50%。",
+          "en": "Renewal score η=−3+0.6x. Target 50%."
+        },
+        "parts": [
+          {
+            "skill": "reverse-logit-17",
+            "prompt": {
+              "zh": "目标对数胜算是多少？",
+              "en": "Find target log odds."
+            },
+            "answer": [
+              0
+            ],
+            "work": {
+              "zh": "ln(0.5/0.5)=0",
+              "en": "ln(0.5/0.5)=0"
+            }
+          },
+          {
+            "skill": "reverse-logit-18",
+            "prompt": {
+              "zh": "求 x。",
+              "en": "Solve for x."
+            },
+            "answer": [
+              5
+            ],
+            "work": {
+              "zh": "3/0.6",
+              "en": "3/0.6"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-reverse-logit-2",
+        "source": "Lecture 13 · pp. 38–46",
+        "extension": true,
+        "prompt": {
+          "zh": "流失模型 η=2−x，要求流失率不超过20%。",
+          "en": "Churn score η=2−x. Target churn at most 20%."
+        },
+        "parts": [
+          {
+            "skill": "reverse-logit-20",
+            "prompt": {
+              "zh": "临界胜算是多少？",
+              "en": "Find the boundary odds."
+            },
+            "answer": [
+              0.25
+            ],
+            "work": {
+              "zh": "0.2/0.8",
+              "en": "0.2/0.8"
+            }
+          },
+          {
+            "skill": "reverse-logit-21",
+            "prompt": {
+              "zh": "求 x 最小值。",
+              "en": "Find minimum x."
+            },
+            "answer": [
+              3.38629436
+            ],
+            "work": {
+              "zh": "2−x≤ln(0.25) ⇒ x≥2+ln(4)",
+              "en": "2−x≤ln(0.25) ⇒ x≥2+ln(4)"
+            }
+          }
+        ]
+      }
+    ],
+    "review-solver": [
+      {
+        "id": "hw-review-solver-1",
+        "source": "Lecture 13 · pp. 48–53",
+        "extension": true,
+        "prompt": {
+          "zh": "报告中某材料上限60，实际用量54，拟减少4单位。",
+          "en": "A material has RHS 60 and final usage 54. Cut capacity by four."
+        },
+        "parts": [
+          {
+            "skill": "review-solver-17",
+            "prompt": {
+              "zh": "求原松弛量。",
+              "en": "Find initial slack."
+            },
+            "answer": [
+              6
+            ],
+            "work": {
+              "zh": "60−54",
+              "en": "60−54"
+            }
+          },
+          {
+            "skill": "review-solver-18",
+            "prompt": {
+              "zh": "求减少后的松弛量。",
+              "en": "Find remaining slack."
+            },
+            "answer": [
+              2
+            ],
+            "work": {
+              "zh": "60−4−54",
+              "en": "60−4−54"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hw-review-solver-2",
+        "source": "Lecture 13 · pp. 48–53",
+        "extension": true,
+        "prompt": {
+          "zh": "设备影子价格40，允许增加3，现可用每单位50的价格加购2单位。",
+          "en": "Equipment has a shadow price of 40 and allowable increase 3. Two units cost 50 each."
+        },
+        "parts": [
+          {
+            "skill": "review-solver-20",
+            "prompt": {
+              "zh": "加购后未扣费用的最优利润增加多少？",
+              "en": "Find the gross improvement."
+            },
+            "answer": [
+              80
+            ],
+            "work": {
+              "zh": "40×2",
+              "en": "40×2"
+            }
+          },
+          {
+            "skill": "review-solver-21",
+            "prompt": {
+              "zh": "扣除费用，净变化多少？保留正负号。",
+              "en": "Find signed net change."
+            },
+            "answer": [
+              -20
+            ],
+            "work": {
+              "zh": "80−50×2=−20",
+              "en": "80−50×2=−20"
             }
           }
         ]

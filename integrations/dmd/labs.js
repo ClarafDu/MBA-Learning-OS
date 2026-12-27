@@ -2,6 +2,9 @@ import {mean,variance,normalCDF,binomial,bayes,sampleMeans,confidenceIntervals,c
 const f=(x,d=3)=>Number(x).toFixed(d),pct=x=>x>0&&x<.0001?'<0.01%':x<1&&x>.9999?'>99.99%':(100*x).toFixed(2)+'%';
 const range=(name,z,e,min,max,step,value)=>({name,z,e,min,max,step,value});
 export const labInfo={
+logistic:{title:['消费额与用券概率','Spending and redemption'],ask:['同样的消费额，切换持卡状态会怎样？','What changes if the same shopper has a card?'],controls:[range('spend','消费额（千美元）','Spending ($000)',0,12,.1,2),range('card','持卡为1，无卡为0','Card 1, no card 0',0,1,1,0)]},
+gtc:{title:['钢材与最优生产计划','Steel and optimal production'],ask:['从27拉到29，观察扳手数量何时停止增加。','Move from 27 to 29. When does wrench output stop growing?'],controls:[range('steel','钢材上限','Steel limit',26,30,.1,27)]},
+
 regression:{title:['斜率与残差','Slope and residuals'],ask:['拖动斜率，观察同一组数据的残差和平方和。','Move the slope and compare residuals and their sum of squares.'],controls:[range('slope','斜率','Slope',0,3,.1,1)]},
 proportion:{title:['比例与一百格','Proportions in a hundred-grid'],ask:['先猜：20% 在一百格中占多少格？再拖动滑块。','Predict: how many of 100 cells represent 20%? Then move the slider.'],controls:[range('p','所占百分比','Percentage',0,100,1,20)]},
 spread:{title:['中心与波动','Center and spread'],ask:['先固定均值，增大间隔。哪些数在变，哪些不变？','Hold the center fixed and increase the spacing. What changes and what stays fixed?'],controls:[range('center','中心','Center',20,80,1,50),range('gap','相邻间隔','Spacing',1,12,1,6)]},
@@ -27,6 +30,28 @@ export function mountLab(el,id,language='zh'){
  el.innerHTML=`<div class="eyebrow">${I('先猜，再拖动，再解释','PREDICT · MOVE · EXPLAIN')}</div><h3>${I(...info.title)}</h3><p class="small">${I(...info.ask)}</p><div class="lab-grid">${info.controls.map(c=>`<label>${I(c.z,c.e)} <output data-output="${c.name}">${c.value}</output><input aria-label="${I(c.z,c.e)}" data-param="${c.name}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></label>`).join('')}${info.select?`<label>${I(...info.select.label)}<br><select data-param="${info.select.name}" aria-label="${I(...info.select.label)}">${info.select.options.map(([v,z,e])=>`<option value="${v}" ${v===info.select.value?'selected':''}>${I(z,e)}</option>`).join('')}</select></label>`:''}</div>${['clt','ci'].includes(id)?`<button type="button" data-resample>${I('换一组模拟','Draw another simulation')}</button>`:''}<div class="animation-controls" role="group" aria-label="${I('动态演示控制','Animation controls')}"><div class="animation-buttons"><button type="button" data-play aria-pressed="false" class="primary">${I('播放演示','Play demo')}</button><button type="button" data-step>${I('单步','Step')}</button><button type="button" data-reset>${I('重置','Reset')}</button><label>${I('速度','Speed')}<select data-speed aria-label="${I('演示速度','Animation speed')}"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><div class="animation-progress"><progress data-progress max="60" value="0" aria-label="${I('演示进度','Animation progress')}"></progress><span data-frame></span></div><p class="animation-summary"></p><span class="sr-only" data-animation-status role="status"></span></div><div class="lab-drawing"></div><div class="lab-result" aria-live="polite"></div><p class="lab-note"></p>`;
  const totalFrames=()=>id==='binomial'?(Number(el.querySelector('[data-param="n"]').value)+1)*24:id==='ci'?80:60;
  const draw=()=>{const v={};el.querySelectorAll('[data-param]').forEach(input=>{v[input.dataset.param]=input.tagName==='SELECT'&&['tail'].includes(input.dataset.param)?input.value:Number(input.value);const o=el.querySelector(`[data-output="${input.dataset.param}"]`);if(o)o.textContent=input.value;});let chart='',result='',note='';
+ if(id==='logistic'){
+  const prob=x=>1/(1+Math.exp(2.146-.342*x-1.099*v.card));
+  const px=x=>60+40*x,py=y=>250-200*y,p=prob(v.spend);
+  const points=Array.from({length:121},(_,i)=>[px(i/10),py(prob(i/10))].join(',')).join(' ');
+  chart=svg(line(60,250,540,250)+line(60,50,60,250)+line(60,150,540,150,'#b7c8be','4 4')+
+   tx(18,155,'50%')+tx(18,57,'100%')+tx(58,273,'0')+tx(530,273,'12')+tx(200,273,I('消费额（千美元）','Spending ($000)'))+
+   `<polyline points="${points}" stroke="#174e58" fill="none" stroke-width="4"/>`+
+   line(px(v.spend),250,px(v.spend),py(p),'#c5873d')+`<circle cx="${px(v.spend)}" cy="${py(p)}" r="7" fill="#c5873d"/>`,I('Simmons 用券概率','Simmons redemption probability'));
+  result=`η = ${f(-2.146+.342*v.spend+1.099*v.card)} · p = ${pct(p)}`;
+  note=I('课件系数取三位小数。持卡使胜算约变为三倍，概率始终在0和1之间。','Rounded slide coefficients. A card roughly triples the odds while probability stays between zero and one.');
+ }
+ if(id==='gtc'){
+  const w=Math.min(15,2*(v.steel-21)),p=21-w;
+  const x=a=>65+29*a,y=b=>250-12*b;
+  const points=[[0,0],[0,16],[10/3,16],[7.5,13.5],[w,p],[15,Math.min(6,v.steel-22.5)],[15,0]].map(([a,b])=>[x(a),y(b)].join(',')).join(' ');
+  chart=svg(line(65,250,550,250)+line(65,250,65,48)+tx(45,58,'P')+tx(550,267,'W')+tx(50,268,'0')+tx(492,268,'15')+tx(36,65,'16')+
+   `<polygon points="${points}" fill="#dcece2" stroke="#174e58" stroke-width="3"/>`+
+   line(x((v.steel-16)/1.5),y(16),x(16),y(v.steel-24),'#c5873d')+
+   `<circle cx="${x(w)}" cy="${y(p)}" r="7" fill="#c5873d"/>`,I('绿色为可行域，橙点为最优方案','Feasible plans in green, optimum in orange'));
+  result=`W = ${f(w,1)} · P = ${f(p,1)} · Z = ${f(130*w+100*p,0)}`;
+  note=I('其余限制固定。钢材上限达到28.5后，扳手需求上限15生效，再买钢材不增加利润。','Other limits stay fixed. At 28.5 the wrench cap of 15 binds. More steel then adds no profit.');
+ }
  if(id==='regression'){
   const points=[[1,4],[2,5],[3,8]], slope=v.slope, intercept=17/3-2*slope;
   const px=x=>60+150*x,py=y=>245-21*y;

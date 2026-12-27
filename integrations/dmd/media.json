@@ -1109,6 +1109,201 @@
         }
       },
       "videoId": "7ArmBVF2dCs"
+    },
+    {
+      "id": "logit",
+      "url": "https://www.youtube.com/watch?v=vN5cNN2-HWE",
+      "title": {
+        "zh": "逻辑回归系数",
+        "en": "Logistic regression coefficients"
+      },
+      "kind": "video",
+      "provider": "StatQuest",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "看清系数如何改变对数胜算。",
+        "en": "Watch how a coefficient changes log odds."
+      },
+      "after": {
+        "zh": "优惠券到底有几成机会被使用？",
+        "en": "How likely is a coupon to be redeemed?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对视频检索结果与主题，未逐段试听。",
+        "en": "Topic checked against video listings. Playback not tested."
+      },
+      "verified": {
+        "date": "2026-12-27",
+        "status": {
+          "zh": "已核对视频检索结果与主题，未逐段试听。",
+          "en": "Topic checked against video listings. Playback not tested."
+        }
+      },
+      "videoId": "vN5cNN2-HWE"
+    },
+    {
+      "id": "smooth",
+      "url": "https://www.youtube.com/watch?v=FnUiLjvAJ3s",
+      "title": {
+        "zh": "移动平均与指数平滑",
+        "en": "Moving averages and exponential smoothing"
+      },
+      "kind": "video",
+      "provider": "YouTube",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "比较窗口与平滑系数的作用。",
+        "en": "Compare window size and smoothing weight."
+      },
+      "after": {
+        "zh": "明天的面包该烤多少？",
+        "en": "How much bread should we bake tomorrow?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对视频检索结果与主题，未逐段试听。",
+        "en": "Topic checked against video listings. Playback not tested."
+      },
+      "verified": {
+        "date": "2026-12-27",
+        "status": {
+          "zh": "已核对视频检索结果与主题，未逐段试听。",
+          "en": "Topic checked against video listings. Playback not tested."
+        }
+      },
+      "videoId": "FnUiLjvAJ3s"
+    },
+    {
+      "id": "graph",
+      "url": "https://www.youtube.com/watch?v=SN3zn4G8ekU",
+      "title": {
+        "zh": "线性规划图解法",
+        "en": "Graphical linear programming"
+      },
+      "kind": "video",
+      "provider": "YouTube",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "逐条画出约束，再找可行顶点。",
+        "en": "Draw each constraint and find feasible corners."
+      },
+      "after": {
+        "zh": "车间做多少扳手和钳子最赚钱？",
+        "en": "How many wrenches and pliers should a factory make?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对视频检索结果与主题，未逐段试听。",
+        "en": "Topic checked against video listings. Playback not tested."
+      },
+      "verified": {
+        "date": "2026-12-27",
+        "status": {
+          "zh": "已核对视频检索结果与主题，未逐段试听。",
+          "en": "Topic checked against video listings. Playback not tested."
+        }
+      },
+      "videoId": "SN3zn4G8ekU"
+    },
+    {
+      "id": "solver",
+      "url": "https://www.youtube.com/watch?v=6xa1x_Iqjzg",
+      "title": {
+        "zh": "用 Excel 规划求解",
+        "en": "Linear programming in Excel Solver"
+      },
+      "kind": "video",
+      "provider": "YouTube",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "对照目标、变量单元格和约束。",
+        "en": "Identify the objective, changing cells and constraints."
+      },
+      "after": {
+        "zh": "两条生产线都排满，利润就最高吗？",
+        "en": "Does filling two production lines maximise profit?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对视频检索结果与主题，未逐段试听。",
+        "en": "Topic checked against video listings. Playback not tested."
+      },
+      "verified": {
+        "date": "2026-12-27",
+        "status": {
+          "zh": "已核对视频检索结果与主题，未逐段试听。",
+          "en": "Topic checked against video listings. Playback not tested."
+        }
+      },
+      "videoId": "6xa1x_Iqjzg"
+    },
+    {
+      "id": "shadow",
+      "url": "https://www.youtube.com/watch?v=rACFwIt2szk",
+      "title": {
+        "zh": "线性规划敏感性分析",
+        "en": "Sensitivity analysis in linear programming"
+      },
+      "kind": "video",
+      "provider": "YouTube",
+      "language": {
+        "zh": "英语",
+        "en": "English"
+      },
+      "captions": {
+        "zh": "中文字幕未经核实。",
+        "en": "Chinese captions have not been verified."
+      },
+      "guide": {
+        "zh": "区分资源上限与目标系数变化。",
+        "en": "Distinguish capacity changes from profit changes."
+      },
+      "after": {
+        "zh": "多买一个单位的产能，值多少钱？",
+        "en": "What is one more unit of capacity worth?"
+      },
+      "teacherSource": null,
+      "verification": {
+        "zh": "已核对视频检索结果与主题，未逐段试听。",
+        "en": "Topic checked against video listings. Playback not tested."
+      },
+      "verified": {
+        "date": "2026-12-27",
+        "status": {
+          "zh": "已核对视频检索结果与主题，未逐段试听。",
+          "en": "Topic checked against video listings. Playback not tested."
+        }
+      },
+      "videoId": "rACFwIt2szk"
     }
   ]
 }

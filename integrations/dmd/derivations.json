@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-05",
+  "updated": "2026-12-27",
   "scope": {
     "zh": "本站原创教学推导；定义与建模规则明确标注，近似说明条件。进阶推导会列出所用的先修定理。",
     "en": "Original teaching derivations. Definitions and modeling rules are labeled; approximations state their conditions. Advanced derivations identify prerequisite theorems."
@@ -2623,6 +2623,534 @@
           {
             "zh": "两天绝对误差一样，但第二天销量更小，同样误差占比更大。",
             "en": "The two misses have equal size but the smaller second day gives a larger relative error."
+          }
+        ]
+      }
+    },
+    "logistic": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "广义线性模型用连接函数把条件均值和线性得分联系起来。二元结果的条件均值就是成功概率 p。",
+          "en": "A generalized linear model links the conditional mean to a linear score. For binary data that mean is the success probability p."
+        },
+        {
+          "zh": "逻辑回归令 η=b₀+Σbⱼxⱼ=ln[p/(1−p)]。通过最大似然估计，选择让已观察结果整体最可能出现的系数。",
+          "en": "Logistic regression sets η=b₀+Σbⱼxⱼ=ln[p/(1−p)]. Maximum likelihood chooses coefficients making the observed outcomes jointly most likely."
+        },
+        {
+          "zh": "两边取指数得到 e^η=p/(1−p)。移项得到 p(1+e^η)=e^η，分子分母同除以 e^η。",
+          "en": "Exponentiate to get e^η=p/(1−p). Rearrange to p(1+e^η)=e^η and divide numerator and denominator by e^η."
+        },
+        {
+          "zh": "p = 1/(1+exp(−η))",
+          "en": "p = 1/(1+exp(−η))"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "按课件的 Simmons 模型，消费2000美元、无卡的顾客使用优惠券的概率是多少？",
+          "en": "Under the Simmons model, estimate redemption for a customer spending $2,000 without a card."
+        },
+        "steps": [
+          {
+            "zh": "消费以千美元计，x₁=2。无卡，x₂=0。",
+            "en": "Spending is in thousands, so x₁=2. No card means x₂=0."
+          },
+          {
+            "zh": "η=−2.146+0.342×2+1.099×0=−1.462",
+            "en": "η=−2.146+0.342×2+1.099×0=−1.462"
+          },
+          {
+            "zh": "p=1/(1+exp(1.462))≈0.1882",
+            "en": "p=1/(1+exp(1.462))≈0.1882"
+          },
+          {
+            "zh": "同类顾客每100人预计约19人使用。课件软件值用未舍入系数，末位可能不同。",
+            "en": "Expect about 19 redemptions per 100 similar customers. Full software precision can change the last digits."
+          }
+        ]
+      }
+    },
+    "odds-ratio": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "胜算是 p/(1−p)。固定其他变量，xⱼ 增加1时对数胜算增加 bⱼ。",
+          "en": "Odds equal p/(1−p). Holding other inputs fixed, a unit increase in xⱼ adds bⱼ to log odds."
+        },
+        {
+          "zh": "两个得分相减等于胜算比的自然对数，取指数还原倍数。系数区间 b±1.96SE 两端取指数得到95%近似 OR 区间。",
+          "en": "Subtract log odds and exponentiate to recover their ratio. Exponentiate the endpoints of b±1.96SE for an approximate 95% OR interval."
+        },
+        {
+          "zh": "单项检验用 Wald z。整体卡方检验比较所有斜率同时为零的假设。Simmons 整体 p≈0.003，仍要逐行读系数。",
+          "en": "Use Wald z for one term. The overall chi-square tests all slopes jointly against zero. Simmons has overall p≈0.003, but inspect each coefficient separately."
+        },
+        {
+          "zh": "OR = exp(bⱼ)    z = bⱼ/SE(bⱼ)",
+          "en": "OR = exp(bⱼ)    z = bⱼ/SE(bⱼ)"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "持卡系数1.099，标准误0.445。解释效果并做双侧5%检验。",
+          "en": "The card coefficient is 1.099 with SE 0.445. Interpret and test at 5% two-sided."
+        },
+        "steps": [
+          {
+            "zh": "H₀: βcard=0",
+            "en": "H₀: βcard=0"
+          },
+          {
+            "zh": "z=1.099/0.445≈2.47 > 1.96",
+            "en": "z=1.099/0.445≈2.47 > 1.96"
+          },
+          {
+            "zh": "95% CI ≈ 1.099±1.96×0.445=[0.2268,1.9712]",
+            "en": "95% CI ≈ 1.099±1.96×0.445=[0.2268,1.9712]"
+          },
+          {
+            "zh": "拒绝零假设。消费额相同时持卡者胜算约为无卡者的 exp(1.099)≈3 倍。",
+            "en": "Reject the null. At equal spending, cardholders have about exp(1.099)≈3 times the odds."
+          }
+        ]
+      }
+    },
+    "time-series": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "按时间先后排数据，识别水平、趋势和季节性。移动平均给最近 k 期相同权重。",
+          "en": "Order observations in time. Look for level, trend and seasonality. A moving average weights the last k periods equally."
+        },
+        {
+          "zh": "指数平滑从 F₁=Y₁ 起步，把实际 Yₜ 和旧预测 Fₜ 按 α 和 1−α 加权，0≤α≤1。",
+          "en": "Start with F₁=Y₁. Weight the observation Yₜ by α and the old forecast Fₜ by 1−α, with 0≤α≤1."
+        },
+        {
+          "zh": "展开 αYₜ+(1−α)Fₜ，可见每次只修正一部分误差。趋势模型用时间 t，AR 模型用过去的观测预测下一期。",
+          "en": "Expand αYₜ+(1−α)Fₜ to see the error correction. A trend model uses time t while autoregression uses past observations."
+        },
+        {
+          "zh": "Fₜ₊₁ = Fₜ + α(Yₜ−Fₜ)",
+          "en": "Fₜ₊₁ = Fₜ + α(Yₜ−Fₜ)"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "三日销量80、100、120。取 α=0.5，比较明天的三日均值与指数平滑预测。",
+          "en": "Sales were 80, 100 and 120. Compare tomorrow’s three-day average with exponential smoothing at α=0.5."
+        },
+        "steps": [
+          {
+            "zh": "(80+100+120)/3=100",
+            "en": "(80+100+120)/3=100"
+          },
+          {
+            "zh": "F₁=80 ⇒ F₂=80",
+            "en": "F₁=80 ⇒ F₂=80"
+          },
+          {
+            "zh": "F₃=80+0.5×(100−80)=90",
+            "en": "F₃=80+0.5×(100−80)=90"
+          },
+          {
+            "zh": "F₄=90+0.5×(120−90)=105",
+            "en": "F₄=90+0.5×(120−90)=105"
+          }
+        ]
+      }
+    },
+    "linear-program": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "决策变量是能调整的产量。用千件作单位，W 表示扳手，P 表示钳子。每种单位贡献乘数量再相加得到目标。",
+          "en": "Choose outputs in thousands. W counts wrenches and P counts pliers. Sum contribution per unit times quantity to get the objective."
+        },
+        {
+          "zh": "每行把单位用量乘产量。钢材 1.5W+P≤27，成型 W+P≤21，装配 0.3W+0.5P≤9。",
+          "en": "Multiply each resource rate by volume. Steel requires 1.5W+P≤27, molding W+P≤21 and assembly 0.3W+0.5P≤9."
+        },
+        {
+          "zh": "加上需求上限和非负条件 0≤W≤15、0≤P≤16。所有限制必须同时满足，才比较利润。",
+          "en": "Add demand caps and nonnegativity, 0≤W≤15 and 0≤P≤16. Compare profits only among plans satisfying every constraint."
+        },
+        {
+          "zh": "max Z = 130W + 100P",
+          "en": "max Z = 130W + 100P"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "GTC 计划 W=10、P=11。能否生产，目标值是多少？",
+          "en": "Can GTC produce W=10 and P=11? Compute the objective."
+        },
+        "steps": [
+          {
+            "zh": "1.5×10+11=26≤27",
+            "en": "1.5×10+11=26≤27"
+          },
+          {
+            "zh": "10+11=21≤21",
+            "en": "10+11=21≤21"
+          },
+          {
+            "zh": "0.3×10+0.5×11=8.5≤9，且两种产量均在需求范围内。",
+            "en": "Assembly uses 0.3×10+0.5×11=8.5≤9 and both quantities respect demand."
+          },
+          {
+            "zh": "可行，Z=130×10+100×11=2400。",
+            "en": "Feasible, Z=130×10+100×11=2400."
+          }
+        ]
+      }
+    },
+    "feasible-region": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "把每个不等式改成等式画边界，取满足全部限制的一侧。利润固定时，把 130W+100P=Z 解出 P。",
+          "en": "Draw each constraint boundary and intersect the allowed sides. Solve 130W+100P=Z for P at fixed profit."
+        },
+        {
+          "zh": "提高 Z 会把直线平行上移。有界非空多边形至少一个顶点最优。若整条边同值可有多个最优解。",
+          "en": "Increasing Z shifts the line upward. A nonempty bounded polygon has an optimal vertex. A whole edge may tie."
+        },
+        {
+          "zh": "Excel 用 SUMPRODUCT 算利润和资源用量。在规划求解中选利润最大、产量为可变单元格、逐行添加限制和非负条件，选 Simplex LP。",
+          "en": "Use SUMPRODUCT for profit and each resource. In Solver maximise profit by changing quantities, enter each bound and nonnegativity, then choose Simplex LP."
+        },
+        {
+          "zh": "P = Z/100 − 1.3W",
+          "en": "P = Z/100 − 1.3W"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "求 GTC 钢材和成型边界交点，并验证是否最优。",
+          "en": "Intersect the steel and molding limits for GTC and verify optimality."
+        },
+        "steps": [
+          {
+            "zh": "1.5W+P=27，W+P=21，两式相减得 0.5W=6。",
+            "en": "Subtract W+P=21 from 1.5W+P=27 to get 0.5W=6."
+          },
+          {
+            "zh": "W=12，P=9，装配用量8.1≤9，需求上限也满足。",
+            "en": "W=12, P=9 uses 8.1≤9 assembly units and meets demand caps."
+          },
+          {
+            "zh": "Z=130×12+100×9=2460",
+            "en": "Z=130×12+100×9=2460"
+          },
+          {
+            "zh": "任何可行方案都有 Z=60(1.5W+P)+40(W+P)≤60×27+40×21=2460，交点达到上界。",
+            "en": "Every feasible plan satisfies Z=60(1.5W+P)+40(W+P)≤60×27+40×21=2460. The crossing attains this bound."
+          }
+        ]
+      }
+    },
+    "shadow-price": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "RHS 是限制右侧的资源量 b。松弛量等于上限减实际用量。未用完的上限继续放宽，边际价值为0。",
+          "en": "RHS is the resource limit b. Slack equals the cap less usage. Relaxing a slack upper bound adds no value."
+        },
+        {
+          "zh": "固定其他条件，把右端变动 Δb，重新求最优值。最优值差除以变动量就是该线性区间的影子价格 SP。",
+          "en": "Hold other inputs fixed and change the RHS by Δb. Divide the change in optimum by Δb within a linear interval to obtain SP."
+        },
+        {
+          "zh": "连续线性模型求解后选敏感性报告。允许减少 AD、增加 AI 对应 [b−AD,b+AI]。目标系数的允许范围则描述最优方案何时保持。",
+          "en": "Request the Sensitivity Report after solving a continuous LP. The RHS range is [b−AD,b+AI]. Objective coefficient ranges describe when the chosen plan stays optimal."
+        },
+        {
+          "zh": "ΔZ = SP × Δb",
+          "en": "ΔZ = SP × Δb"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "GTC 钢材从27增至28，成型仍为21，其他不变。多付50值得吗？",
+          "en": "GTC steel rises from 27 to 28 with molding fixed at 21. Is an extra fee of 50 worthwhile?"
+        },
+        "steps": [
+          {
+            "zh": "1.5W+P=28, W+P=21 ⇒ W=14, P=7",
+            "en": "1.5W+P=28, W+P=21 ⇒ W=14, P=7"
+          },
+          {
+            "zh": "装配7.7≤9，需求可行。新目标值130×14+100×7=2520。",
+            "en": "Assembly is 7.7≤9 and demand permits the plan. New profit is 130×14+100×7=2520."
+          },
+          {
+            "zh": "SP=(2520−2460)/(28−27)=60",
+            "en": "SP=(2520−2460)/(28−27)=60"
+          },
+          {
+            "zh": "净增10。钢材若再增至29，交点 W=16 超过上限15，不能继续按60估。",
+            "en": "Net gain is 10. At 29 steel units the crossing needs W=16 above the cap of 15, so the same rate cannot continue."
+          }
+        ]
+      }
+    },
+    "review-decision": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "从右向左读树。机会节点按概率加权，决策节点在当时可选的方案中取最优。",
+          "en": "Read the tree backwards. Weight chance outcomes by probability and optimise only over choices available then."
+        },
+        {
+          "zh": "把互斥且穷尽的结果列齐，概率和为1。长期重复时，第 i 种收益 vᵢ 出现的比例趋近 pᵢ。",
+          "en": "List exhaustive, mutually exclusive results. In repeated independent trials, the frequency of payoff vᵢ approaches pᵢ."
+        },
+        {
+          "zh": "总收益除以次数得到加权平均。独立同概率的 n 次成功计数可用二项分布，均值 np、方差 np(1−p)。",
+          "en": "Divide total payoff by trials for a weighted mean. Independent trials with constant success probability give a binomial count with mean np and variance np(1−p)."
+        },
+        {
+          "zh": "EMV = Σ pᵢvᵢ",
+          "en": "EMV = Σ pᵢvᵢ"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "暑期工固定收入5000元，或六成机会赚7000元、否则赚2500元，风险中性选哪个？",
+          "en": "A summer job guarantees 5000 or offers a 60% chance of 7000 and otherwise 2500. Choose under risk neutrality."
+        },
+        "steps": [
+          {
+            "zh": "1−0.6=0.4",
+            "en": "1−0.6=0.4"
+          },
+          {
+            "zh": "0.6×7000=4200",
+            "en": "0.6×7000=4200"
+          },
+          {
+            "zh": "0.4×2500=1000",
+            "en": "0.4×2500=1000"
+          },
+          {
+            "zh": "期望5200，比固定收入高200，选浮动。",
+            "en": "Expected pay is 5200, beating the guarantee by 200. Choose variable pay."
+          }
+        ]
+      }
+    },
+    "review-inference": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "独立同分布抽样时，均值方差为 nσ²/n²。开根号得 σ/√n，未知 σ 时用样本标准差 s 估计。",
+          "en": "For independent identically distributed observations, the variance of the mean is nσ²/n². Take the square root and estimate unknown σ using s."
+        },
+        {
+          "zh": "双侧区间为样本均值加减临界值乘 SE。课件大样本用 z 近似，小样本未知方差且总体近似正态用自由度 n−1 的 t。",
+          "en": "For a two-sided interval add and subtract the critical value times SE. The slides use large-sample z approximations and t with n−1 degrees of freedom for small normal samples with unknown variance."
+        },
+        {
+          "zh": "检验时用假设均值作基准，差值除以 SE。备择假设决定左尾、右尾或双尾，p 值不超过 α 时拒绝。",
+          "en": "For testing, subtract the null mean and divide by SE. The alternative determines the tail or tails. Reject when the p-value is at most α."
+        },
+        {
+          "zh": "SE = s/√n    T = (x̄−μ₀)/SE",
+          "en": "SE = s/√n    T = (x̄−μ₀)/SE"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "64单平均11分钟，已知 σ=4。5%水平检验均值是否高于10，临界值1.645。",
+          "en": "64 orders average 11 minutes with known σ=4. Test above 10 at 5% with critical value 1.645."
+        },
+        "steps": [
+          {
+            "zh": "H₀: μ≤10, H₁: μ>10",
+            "en": "H₀: μ≤10, H₁: μ>10"
+          },
+          {
+            "zh": "SE=4/√64=0.5",
+            "en": "SE=4/√64=0.5"
+          },
+          {
+            "zh": "z=(11−10)/0.5=2",
+            "en": "z=(11−10)/0.5=2"
+          },
+          {
+            "zh": "2>1.645，拒绝原假设，有证据表明平均等待超过10分钟。",
+            "en": "2>1.645. Reject the null. Evidence suggests a mean above ten minutes."
+          }
+        ]
+      }
+    },
+    "review-anova": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "含截距的最小二乘回归中，总变动 SST 分解为解释部分 SSR 和剩余部分 SSE。R²=SSR/SST。",
+          "en": "With an intercept, least squares splits total variation SST into explained SSR and residual SSE. R²=SSR/SST."
+        },
+        {
+          "zh": "k 个斜率和一个截距用去 k+1 个自由度。两行平方和分别除以 k 和 n−k−1 得均方。",
+          "en": "Estimating k slopes and an intercept uses k+1 degrees of freedom. Divide the two sums by k and n−k−1 for mean squares."
+        },
+        {
+          "zh": "解释均方除以残差均方得到 F。整体检验看 Significance F，逐项检验用系数除以该行标准误。",
+          "en": "Divide regression MS by residual MS for F. Read Significance F for the joint test and divide each estimate by its SE for individual t tests."
+        },
+        {
+          "zh": "F = (SSR/k)/(SSE/(n−k−1))",
+          "en": "F = (SSR/k)/(SSE/(n−k−1))"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "含截距模型 n=24、k=3、SST=600、SSE=120。补出 R² 与 F。",
+          "en": "An intercept model has n=24, k=3, SST=600 and SSE=120. Recover R² and F."
+        },
+        "steps": [
+          {
+            "zh": "SSR=600−120=480",
+            "en": "SSR=600−120=480"
+          },
+          {
+            "zh": "R²=480/600=0.8",
+            "en": "R²=480/600=0.8"
+          },
+          {
+            "zh": "MSR=480/3=160, MSE=120/(24−3−1)=6",
+            "en": "MSR=480/3=160, MSE=120/(24−3−1)=6"
+          },
+          {
+            "zh": "F=160/6≈26.6667",
+            "en": "F=160/6≈26.6667"
+          }
+        ]
+      }
+    },
+    "reverse-logit": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "单变量模型中先把目标概率 p 转成胜算 p/(1−p)，要求 0<p<1。",
+          "en": "For one predictor, convert the target p to odds p/(1−p), with 0<p<1."
+        },
+        {
+          "zh": "取自然对数回到直线得分 ln[p/(1−p)]=b₀+b₁x。",
+          "en": "Take the natural log to recover the linear score ln[p/(1−p)]=b₀+b₁x."
+        },
+        {
+          "zh": "减截距，再除以非零斜率。若有其他自变量，先固定它们并扣除其贡献。",
+          "en": "Subtract the intercept and divide by the nonzero slope. Fix other inputs and subtract their contributions if present."
+        },
+        {
+          "zh": "x = (ln[p/(1−p)]−b₀)/b₁",
+          "en": "x = (ln[p/(1−p)]−b₀)/b₁"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "η=−2+0.5x，x 以千元计。求 p=0.8 时的消费额。",
+          "en": "With η=−2+0.5x and x in thousands, solve for p=0.8."
+        },
+        "steps": [
+          {
+            "zh": "0.8/0.2=4",
+            "en": "0.8/0.2=4"
+          },
+          {
+            "zh": "ln(4)≈1.386294",
+            "en": "ln(4)≈1.386294"
+          },
+          {
+            "zh": "x=(ln(4)+2)/0.5≈6.7726",
+            "en": "x=(ln(4)+2)/0.5≈6.7726"
+          },
+          {
+            "zh": "约6773元。代回得 4/(1+4)=0.8。",
+            "en": "About 6773 yuan. Substitution gives 4/(1+4)=0.8."
+          }
+        ]
+      }
+    },
+    "review-solver": {
+      "kind": {
+        "zh": "推导与计算依据",
+        "en": "Derivation and rationale"
+      },
+      "derivation": [
+        {
+          "zh": "先看约束行。对于≤型资源，右端减实际用量得到剩余量。剩余量为正的约束没有用尽。",
+          "en": "Read the constraint row. For a ≤ cap, subtract usage from RHS to obtain unused capacity. Positive slack indicates a nonbinding cap."
+        },
+        {
+          "zh": "缩减上限直到碰到原用量，原方案一直可行且最优。继续放宽未用尽的上限，影子价格为0。",
+          "en": "Tighten the cap to its usage and the old optimum stays feasible and optimal. Relaxing a slack upper bound has zero shadow price."
+        },
+        {
+          "zh": "用尽的资源查看报告中的 SP、AI 和 AD。在范围内，新增资源带来的利润增量减购买成本才是净收益。",
+          "en": "For a binding resource read SP, AI and AD. Within range deduct purchase cost from incremental profit to get net gain."
+        },
+        {
+          "zh": "Slack = RHS − Final Value",
+          "en": "Slack = RHS − Final Value"
+        }
+      ],
+      "example": {
+        "scenario": {
+          "zh": "GTC 最优 W=12，P=9，装配上限9。能否让出0.6单位装配能力？",
+          "en": "At W=12 and P=9 GTC has assembly capacity 9. Can it release 0.6 units?"
+        },
+        "steps": [
+          {
+            "zh": "0.3×12+0.5×9=8.1",
+            "en": "0.3×12+0.5×9=8.1"
+          },
+          {
+            "zh": "9−8.1=0.9",
+            "en": "9−8.1=0.9"
+          },
+          {
+            "zh": "9−0.6=8.4≥8.1",
+            "en": "9−0.6=8.4≥8.1"
+          },
+          {
+            "zh": "可以，原计划仍可行，生产利润变化为0。",
+            "en": "Yes. The original plan still fits and production profit changes by zero."
           }
         ]
       }

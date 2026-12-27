@@ -6,6 +6,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export async function buildDmd({outputDir,basePath='',siteOrigin='https://clarafdu.github.io'}){
  const from=resolve('integrations/dmd'),to=join(outputDir,'dmd'),root=basePath+'/dmd/';
  const data=JSON.parse(await readFile(join(from,'content.json'),'utf8')),media=JSON.parse(await readFile(join(from,'media.json'),'utf8'));
+ const homework=JSON.parse(await readFile(join(from,'homework.json'),'utf8'));
  const derivations=JSON.parse(await readFile(join(from,'derivations.json'),'utf8'));
  await mkdir(to,{recursive:true});
  for(const name of ['app.js','lesson.js','math.js','state.js','labs.js','styles.css','content.json','homework.json','media.json','glossary.json','derivations.json','derivations.js','icon.svg'])await copyFile(join(from,name),join(to,name));
@@ -24,6 +25,6 @@ export async function buildDmd({outputDir,basePath='',siteOrigin='https://claraf
   await page('learn/'+n.id+'/',`<a href="${root}">← DMD</a>${article('zh')}${article('en')}`,`${n.title.zh} · ${n.title.en} · DMD`);
  }
  for(const r of ['labs','videos','notes','review','practice','about'])await page(r+'/',map,`DMD · ${r}`,!['notes','review','practice'].includes(r));
- console.log(`DMD exported: ${data.nodes.length} bilingual concepts, ${data.nodes.reduce((s,n)=>s+n.questions.length,0)} questions.`);
+ console.log(`DMD exported: ${data.nodes.length} bilingual concepts, ${Object.values(homework.exercises).flat().length} questions.`);
  return {nodes:data.nodes.length,root};
 }

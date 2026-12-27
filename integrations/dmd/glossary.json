@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-27",
   "terms": [
     {
       "id": "term-01",
@@ -1599,6 +1599,226 @@
       "memory": {
         "zh": "用训练数据拟合和选模型，把测试集留到最后。时间预测按先后顺序留出。",
         "en": "Fit and select using training data and reserve the test set for final evaluation. Hold out later dates for forecasts."
+      }
+    },
+    {
+      "id": "logistic-term",
+      "group": "logistic-series",
+      "node": "logistic",
+      "zh": "对数胜算",
+      "en": "Log odds",
+      "symbol": "η",
+      "reading": {
+        "zh": "伊塔",
+        "en": "eta"
+      },
+      "meaning": {
+        "zh": "广义线性模型用连接函数把条件均值和线性得分联系起来。二元结果的条件均值就是成功概率 p。",
+        "en": "A generalized linear model links the conditional mean to a linear score. For binary data that mean is the success probability p."
+      },
+      "memory": {
+        "zh": "负得分仍对应正概率。Minitab 二元逻辑回归中先核对哪一类被设为事件。",
+        "en": "Negative scores still give positive probabilities. Check the event category in Minitab before interpreting binary logistic output."
+      }
+    },
+    {
+      "id": "odds-ratio-term",
+      "group": "logistic-series",
+      "node": "odds-ratio",
+      "zh": "胜算比",
+      "en": "Odds ratio",
+      "symbol": "OR",
+      "reading": {
+        "zh": "欧阿尔",
+        "en": "O R"
+      },
+      "meaning": {
+        "zh": "胜算是 p/(1−p)。固定其他变量，xⱼ 增加1时对数胜算增加 bⱼ。",
+        "en": "Odds equal p/(1−p). Holding other inputs fixed, a unit increase in xⱼ adds bⱼ to log odds."
+      },
+      "memory": {
+        "zh": "系数检验看0，胜算比区间看1。统计关联不能直接证明因果。",
+        "en": "Check coefficients against zero and odds ratios against one. Association alone cannot establish causality."
+      }
+    },
+    {
+      "id": "time-series-term",
+      "group": "logistic-series",
+      "node": "time-series",
+      "zh": "指数平滑",
+      "en": "Exponential smoothing",
+      "symbol": "α",
+      "reading": {
+        "zh": "阿尔法",
+        "en": "alpha"
+      },
+      "meaning": {
+        "zh": "按时间先后排数据，识别水平、趋势和季节性。移动平均给最近 k 期相同权重。",
+        "en": "Order observations in time. Look for level, trend and seasonality. A moving average weights the last k periods equally."
+      },
+      "memory": {
+        "zh": "预测明天只能用今天以前和今天已知的数据。持续上升时简单平滑可能滞后。",
+        "en": "Use only information available by today. Simple smoothing can lag a persistent trend."
+      }
+    },
+    {
+      "id": "linear-program-term",
+      "group": "optimization",
+      "node": "linear-program",
+      "zh": "决策变量",
+      "en": "Decision variable",
+      "symbol": "W, P",
+      "reading": {
+        "zh": "达布柳、皮",
+        "en": "W and P"
+      },
+      "meaning": {
+        "zh": "决策变量是能调整的产量。用千件作单位，W 表示扳手，P 表示钳子。每种单位贡献乘数量再相加得到目标。",
+        "en": "Choose outputs in thousands. W counts wrenches and P counts pliers. Sum contribution per unit times quantity to get the objective."
+      },
+      "memory": {
+        "zh": "上限用≤，最低要求用≥。不要把资源总量乘到目标函数里。",
+        "en": "Use ≤ for caps and ≥ for minimums. Keep resource limits out of unit profit coefficients."
+      }
+    },
+    {
+      "id": "feasible-region-term",
+      "group": "optimization",
+      "node": "feasible-region",
+      "zh": "可行域",
+      "en": "Feasible region",
+      "symbol": "Z",
+      "reading": {
+        "zh": "泽德",
+        "en": "zed"
+      },
+      "meaning": {
+        "zh": "把每个不等式改成等式画边界，取满足全部限制的一侧。利润固定时，把 130W+100P=Z 解出 P。",
+        "en": "Draw each constraint boundary and intersect the allowed sides. Solve 130W+100P=Z for P at fixed profit."
+      },
+      "memory": {
+        "zh": "两线交点可能违反第三项约束。检查可行性并证明没有更高的目标值。",
+        "en": "A crossing can violate another constraint. Verify feasibility and show that no higher value is possible."
+      }
+    },
+    {
+      "id": "shadow-price-term",
+      "group": "optimization",
+      "node": "shadow-price",
+      "zh": "影子价格",
+      "en": "Shadow price",
+      "symbol": "ΔZ/Δb",
+      "reading": {
+        "zh": "德尔塔 Z 除以德尔塔 b",
+        "en": "delta Z over delta b"
+      },
+      "meaning": {
+        "zh": "RHS 是限制右侧的资源量 b。松弛量等于上限减实际用量。未用完的上限继续放宽，边际价值为0。",
+        "en": "RHS is the resource limit b. Slack equals the cap less usage. Relaxing a slack upper bound adds no value."
+      },
+      "memory": {
+        "zh": "一次只改一个条件。超出允许范围要重新求解，约束取等也可能有零影子价格。",
+        "en": "Change one input at a time. Reoptimise beyond the range. A binding constraint can have zero shadow price."
+      }
+    },
+    {
+      "id": "review-decision-term",
+      "group": "final-review",
+      "node": "review-decision",
+      "zh": "机会节点",
+      "en": "Chance node",
+      "symbol": "○",
+      "reading": {
+        "zh": "圆形节点",
+        "en": "circle"
+      },
+      "meaning": {
+        "zh": "结果由随机事件决定，分支概率之和为1。",
+        "en": "Chance determines the outcome. Branch probabilities sum to one."
+      },
+      "memory": {
+        "zh": "圆圈处按概率加权，方框处才由你选。",
+        "en": "Average at circles and choose at squares."
+      }
+    },
+    {
+      "id": "review-inference-term",
+      "group": "final-review",
+      "node": "review-inference",
+      "zh": "拒绝域",
+      "en": "Rejection region",
+      "symbol": "RR",
+      "reading": {
+        "zh": "阿尔阿尔",
+        "en": "R R"
+      },
+      "meaning": {
+        "zh": "独立同分布抽样时，均值方差为 nσ²/n²。开根号得 σ/√n，未知 σ 时用样本标准差 s 估计。",
+        "en": "For independent identically distributed observations, the variance of the mean is nσ²/n². Take the square root and estimate unknown σ using s."
+      },
+      "memory": {
+        "zh": "单次观测用标准差，均值用标准误。未拒绝不代表已经证明相等。",
+        "en": "Use SD for one observation and SE for a mean. Failure to reject does not establish equality."
+      }
+    },
+    {
+      "id": "review-anova-term",
+      "group": "final-review",
+      "node": "review-anova",
+      "zh": "回归均方",
+      "en": "Regression mean square",
+      "symbol": "MSR",
+      "reading": {
+        "zh": "艾姆艾斯阿尔",
+        "en": "M S R"
+      },
+      "meaning": {
+        "zh": "回归平方和除以斜率数，衡量每个回归自由度解释的变动。",
+        "en": "Divide explained SS by the number of slopes to get variation explained per regression degree of freedom."
+      },
+      "memory": {
+        "zh": "整体 F 检验中，MSR 写在分子。",
+        "en": "MSR is the numerator of the overall F statistic."
+      }
+    },
+    {
+      "id": "reverse-logit-term",
+      "group": "final-review",
+      "node": "reverse-logit",
+      "zh": "逆向预测",
+      "en": "Inverse prediction",
+      "symbol": "ln",
+      "reading": {
+        "zh": "自然对数",
+        "en": "natural log"
+      },
+      "meaning": {
+        "zh": "单变量模型中先把目标概率 p 转成胜算 p/(1−p)，要求 0<p<1。",
+        "en": "For one predictor, convert the target p to odds p/(1−p), with 0<p<1."
+      },
+      "memory": {
+        "zh": "斜率为负时，求至少达到某概率要反转不等号。最后代回核验。",
+        "en": "For a negative slope reverse the inequality when imposing a minimum probability. Substitute back to check."
+      }
+    },
+    {
+      "id": "review-solver-term",
+      "group": "final-review",
+      "node": "review-solver",
+      "zh": "允许增加量",
+      "en": "Allowable increase",
+      "symbol": "AI",
+      "reading": {
+        "zh": "诶艾",
+        "en": "A I"
+      },
+      "meaning": {
+        "zh": "先看约束行。对于≤型资源，右端减实际用量得到剩余量。剩余量为正的约束没有用尽。",
+        "en": "Read the constraint row. For a ≤ cap, subtract usage from RHS to obtain unused capacity. Positive slack indicates a nonbinding cap."
+      },
+      "memory": {
+        "zh": "第53页说明期末为两小时闭卷，占60%。准备带开方功能的计算器，练习查正态表与 t 表，具体以老师最新通知为准。",
+        "en": "Slide 53 describes a two-hour closed-book final worth 60%. Prepare a square-root calculator and practise normal and t tables. Check instructor updates."
       }
     }
   ]

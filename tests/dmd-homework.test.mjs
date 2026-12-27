@@ -14,12 +14,14 @@ test('every DMD concept has two bilingual homework cases with keyed parts and di
     assert.doesNotMatch(String(text.en),/[\u4e00-\u9fff]/);
   };
   assert.deepEqual(Object.keys(exercises).sort(),nodes.map(n=>n.id).sort());
-  for(const cases of Object.values(exercises)){
+  for(const node of nodes){
+    const cases=exercises[node.id];
     assert.equal(cases.length,2);
     for(const q of cases){
       assert.ok(!ids.has(q.id));
       ids.add(q.id);
-      assert.match(q.source,/^(09\/24|10\/15|11\/05|12\/10) · (Example|Exercise) \d+\.\d+$/);
+      if(q.source.startsWith("Lecture"))assert.equal(q.source,`Lecture ${node.source.slice(7,9)} · pp. ${node.pages[0]}–${node.pages.at(-1)}`);
+      else assert.match(q.source,/^(09\/24|10\/15|11\/05|12\/10) · (Example|Exercise) \d+\.\d+$/);
       assert.equal(typeof q.extension,'boolean');
       bilingual(q.prompt);
       if(q.table){
