@@ -5,8 +5,8 @@ import {exhibits} from '../integrations/accounting/content/homework.js';
 import {addAttempt,emptyState,nodeScore,parseAmount,reviewItems,validState} from '../integrations/accounting/core.js';
 
 test('every concept uses two distinct homework variants in both languages',()=>{
-  assert.equal(questionById.size,194);
-  assert.equal(new Set(questions.map(q=>q.prompt)).size,194);
+  assert.equal(questionById.size,214);
+  assert.equal(new Set(questions.map(q=>q.prompt)).size,214);
   for(const n of nodes){
     assert.equal(n.questions.length,2);
     assert.deepEqual(n.english.questions,n.questions);

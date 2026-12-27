@@ -1,4 +1,5 @@
 import {homework} from './homework.js';
+import {lectures11} from './lecture-11.js';
 import {lectures10} from './lecture-10.js';
 import {lectures9} from './lecture-9.js';
 import {lectures12} from './lectures-1-2.js';
@@ -7,7 +8,7 @@ import {lectures56} from './lectures-5-6.js';
 import {lectures8} from './lecture-8.js';
 import {lectures7} from './lecture-7.js';
 
-export const lectures=[...lectures12,...lectures34,...lectures56,...lectures7,...lectures8,...lectures9,...lectures10];
+export const lectures=[...lectures12,...lectures34,...lectures56,...lectures7,...lectures8,...lectures9,...lectures10,...lectures11];
 const foundations={
   'l2-equation-entity':['l1-business-events'],
   'l2-debits-credits':['l2-equation-entity'],
@@ -38,7 +39,4 @@ export const nodes=lectures.flatMap(lecture=>lecture.nodes.map((node,index)=>({.
 export const nodeById=new Map(nodes.map(n=>[n.id,n]));
 export const questions=nodes.flatMap(n=>n.questions.map(q=>({...q,nodeId:n.id,revision:1})));
 export const questionById=new Map(questions.map(q=>[q.id,q]));
-export const futureTopics=[
-  {title:'真实企业年报阅读',en:'Reading annual reports'}
-];
-export const sourcePolicy='依据现有 Lecture 1–10 整理的原创教学解释与自编练习。课件页码按 PDF 页序标注。尚未收到的后续课件不计入已覆盖范围；这些练习不是教师原题或考试预测。';
+export const sourcePolicy='依据现有 Lecture 1–11 整理的原创教学解释与自编练习。课件页码按 PDF 页序标注。尚未收到的后续课件不计入已覆盖范围；这些练习不是教师原题或考试预测。';

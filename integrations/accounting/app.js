@@ -2,20 +2,19 @@ import {exhibits} from './content/homework.js';
 import {parseAmount} from './core.js';
 import {glossary,glossaryHTML,matchesTerm} from './content/glossary.js';
 import {STORAGE_KEY,emptyState,validState,mergeStates,esc,uid,statuses,statusOf,nodeScore,addAttempt,reviewItems,markdownNotes} from './core.js';
-import {lectures as rawLectures,nodes as rawNodes,futureTopics as rawFutureTopics,sourcePolicy} from './content/index.js';
+import {lectures as rawLectures,nodes as rawNodes,sourcePolicy} from './content/index.js';
 import {LANGUAGE_KEY,tr,translateDOM} from './i18n.js';
 import {labHTML,updateLab} from './labs.js';
 
 const $=s=>document.querySelector(s);
 let lang='zh';try{lang=localStorage.getItem(LANGUAGE_KEY)==='en'?'en':'zh';}catch{}
-let lectures,nodes,nodeById,questions,questionById,futureTopics;
+let lectures,nodes,nodeById,questions,questionById;
 const formatDate=at=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(at);
 const confirm=message=>window.confirm(tr(message,lang));
 function localizeContent(){
  lectures=rawLectures.map(l=>({...l,title:lang==='en'?l.en:l.title,en:lang==='en'?'':l.en,description:lang==='en'?l.descriptionEn:l.description}));
  nodes=rawNodes.map(n=>{const e=n.english;return {...n,...(lang==='en'?{...e,title:n.en,en:'',questions:n.questions}:{}),lectureId:n.lectureId,lectureNumber:n.lectureNumber,source:n.source};});
  nodeById=new Map(nodes.map(n=>[n.id,n]));questions=nodes.flatMap(n=>n.questions.map(q=>({...q,nodeId:n.id})));questionById=new Map(questions.map(q=>[q.id,q]));
- futureTopics=rawFutureTopics.map(f=>({...f,title:lang==='en'?f.en:f.title,en:lang==='en'?'':f.en}));
 }
 localizeContent();
 function localizeUI(){
@@ -188,7 +187,7 @@ function renderMap(){
       const group=nodes.filter(n=>n.lectureId===l.id),done=group.filter(n=>statusOf(state,n)==='passed').length;
       return `<details class="lecture" id="${l.id}" ${i===0?'open':''}><summary><span class="lecture-index">${String(l.number).padStart(2,'0')}</span><div class="lecture-summary"><h2>${esc(l.title)}</h2><span>${esc(l.en)}</span></div><span class="lecture-meta">${group.length} 个知识点 <small>${done} 个通过自测</small></span><span class="chevron" aria-hidden="true">＋</span></summary><p class="lecture-description">${esc(l.description)}</p><button class="text-link hw-start" data-action="lecture-practice" data-id="${l.id}">${say('本讲作业仿练','Lecture practice')} · ${group.length*2} →</button><div class="node-list">${group.map(n=>`<a class="node-row" href="${linkNode(n.id)}" data-node="${n.id}"><span class="node-dot ${statusOf(state,n)}" aria-hidden="true"></span><div><h3>${esc(n.title)}</h3><span class="node-en">${esc(n.en)}</span><p>${esc(n.summary)}</p></div><div class="node-row-end">${badges(n)}${noteCount(n.id)?`<span class="small muted">${noteCount(n.id)} 条记录</span>`:''}<span aria-hidden="true">↗</span></div></a>`).join('')}</div></details>`;
     }).join('')}</div><p id="map-empty" class="empty hidden">没有找到匹配的知识点。试试英文全称、缩写或更短的关键词。</p>`
-    +`<section class="future"><div class="eyebrow">ROOM TO GROW</div><h2>课程继续，地图也会生长。</h2><p>以下方向来自第1讲课程安排，等待后续课件后继续整理。</p><div>${futureTopics.map(f=>`<span><b>${esc(f.title)}</b><small>${esc(f.en)}</small><em>待补课件</em></span>`).join('')}</div></section><p class="source-policy">${esc(tr(sourcePolicy,lang))}</p>`;
+    +`<p class="source-policy">${esc(tr(sourcePolicy,lang))}</p>`;
   $('.framework-path').addEventListener('click', event => {
     const choice = event.target.closest('button[data-stage]');
     if (!choice) return;
@@ -303,7 +302,7 @@ function renderConnections(){
   main.innerHTML=header('CONNECT THE DOTS','一笔业务，多张报表。','从商业活动到报表判断，概念之间有一条连续的线。')+`<div class="connection-banner"><span>商业活动</span><b>→</b><span>确认与计量</span><b>→</b><span>账户与分录</span><b>→</b><span>财务报表</span><b>→</b><span>分析与决策</span></div><p class="muted">下面按课程顺序展示知识链。进入任一节点，右侧可继续查看先修与关联概念。</p><div class="connection-chains">${chains.map(c=>`<section class="panel"><div class="eyebrow">LECTURE 0${c.lecture.number}</div><h2>${esc(c.lecture.title)}</h2><div class="relation-list">${relationLinks(c.items.map(n=>n.id))}</div></section>`).join('')}</div><a class="text-link" href="#map">← 回到完整知识地图</a>`;
 }
 function renderPracticeSetup(){
-  main.innerHTML=header('CHOOSE YOUR SCOPE','用一组题，把知识连起来。',say('按 Homework 1–5 和小组案例的题型改编。题号标明参考位置，题型迁移表示该考点未在对应题中直接出现。','Original variants based on Homework 1–5 and the group case. Extensions apply a format to a different concept.'))+`<form id="practice-setup" class="panel setup-panel"><h2>选择练习范围</h2><div class="lecture-checkboxes">${lectures.map(l=>`<label><input type="checkbox" name="lecture" value="${l.id}" checked><span>Lecture ${l.number} · ${esc(l.title)}</span></label>`).join('')}</div><div class="two-fields"><label>题数<select name="count"><option value="10">10题</option><option value="20">20题</option><option value="30">30题</option></select></label><label>作答方式<select name="mode"><option value="learn">逐题反馈</option><option value="exam">全英文测验，交卷后解析</option></select></label></div><button type="submit" class="primary">开始这一组 →</button><p class="small muted">${say('逐题反馈包含计算与书面题。全英文测验只抽单选和判断，题数以所选范围内的可用题为限。','Practice includes calculations and written responses. Exam mode draws available multiple-choice and true/false items only.')}</p></form>`;
+  main.innerHTML=header('CHOOSE YOUR SCOPE','用一组题，把知识连起来。',say('按 Homework 1–6 和小组案例的题型改编。题号标明参考位置，题型迁移表示该考点未在对应题中直接出现。','Original variants based on Homework 1–6 and the group case. Extensions apply a format to a different concept.'))+`<form id="practice-setup" class="panel setup-panel"><h2>选择练习范围</h2><div class="lecture-checkboxes">${lectures.map(l=>`<label><input type="checkbox" name="lecture" value="${l.id}" checked><span>Lecture ${l.number} · ${esc(l.title)}</span></label>`).join('')}</div><div class="two-fields"><label>题数<select name="count"><option value="10">10题</option><option value="20">20题</option><option value="30">30题</option></select></label><label>作答方式<select name="mode"><option value="learn">逐题反馈</option><option value="exam">全英文测验，交卷后解析</option></select></label></div><button type="submit" class="primary">开始这一组 →</button><p class="small muted">${say('逐题反馈包含计算与书面题。全英文测验只抽单选和判断，题数以所选范围内的可用题为限。','Practice includes calculations and written responses. Exam mode draws available multiple-choice and true/false items only.')}</p></form>`;
 }
 function shuffled(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startPractice(qs,mode='learn'){
@@ -351,7 +350,7 @@ function closeNote(){saveNote();$('#note-dialog').close();noteContext=null;if(lo
 function download(filename,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportJSON(){download(`会计-学习备份-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(state,null,2),'application/json');notify('备份已导出，内含个人记录，请妥善保存。');}
 function openSettings(){
-  $('#settings-body').innerHTML=`<div class="storage-panel"><span class="status learning">当前设备保存</span><h3>你的记录，保存在这个浏览器。</h3><p>数据库暂未接入，电脑、平板、手机之间不会自动同步。跨设备时，先导出 JSON 备份，再在另一台设备导入。</p></div><div class="backup-actions"><button class="primary" data-action="export-json">导出完整 JSON 备份</button><button class="secondary" data-action="export-md">导出笔记 Markdown</button><label class="import-label">合并导入 JSON 备份<input type="file" id="import-backup" accept=".json,application/json"></label></div><p class="small muted">导入会合并不同记录。同一条笔记和手动学习状态以较新的编辑时间为准；删除记录也会保留删除标记。切换设备前先备份，请避免两台设备同时编辑同一条笔记。</p><p class="small muted">清理浏览器数据或使用无痕模式可能使本机记录丢失。更新网站不会主动清除记录。</p>${storageError?`<p class="error">${esc(storageError)}</p>`:''}${invalidOriginal?'<button class="secondary" data-action="export-recovery">导出原始恢复副本</button>':''}<hr><h3>课程依据与更新</h3><p class="small">${esc(tr(sourcePolicy,lang))}</p><p class="small">原始 PDF 与课堂笔记没有随网站公开。需要核对时，在自己的原课件中按页码定位。辅助阅读：财报阅读练习册与恒大收入确认阅读材料；课堂 AI 纪要仅作线索，不单独作为正确答案依据。</p><p class="small">考试日期暂记为 2026年11月23日（待确认），范围为考试前已讲内容；本站当前覆盖 Lecture 1–10。</p><p class="small muted">支持电脑、平板和手机浏览器。首次联网加载后会缓存课程页面；离线可用状态以浏览器缓存实际成功为准。个人记录不会发送给分析或广告服务。</p><a class="text-link" href="https://github.com/ClarafDu/accounting-learning-studio" target="_blank" rel="noopener noreferrer">查看项目与版本 ↗</a>`;
+  $('#settings-body').innerHTML=`<div class="storage-panel"><span class="status learning">当前设备保存</span><h3>你的记录，保存在这个浏览器。</h3><p>数据库暂未接入，电脑、平板、手机之间不会自动同步。跨设备时，先导出 JSON 备份，再在另一台设备导入。</p></div><div class="backup-actions"><button class="primary" data-action="export-json">导出完整 JSON 备份</button><button class="secondary" data-action="export-md">导出笔记 Markdown</button><label class="import-label">合并导入 JSON 备份<input type="file" id="import-backup" accept=".json,application/json"></label></div><p class="small muted">导入会合并不同记录。同一条笔记和手动学习状态以较新的编辑时间为准；删除记录也会保留删除标记。切换设备前先备份，请避免两台设备同时编辑同一条笔记。</p><p class="small muted">清理浏览器数据或使用无痕模式可能使本机记录丢失。更新网站不会主动清除记录。</p>${storageError?`<p class="error">${esc(storageError)}</p>`:''}${invalidOriginal?'<button class="secondary" data-action="export-recovery">导出原始恢复副本</button>':''}<hr><h3>课程依据与更新</h3><p class="small">${esc(tr(sourcePolicy,lang))}</p><p class="small">原始 PDF 与课堂笔记没有随网站公开。需要核对时，在自己的原课件中按页码定位。辅助阅读：财报阅读练习册与恒大收入确认阅读材料；课堂 AI 纪要仅作线索，不单独作为正确答案依据。</p><p class="small">考试日期暂记为 2026年11月23日（待确认），范围为考试前已讲内容；本站当前覆盖 Lecture 1–11。</p><p class="small muted">支持电脑、平板和手机浏览器。首次联网加载后会缓存课程页面；离线可用状态以浏览器缓存实际成功为准。个人记录不会发送给分析或广告服务。</p><a class="text-link" href="https://github.com/ClarafDu/accounting-learning-studio" target="_blank" rel="noopener noreferrer">查看项目与版本 ↗</a>`;
   $('#settings-dialog').showModal();localizeUI();
   $('#import-backup').addEventListener('change',async event=>{
     const file=event.target.files[0];if(!file)return;

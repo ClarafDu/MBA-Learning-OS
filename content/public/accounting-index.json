@@ -755,6 +755,84 @@
         "en": "ROIC, alternative earnings and case interpretation",
         "summary": "课件先以净利润 ÷（权益 + 有息债务）计算 ROIC，再展示用税后经营利润 NOPAT 作分子的替代版本。",
         "summaryEn": "The lecture first computes ROIC as net income / (equity + interest-bearing debt), then illustrates an alternative using NOPAT."
+      },
+      {
+        "id": "l10-match",
+        "title": "从财务特征识别企业",
+        "en": "Matching firms to financial profiles",
+        "summary": "行业判断要把资产结构、周转速度和利润来源连起来。",
+        "summaryEn": "Link asset composition, turnover and sources of income."
+      }
+    ]
+  },
+  {
+    "id": "l11",
+    "number": 11,
+    "title": "读懂 3M 年报与金融投资",
+    "en": "Reading the 3M Annual Report and Accounting for Investments",
+    "nodes": [
+      {
+        "id": "l11-report",
+        "title": "从股东信读到审计报告",
+        "en": "Navigating an annual report",
+        "summary": "用管理层的说法提出问题，再去报表和附注找证据。",
+        "summaryEn": "Turn management claims into questions and test them against statements and notes."
+      },
+      {
+        "id": "l11-balance",
+        "title": "读懂 3M 合并资产负债表",
+        "en": "Reading a consolidated balance sheet",
+        "summary": "先看主体、日期和单位，再比较两年的余额。",
+        "summaryEn": "Identify entity, date and units before comparing balances."
+      },
+      {
+        "id": "l11-cash",
+        "title": "现金等价物与其他流动资产",
+        "en": "Cash equivalents and other current assets",
+        "summary": "把能随时支付的资金和需要等待变现的资产分开。",
+        "summaryEn": "Separate funds available for payment from assets requiring conversion."
+      },
+      {
+        "id": "l11-bonds",
+        "title": "债券与实际利率法",
+        "en": "Bonds and effective interest",
+        "summary": "买债券时，收到的票息和利润表中的利息收入可能不同。",
+        "summaryEn": "A bond investor can earn interest income different from the coupon received."
+      },
+      {
+        "id": "l11-fair",
+        "title": "债券公允价值变动去哪里",
+        "en": "Debt investments and OCI",
+        "summary": "先确定计量类别，再决定市价变化进入净利润还是其他综合收益。",
+        "summaryEn": "Classification determines whether market changes enter profit or OCI."
+      },
+      {
+        "id": "l11-trading",
+        "title": "交易性股票的股利与市价",
+        "en": "Trading equity investments",
+        "summary": "短期交易持股要分开跟踪股利、股票市价和现金。",
+        "summaryEn": "Track dividends, market changes and cash separately."
+      },
+      {
+        "id": "l11-equity",
+        "title": "重大影响与权益法",
+        "en": "Significant influence and the equity method",
+        "summary": "权益法下，确认投资收益和收到现金发生在不同环节。",
+        "summaryEn": "Under the equity method earnings and distributions are separate events."
+      },
+      {
+        "id": "l11-receivables",
+        "title": "从应收净额还原坏账准备率",
+        "en": "Receivables and allowance ratios",
+        "summary": "资产负债表上的应收净额已经扣掉了预计无法收回的部分。",
+        "summaryEn": "Net receivables already exclude estimated losses."
+      },
+      {
+        "id": "l11-inventory",
+        "title": "存货跌价与估值政策",
+        "en": "Inventory valuation and write-downs",
+        "summary": "阅读存货附注时，先确认计价政策，再判断账面成本能否收回。",
+        "summaryEn": "Identify the cost policy before assessing recoverability."
       }
     ]
   }

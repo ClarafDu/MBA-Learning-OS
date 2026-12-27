@@ -1025,6 +1025,55 @@ export const lectures10 = [
             }
           ]
         }
+      },
+      {
+        "id": "l10-match",
+        "pages": [
+          66,
+          67,
+          68
+        ],
+        "title": "从财务特征识别企业",
+        "en": "Matching firms to financial profiles",
+        "lab": null,
+        "related": [],
+        "prerequisites": [
+          "l10-dupont"
+        ],
+        "summary": "行业判断要把资产结构、周转速度和利润来源连起来。",
+        "explanation": [
+          "先找最有辨识度的资产，再用另一张表验证。每个配对写下两项证据、替代解释和 1 至 5 分的信心。"
+        ],
+        "rules": [],
+        "example": {
+          "scenario": "甲存货周转 12 天、净利率 2%，乙租金收入占 93%。",
+          "steps": [
+            "甲更像高频零售，乙更像物业出租。",
+            "再查甲的收款天数和乙的投资性房地产占比。"
+          ],
+          "conclusion": "用杜邦分解检验低利润率能否靠周转弥补。"
+        },
+        "pitfalls": [
+          "只看利润率无法锁定行业。"
+        ],
+        "english": {
+          "summary": "Link asset composition, turnover and sources of income.",
+          "explanation": [
+            "Start with a distinctive asset and cross-check a second statement. Record evidence, an alternative and confidence from 1 to 5."
+          ],
+          "rules": [],
+          "example": {
+            "scenario": "A holds stock for 12 days at a 2% net margin. B earns 93% of revenue from rent.",
+            "steps": [
+              "A resembles a fast-moving retailer and B a property lessor.",
+              "Check collection days at A and investment property at B."
+            ],
+            "conclusion": "Test whether turnover offsets thin margins using DuPont."
+          },
+          "pitfalls": [
+            "Margin alone cannot identify an industry."
+          ]
+        }
       }
     ]
   }
