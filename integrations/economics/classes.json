@@ -730,5 +730,66 @@
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "title": {
+      "zh": "信息不对称与信号",
+      "en": "Asymmetric information and signaling"
+    },
+    "question": {
+      "zh": "接手后能把公司价值提高 50%，为什么卖方一答应你的报价，这笔收购反而可能亏钱？",
+      "en": "If you can raise a company’s value by 50%, why might the seller accepting your offer be bad news?"
+    },
+    "sections": [
+      {
+        "time": "09:15",
+        "node": "winners-curse",
+        "title": {
+          "zh": "收购报价 80，究竟买到了哪些公司？",
+          "en": "Which companies accept a bid of 80?"
+        },
+        "body": {
+          "zh": "卖方知道公司原值 V，买方只知道 V 在 0 到 100 之间均匀分布，接手后价值可升至 1.5V。课堂上有人出价 80。卖方只在 V ≤ 80 时接受，所以成交样本的平均原值是 40。买方接手后的平均价值是 60，每笔成交平均亏 20。对任意报价 0 < b ≤ 100，成交后的平均净收益都是 1.5 × b/2 − b = −b/4。估值时要问，哪些卖方会接受这个价格？",
+          "en": "The seller knows the original value V. The buyer believes V is uniform from 0 to 100 and can raise it to 1.5V. A student bids 80. Only sellers with V ≤ 80 accept, so accepted firms average 40 before acquisition and 60 afterward. Paying 80 loses 20 on average per completed deal. For any bid 0 < b ≤ 100, expected net gain conditional on acceptance is 1.5 × b/2 − b = −b/4."
+        }
+      },
+      {
+        "time": "35:36",
+        "node": "adverse-selection",
+        "title": {
+          "zh": "好车为什么先退出？",
+          "en": "Why do good cars leave first?"
+        },
+        "body": {
+          "zh": "买家看不清车况，只能按在售车辆的平均质量出价。车况好的卖家若嫌价低便会退出，留下的车平均质量随之下降，买家又会压低报价。这就是隐藏类型造成的逆向选择。课堂把它与信贷市场相连：提高利率可能先劝退回报稳健的借款人，使仍愿借钱的群体风险上升。分析价格变化时要重新判断谁还会交易。",
+          "en": "Buyers cannot inspect quality perfectly and bid for the average car on offer. When that price drives good cars away, the remaining pool is worse and bids fall again. This selection on hidden quality also appears in lending. A higher interest rate can drive out safer borrowers first, leaving a riskier pool. Reassess who still trades after a price change."
+        }
+      },
+      {
+        "time": "01:19:55",
+        "node": "moral-hazard",
+        "title": {
+          "zh": "保险公司为什么同时调整保费和自付额？",
+          "en": "Why vary both premiums and out-of-pocket costs?"
+        },
+        "body": {
+          "zh": "签约前，投保人更了解自己的风险。保险公司可以提供两种合同：高保费配高保障，低保费配较高自付额。要让选择透露风险类型，必须检验每类人在两份合同下的得失，以及是否愿意投保。签约后还有隐藏行动：保障越充分，投保人越可能放松防范。保留部分自付额能维持防范动力，同时也让投保人多承担一部分损失。",
+          "en": "Applicants know more about their own risk before signing. An insurer can offer high premiums with generous coverage or lower premiums with higher out-of-pocket costs. Screening works only if each type prefers its intended contract and wants to enroll. After signing, hidden effort matters too. Full coverage can weaken incentives to take precautions. Cost sharing can restore some incentive while leaving the customer exposed to more loss."
+        }
+      },
+      {
+        "time": "01:42:24",
+        "node": "signaling-reputation",
+        "title": {
+          "zh": "学历与新品试用价如何传递信息？",
+          "en": "How can a degree or a launch price send a signal?"
+        },
+        "body": {
+          "zh": "企业很难在面试中直接观察能力。若取得同一学历对不同能力的人代价不同，学历就可能影响招聘方的判断。课堂随后讨论新品试用价：首单让利能让顾客体验质量，高质量卖家可能靠复购收回投入。检验信号是否可信，可以问：低质量卖家照做，也能赚回来吗？若双方模仿的收益和成本相同，这个动作就很难帮助顾客辨别质量。",
+          "en": "Employers cannot directly observe ability at interview. If earning a degree costs different types of applicants different amounts, it can influence hiring beliefs. A launch discount similarly lets customers experience a product. A high-quality seller may recover the initial sacrifice through repeat purchases. Ask whether a low-quality seller could profit by doing the same. If imitation pays equally well, the action reveals little about quality."
+        }
+      }
+    ]
   }
 ]
